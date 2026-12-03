@@ -7,7 +7,7 @@
 |---|---|
 | 🌐 Site en ligne | **https://rovoxo-nuit-de-l-info.netlify.app/** |
 | 💻 Code source | **https://github.com/SixKevin/ROVOXO-Nuit-de-l-Info-** |
-| 🔌 Serveur MCP | `https://<site>.netlify.app/mcp` |
+| 🔌 Serveur MCP | **https://rovoxo-nuit-de-l-info.netlify.app/mcp** |
 
 ---
 
@@ -73,7 +73,7 @@ npm run dev                 # http://localhost:3000
 
 Sans clé Gemini, le site fonctionne entièrement : Écho et la visite sur mesure utilisent des réponses de repli.
 
-**Déploiement** : Netlify, avec *Base directory* `musee-souvenirs-futur`. La configuration est dans `netlify.toml`. Variables d'environnement : `GEMINI_API_KEY`, et en option `GEMINI_MODEL`.
+**Déploiement** : Netlify, avec *Base directory* `musee-souvenirs-futur`. La configuration est dans le `netlify.toml` à la racine du dépôt. Variables d'environnement : `GEMINI_API_KEY`, et en option `GEMINI_MODEL`.
 
 ## Serveur MCP : une IA visite le musée
 
@@ -135,7 +135,7 @@ Le serveur MCP et les défis annexes réutilisent directement `server/core/`. Ch
 
 **Direction artistique : le cyanotype.** Les souvenirs sont des tirages bleu de Prusse qui pâlissent, et une lumière ambrée les « développe ». Le bleu nuit et le jaune rappellent les couleurs de la Nuit de l'Info.
 
-**Dépendances** : 6 en production (react, react-dom, react-router-dom, express, serverless-http, @netlify/blobs) et 2 pour le développement (vite, @vitejs/plugin-react).
+**Dépendances** : 8 en production (react, react-dom, react-router-dom, express, serverless-http, @netlify/blobs, plus @modelcontextprotocol/sdk et zod pour le serveur MCP) et 2 pour le développement (vite, @vitejs/plugin-react).
 
 ## Accessibilité
 
@@ -162,6 +162,7 @@ Le serveur MCP et les défis annexes réutilisent directement `server/core/`. Ch
 - **Modèle Gemini surchargé** (erreurs 503) pendant la nuit → bascule automatique sur des modèles de secours.
 - **Netlify Blobs en mode Lambda** : la cohérence « strong » n'est pas disponible → passage en cohérence par défaut.
 - **Concilier l'effet « souvenirs qui s'effacent » et l'accessibilité** → texte complet pour les lecteurs d'écran, effet désactivable, contraste renforcé sans effet.
+- **Serveur MCP sur Netlify** : en local tout marchait, mais derrière `serverless-http` le transport MCP ne voyait pas les en-têtes de la requête (erreurs 415 et 400) → on remplit `req.rawHeaders` à la main avant de passer la requête au transport.
 - **Travailler à 4 en parallèle sans conflits** → un contrat d'API écrit en premier (INTEGRATION.md), un dossier par défi, des registres d'extension.
 
 ## Équipe et rôles
@@ -188,6 +189,7 @@ musee-souvenirs-futur/
 │  ├─ components/ pages/ hooks/ lib/
 │  ├─ loader/            point d'accroche du loader
 │  └─ challenges/        défis annexes côté front
-├─ INTEGRATION.md        guide technique de l'équipe (API, extensions, conventions)
-└─ netlify.toml
+└─ INTEGRATION.md        guide technique de l'équipe (API, extensions, conventions)
+
+netlify.toml             à la racine du dépôt (pas dans ce dossier)
 ```
