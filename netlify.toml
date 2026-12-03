@@ -1,4 +1,5 @@
 [build]
+  base = "musee-souvenirs-futur"
   command = "npm run build"
   publish = "dist"
   functions = "netlify/functions"
