@@ -382,13 +382,12 @@ select:hover, input:hover { border-color: var(--c-ink-2); }
 }
 
 /* Masquer le badge injecté par Netlify */
-a[href*="netlify.com"][style*="fixed"],
-a[href*="utm_source=netlify"],
-iframe[src*="netlify"],
-[id*="netlify-badge"],
-[class*="netlify-badge"] {
+iframe#nl-badge-frame,
+iframe[data-nl-ready] {
   display: none !important;
   visibility: hidden !important;
   opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
   pointer-events: none !important;
 }
