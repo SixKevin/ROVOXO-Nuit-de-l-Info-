@@ -75,6 +75,45 @@ Sans clé Gemini, le site fonctionne entièrement : Écho et la visite sur mesur
 
 **Déploiement** : Netlify, avec *Base directory* `musee-souvenirs-futur`. La configuration est dans `netlify.toml`. Variables d'environnement : `GEMINI_API_KEY`, et en option `GEMINI_MODEL`.
 
+## Serveur MCP : une IA visite le musée
+
+Le site expose un serveur **MCP** (Model Context Protocol) : une IA (Claude, Cursor, ChatGPT, un modèle local…) peut utiliser le musée comme un vrai visiteur, en langage naturel.
+
+- **URL** : `https://rovoxo-nuit-de-l-info.netlify.app/mcp` (en local : `http://localhost:3000/mcp`)
+- **Transport** : Streamable HTTP sans état (obligatoire sur Netlify, qui n'a pas de connexion longue)
+- **Code** : `server/challenges/mcp/` (`index.js` = serveur, `tools.js` = les outils). Les outils appellent directement `server/core/`, comme l'API REST.
+
+| Outil | Ce qu'il fait |
+|---|---|
+| `lister_salles` | les 6 salles et leur nombre de pièces |
+| `rechercher_pieces` | recherche par mots-clés et filtres (salle, type, origine, réel/imaginé, années) |
+| `consulter_piece` | fiche complète d'une pièce + pièces liées |
+| `frise` | la frise 2006 → 2046 |
+| `lister_visites` / `consulter_visite` | les visites guidées et leurs étapes |
+| `expo_du_moment` | l'exposition éphémère du jour |
+| `etat_memoire` | la jauge « L'Humanité se souvient à X % » |
+| `restaurer_souvenir` | restaure une pièce (agit sur le site : la jauge monte pour tout le monde) |
+| `demander_au_guide` | pose une question à Écho, le guide IA |
+
+**Tester**
+
+```bash
+npm run dev
+npx @modelcontextprotocol/inspector     # puis Streamable HTTP → http://localhost:3000/mcp
+```
+
+**Brancher Claude Desktop** (`claude_desktop_config.json`) :
+
+```json
+{
+  "mcpServers": {
+    "musee": { "command": "npx", "args": ["-y", "mcp-remote", "https://rovoxo-nuit-de-l-info.netlify.app/mcp"] }
+  }
+}
+```
+
+Exemples à demander à l'IA : « Quelles inventions de la santé datent d'avant 2026 ? », « Fais-moi visiter la salle espace puis restaure la pièce qui te plaît le plus », « À combien de % l'Humanité se souvient-elle ? »
+
 ## Choix techniques
 
 | Couche | Choix | Pourquoi |
