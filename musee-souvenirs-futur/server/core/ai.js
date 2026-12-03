@@ -2,23 +2,47 @@
 // La clé reste côté serveur (GEMINI_API_KEY). Chaque appel a un repli si l'IA est absente ou en erreur.
 import { getExhibit, listHalls, allExhibits } from './museum.js';
 
-const MODEL = () => process.env.GEMINI_MODEL || 'gemini-flash-latest';
-const TIMEOUT_MS = Number(process.env.AI_TIMEOUT_MS || 8500); // < 10 s (limite des functions Netlify)
+// Modèle principal puis modèles de secours (essayés si surcharge 503/429 ou modèle introuvable).
+const MODELS = () => {
+  const main = process.env.GEMINI_MODEL || 'gemini-flash-latest';
+  const backups = (process.env.GEMINI_FALLBACK_MODELS || 'gemini-flash-lite-latest,gemini-2.5-flash,gemini-2.5-flash-lite')
+    .split(',').map((s) => s.trim()).filter(Boolean);
+  return [...new Set([main, ...backups])];
+};
+const TIMEOUT_MS = Number(process.env.AI_TIMEOUT_MS || 8500); // budget total < 10 s (limite des functions Netlify)
+const RETRYABLE = new Set([404, 429, 500, 503]);
 const tasks = new Map();
 
 export const aiEnabled = () => Boolean(process.env.GEMINI_API_KEY);
 
 /**
- * Appel bas niveau à Gemini.
+ * Appel à Gemini avec bascule automatique sur les modèles de secours.
  * @param {{system?:string, messages:{role:'user'|'model', text:string}[], maxTokens?:number, temperature?:number, json?:boolean}} opts
  * @returns {Promise<string>}
  */
-export async function generate({ system, messages, maxTokens = 600, temperature = 0.8, json = false }) {
+export async function generate(opts) {
   if (!aiEnabled()) throw new Error('AI_DISABLED');
+  const deadline = Date.now() + TIMEOUT_MS;
+  let lastErr;
+  for (const model of MODELS()) {
+    const remaining = deadline - Date.now();
+    if (remaining < 1200) break; // plus assez de temps pour un nouvel essai
+    try {
+      return await callModel(model, opts, remaining);
+    } catch (err) {
+      lastErr = err;
+      if (!RETRYABLE.has(err.status)) throw err;
+      console.warn(`[ai] ${model} indisponible (${err.status}), essai du modèle suivant`);
+    }
+  }
+  throw lastErr || new Error('GEMINI_TIMEOUT');
+}
+
+async function callModel(model, { system, messages, maxTokens = 600, temperature = 0.8, json = false }, timeoutMs) {
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL()}:generateContent`, {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: 'POST',
       signal: ctrl.signal,
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
@@ -35,11 +59,17 @@ export async function generate({ system, messages, maxTokens = 600, temperature 
     });
     if (!res.ok) {
       const body = await res.text();
-      throw new Error(`GEMINI_${res.status}: ${body.slice(0, 200)}`);
+      const err = new Error(`GEMINI_${res.status} (${model}): ${body.slice(0, 200)}`);
+      err.status = res.status;
+      throw err;
     }
     const data = await res.json();
     const text = (data.candidates?.[0]?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || '').join('').trim();
-    if (!text) throw new Error('GEMINI_EMPTY');
+    if (!text) {
+      const err = new Error(`GEMINI_EMPTY (${model})`);
+      err.status = 503; // réponse vide : on tente le modèle suivant
+      throw err;
+    }
     return text;
   } finally {
     clearTimeout(timer);
@@ -153,4 +183,3 @@ registerTask('musee.adapter', {
   maxTokens: 300,
   fallback: ({ exhibitId }) => getExhibit(exhibitId)?.summary || null
 });
-

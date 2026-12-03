@@ -380,3 +380,15 @@ select:hover, input:hover { border-color: var(--c-ink-2); }
   .guide-toggle { padding: 0 10px; }
   .guide { right: 0.5rem; left: 0.5rem; width: auto; bottom: 76px; height: calc(100vh - 160px); }
 }
+
+/* Masquer le badge injecté par Netlify */
+a[href*="netlify.com"][style*="fixed"],
+a[href*="utm_source=netlify"],
+iframe[src*="netlify"],
+[id*="netlify-badge"],
+[class*="netlify-badge"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
