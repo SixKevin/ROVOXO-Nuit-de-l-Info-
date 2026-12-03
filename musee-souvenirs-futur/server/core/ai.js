@@ -1,6 +1,6 @@
 // Proxy IA (Gemini) + registre de tâches.
 // La clé reste côté serveur (GEMINI_API_KEY). Chaque appel a un repli si l'IA est absente ou en erreur.
-import { getExhibit, listHalls, allExhibits } from './museum.js';
+import { getExhibit, listHalls, allExhibits, search, summarize, exhibitExists } from './museum.js';
 
 // Modèle principal puis modèles de secours (essayés si surcharge 503/429 ou modèle introuvable).
 const MODELS = () => {
@@ -183,3 +183,50 @@ registerTask('musee.adapter', {
   maxTokens: 300,
   fallback: ({ exhibitId }) => getExhibit(exhibitId)?.summary || null
 });
+
+
+// Bonus : visite sur mesure composée par l'IA à partir des vraies pièces du musée.
+registerTask('musee.visite-sur-mesure', {
+  system: GUIDE_SYSTEM,
+  json: true,
+  temperature: 0.9,
+  maxTokens: 900,
+  prompt: ({ interests = '', duration = 10, level = 'adulte' }) => {
+    const n = duration <= 5 ? 3 : duration <= 10 ? 4 : 6;
+    const catalogue = allExhibits().map((e) => `${e.id} | ${e.year} | ${e.era} | ${e.title} | ${e.tags.join(', ')}`).join('\n');
+    return `${LEVELS[level] || LEVELS.adulte}
+Compose une visite guidée personnalisée de ${n} étapes pour un visiteur intéressé par : « ${String(interests).slice(0, 200)} ».
+Choisis UNIQUEMENT des identifiants de la liste ci-dessous, dans un ordre qui raconte une histoire, en mêlant si possible passé et futur.
+Catalogue (id | année | époque | titre | thèmes) :
+${catalogue}
+Réponds en JSON strict : {"title": "titre court et évocateur", "intro": "2 phrases", "steps": [{"exhibitId": "...", "narration": "2 à 3 phrases dites par Écho"}]}`;
+  },
+  validate: (result, input) => {
+    const steps = (result?.steps || []).filter((s) => s && exhibitExists(s.exhibitId) && s.narration);
+    const unique = [...new Map(steps.map((s) => [s.exhibitId, s])).values()];
+    if (unique.length < 2) throw new Error('VISITE_INVALIDE');
+    return buildTour(result.title, result.intro, unique, input);
+  },
+  fallback: (input) => {
+    // Repli sans IA : les pièces les plus proches des centres d'intérêt
+    let picks = search(input?.interests || '', 6);
+    if (picks.length < 3) picks = [...picks, ...allExhibits().filter((e) => !picks.some((p) => p.id === e.id)).sort(() => Math.random() - 0.5)].slice(0, 4);
+    return buildTour(
+      'Une visite composée pour vous',
+      "Mes circuits sont un peu brouillés, alors j'ai fouillé dans mes souvenirs à la main. Voici ceux qui vous ressemblent.",
+      picks.slice(0, 4).map((p) => ({ exhibitId: p.id, narration: getExhibit(p.id).summary })),
+      input
+    );
+  }
+});
+
+function buildTour(title, intro, steps, input) {
+  return {
+    id: 'sur-mesure',
+    title: String(title || 'Votre visite sur mesure').slice(0, 90),
+    intro: String(intro || '').slice(0, 400),
+    duration: Number(input?.duration) || 10,
+    audience: input?.level || 'adulte',
+    steps: steps.slice(0, 8).map((s) => ({ exhibitId: s.exhibitId, narration: String(s.narration).slice(0, 600), exhibit: summarize(getExhibit(s.exhibitId)) }))
+  };
+}

@@ -15,7 +15,7 @@ export default function MemoryGauge({ compact = false, total }) {
       {!compact && (
         <p className="gauge__mine">
           Vous avez restauré <strong>{restored.size}</strong>{total ? ` souvenir${restored.size > 1 ? 's' : ''} sur ${total}` : ` souvenir${restored.size > 1 ? 's' : ''}`}.
-          {stats && <> {stats.visitors} visiteur{stats.visitors > 1 ? 's' : ''} ont déjà participé.</>}
+          {stats && <> {stats.visitors} visiteur{stats.visitors > 1 ? 's ont' : ' a'} déjà participé.</>}
         </p>
       )}
     </div>

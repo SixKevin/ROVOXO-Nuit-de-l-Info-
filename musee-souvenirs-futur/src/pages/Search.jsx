@@ -5,6 +5,7 @@ import { usePageTitle } from '../components/Layout.jsx';
 import { Empty, ErrorState } from '../components/States.jsx';
 import ExhibitCard from '../components/ExhibitCard.jsx';
 import Icon from '../components/Icon.jsx';
+import { isNonsense, triggerTimeJump } from '../components/EasterEggs.jsx';
 
 const SUGGESTIONS = ['hasard', 'climat', 'espace', 'accessibilité', 'concours Lépine', 'Calais'];
 
@@ -22,7 +23,11 @@ export default function Search() {
     let alive = true;
     setState((s) => ({ ...s, loading: true, error: null }));
     api.get('/search', { q, limit: 30 })
-      .then((r) => alive && setState({ items: r.items, error: null, loading: false }))
+      .then((r) => {
+        if (!alive) return;
+        setState({ items: r.items, error: null, loading: false });
+        if (isNonsense(q, r.items.length)) triggerTimeJump();
+      })
       .catch((error) => alive && setState({ items: null, error, loading: false }));
     return () => { alive = false; };
   }, [q]);

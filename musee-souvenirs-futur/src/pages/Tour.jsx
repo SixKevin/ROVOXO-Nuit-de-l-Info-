@@ -11,7 +11,12 @@ import { TYPE_LABELS, ERA_LABELS } from '../lib/labels.js';
 
 export default function Tour() {
   const { id } = useParams();
-  const { data: tour, error, loading, reload } = useFetch(`/tours/${id}`);
+  const custom = id === 'sur-mesure';
+  const fetched = useFetch(custom ? null : `/tours/${id}`);
+  const customTour = custom ? readCustomTour() : null;
+  const { data: tour, error, loading, reload } = custom
+    ? { data: customTour, error: customTour ? null : { status: 404 }, loading: false, reload: () => {} }
+    : fetched;
   const { restore } = useVisitor();
   const speech = useSpeech();
   const [step, setStep] = useState(-1); // -1 = introduction
@@ -114,4 +119,13 @@ export default function Tour() {
       )}
     </div>
   );
+}
+
+/** Visite sur mesure : générée sur la page Visites et gardée le temps de la session. */
+function readCustomTour() {
+  try {
+    return JSON.parse(sessionStorage.getItem('msf.customTour') || 'null');
+  } catch {
+    return null;
+  }
 }

@@ -6,6 +6,7 @@ import MemoryGauge from './MemoryGauge.jsx';
 import Slot from './Slot.jsx';
 import ErrorBoundary from './ErrorBoundary.jsx';
 import { GuidePanel } from './Guide.jsx';
+import EasterEggs from './EasterEggs.jsx';
 import { challengeNav } from '../lib/extensions.js';
 
 const NAV = [
@@ -87,6 +88,7 @@ export default function Layout() {
       </footer>
 
       <GuidePanel />
+      <EasterEggs />
     </div>
   );
 }

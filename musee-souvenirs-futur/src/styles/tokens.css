@@ -9,6 +9,7 @@
   /* — Couleurs de base — */
   --c-ink: #0d1f3c;          /* bleu de Prusse profond : texte, fonds sombres */
   --c-ink-2: #3a4d6b;        /* texte secondaire (AA sur --c-paper) */
+  --c-night: #0d1f3c;        /* fonds sombres fixes (en-tête, héros, guide) : texte clair dessus */
   --c-paper: #f3f5f8;        /* papier à cyanotype, blanc froid */
   --c-paper-2: #e3e9f1;      /* surfaces secondaires */
   --c-surface: #ffffff;
@@ -112,5 +113,7 @@
   --c-line: #29466a;
   --c-blue: #5ed6c4;
   --c-blue-ink: #08332d;
+  --c-night: #050f1d;
+  --c-memory-ink: #0d1f3c;
   color-scheme: dark;
 }
