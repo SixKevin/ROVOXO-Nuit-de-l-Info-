@@ -7,7 +7,7 @@
 |---|---|
 | 🌐 Site en ligne | **https://rovoxo-nuit-de-l-info.netlify.app/** |
 | 💻 Code source | **https://github.com/SixKevin/ROVOXO-Nuit-de-l-Info-** |
-| 🔌 Serveur MCP | **https://rovoxo-nuit-de-l-info.netlify.app/mcp** |
+| 🔌 Serveur MCP | **https://rovoxo-nuit-de-l-info.netlify.app/mcp** *(endpoint API Streamable HTTP)* |
 
 ---
 
@@ -79,9 +79,12 @@ Sans clé Gemini, le site fonctionne entièrement : Écho et la visite sur mesur
 
 Le site expose un serveur **MCP** (Model Context Protocol) : une IA (Claude, Cursor, ChatGPT, un modèle local…) peut utiliser le musée comme un vrai visiteur, en langage naturel.
 
-- **URL** : `https://rovoxo-nuit-de-l-info.netlify.app/mcp` (en local : `http://localhost:3000/mcp`)
+- **URL en ligne** : `https://rovoxo-nuit-de-l-info.netlify.app/mcp` (en local : `http://localhost:3000/mcp`)
 - **Transport** : Streamable HTTP sans état (obligatoire sur Netlify, qui n'a pas de connexion longue)
 - **Code** : `server/challenges/mcp/` (`index.js` = serveur, `tools.js` = les outils). Les outils appellent directement `server/core/`, comme l'API REST.
+
+> **Pourquoi l'URL affiche `"Méthode non autorisée"` dans un navigateur ?**
+> Un navigateur envoie une requête `GET` classique, alors qu'un serveur MCP attend des requêtes `POST` JSON-RPC. Cette réponse confirme que le serveur est bien actif : pour l'utiliser, il faut le connecter à un client MCP (comme MCP Inspector ou Claude Desktop).
 
 | Outil | Ce qu'il fait |
 |---|---|
@@ -95,14 +98,16 @@ Le site expose un serveur **MCP** (Model Context Protocol) : une IA (Claude, Cur
 | `restaurer_souvenir` | restaure une pièce (agit sur le site : la jauge monte pour tout le monde) |
 | `demander_au_guide` | pose une question à Écho, le guide IA |
 
-**Tester**
+### Tester avec l'interface visuelle (MCP Inspector)
 
-```bash
-npm run dev
-npx @modelcontextprotocol/inspector     # puis Streamable HTTP → http://localhost:3000/mcp
-```
+1. Ouvrez un terminal sur votre ordinateur et lancez l'inspecteur officiel :
+   ```bash
+   npx @modelcontextprotocol/inspector
+   ```
+2. Dans la page web qui s'ouvre (`http://127.0.0.1:6274`), cliquez sur **Add Servers** (en haut à droite).
+3. Choisissez **Streamable HTTP**, collez l'URL `https://rovoxo-nuit-de-l-info.netlify.app/mcp` (ou `http://localhost:3000/mcp` si le serveur tourne en local), puis activez la connexion.
 
-**Brancher Claude Desktop** (`claude_desktop_config.json`) :
+### Brancher Claude Desktop (`claude_desktop_config.json`)
 
 ```json
 {
