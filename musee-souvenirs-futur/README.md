@@ -1,15 +1,154 @@
 # Musée des Souvenirs du Futur
 
-Nuit de l'Info 2026 (20e édition) — défi national : le musée des réussites de l'Humanité, 2006 → 2046.
-Équipe IUT de Calais (BUT2 Informatique).
+> Nuit de l'Info 2026, 20e édition. Défi national : *le musée des réussites de l'Humanité, de 2006 à 2046.*
+> Équipe **ROVOXO**, BUT2 Informatique, IUT de Calais.
 
-> README complet en fin de nuit. Pour démarrer : voir **INTEGRATION.md**.
+| | |
+|---|---|
+| 🌐 Site en ligne | **https://rovoxo-nuit-de-l-info.netlify.app/** |
+| 💻 Code source | **https://github.com/SixKevin/ROVOXO-Nuit-de-l-Info-** |
+| 🔌 Serveur MCP | `https://<site>.netlify.app/mcp` |
+
+---
+
+## Le concept
+
+*« En saisissant n'importe quoi dans le prompt d'une obscure IA, vous vous êtes retrouvé projeté vingt ans dans le futur… »*
+
+Cette IA, c'est **Écho**. Elle vous a envoyé en 2046 puis ramené en 2026, la tête pleine de réussites de l'Humanité. Mais **vos souvenirs du futur s'effacent** : dans le musée, les pièces sont pâlies et leurs lettres disparaissent. Chaque pièce ouverte est **restaurée**, pour vous et pour tous les visiteurs. Une jauge collective, « L'Humanité se souvient à X % », additionne les visites de tout le monde.
+
+Le sujet dit « le temps presse, vos souvenirs s'effacent » : nous en avons fait la mécanique centrale du site, et non un simple décor.
+
+**Le vrai et l'imaginé.**
+- **2006 → 2026 : des réussites réelles**, toutes accompagnées de leurs sources.
+- **2027 → 2046 : des « souvenirs du futur »**, imaginés et toujours signalés par un badge.
+
+Le musée fait rêver sans jamais faire passer une fiction pour un fait.
+
+## Fonctionnalités
+
+**Le musée**
+- **6 salles thématiques** et **24 pièces** : 12 réelles et sourcées, 12 imaginées.
+- Des **origines variées**, comme le demande le sujet : savants un peu fous, inventeurs du concours Lépine, collectifs, équipes, hasards heureux.
+- Une **fiche par pièce** : l'aventure humaine, son impact, des détails propres à chaque type (invention, découverte, innovation, aventure), les sources, et des pièces liées.
+- Une **frise de 2006 à 2046**, avec le repère « Aujourd'hui, 2026 » qui sépare le réel du futur.
+- Une **exposition éphémère** qui change chaque jour.
+- Une **recherche** plein texte.
+
+**Visites et guide**
+- **3 visites guidées** pas à pas : express, hasards heureux, jeune public. Narration d'Écho et lecture à voix haute.
+- **Visite sur mesure** : le visiteur donne ses centres d'intérêt, l'IA compose un parcours avec de vraies pièces du musée.
+- **Écho, le guide IA**, disponible sur toutes les pages. Il connaît la pièce affichée et adapte son discours à 5 niveaux : enfant, ado, adulte, expert et lecture facile (FALC).
+
+**Mémoire et fin de parcours**
+- **Effacement et restauration** des souvenirs, avec une jauge de mémoire collective.
+- **« Construire 2046 »** : un appel à l'action concret en fin de visite, avec trois premiers pas par thème.
+
+**Accessibilité**
+- Taille du texte, contraste renforcé, réduction des animations, désactivation de l'effet d'effacement.
+- Police Atkinson Hyperlegible, navigation complète au clavier, lecture audio.
+
+### Easter eggs 🥚
+
+- Tapez **« n'importe quoi »** dans la recherche : un saut temporel s'ouvre.
+- Le **Konami code** (↑ ↑ ↓ ↓ ← → ← → B A) fait basculer le site en thème 2046.
+
+## Lancer le projet
+
+Prérequis : **Node.js 20.10 ou plus** (Node 22 conseillé).
 
 ```bash
+cd musee-souvenirs-futur
 npm install
-cp .env.example .env   # GEMINI_API_KEY=...
-npm run dev            # http://localhost:3000
+cp .env.example .env        # puis renseigner GEMINI_API_KEY
+npm run dev                 # http://localhost:3000
 ```
 
-- Site déployé : _à compléter_
-- Dépôt : _à compléter_
+| Commande | Effet |
+|---|---|
+| `npm run dev` | Serveur de développement (API + front avec rechargement à chaud) |
+| `npm run build` | Construit le front dans `dist/` |
+| `npm start` | Lance la version de production en local |
+| `npm run check:data` | Vérifie le contenu JSON (champs, types, sources obligatoires) |
+
+Sans clé Gemini, le site fonctionne entièrement : Écho et la visite sur mesure utilisent des réponses de repli.
+
+**Déploiement** : Netlify, avec *Base directory* `musee-souvenirs-futur`. La configuration est dans `netlify.toml`. Variables d'environnement : `GEMINI_API_KEY`, et en option `GEMINI_MODEL`.
+
+## Choix techniques
+
+| Couche | Choix | Pourquoi |
+|---|---|---|
+| Front | React 18 + Vite + React Router | Rapide à développer, composants modulaires |
+| API | Node.js + Express | Une seule couche métier pour le site, le serveur MCP et les défis |
+| Hébergement | Netlify : front statique + une function serverless pour toute l'API | Gratuit, URL publique, déploiement à chaque push |
+| Données | Fichiers JSON typés (`data/`) | Faciles à enrichir, validés par `npm run check:data` |
+| État visiteur | Netlify Blobs (fichier JSON en local) | Persistant, sans base de données à administrer |
+| IA | Gemini, appelé uniquement côté serveur | Clé jamais exposée, modèles de secours si surcharge |
+| Style | CSS natif + design tokens (`src/styles/tokens.css`) | Cohérence visuelle, aucune dépendance |
+
+**Architecture en 3 couches :**
+1. `data/` : le contenu.
+2. `server/core/` : la logique métier, sans aucun code HTTP.
+3. `server/routes/` et `src/` : l'API REST et l'interface.
+
+Le serveur MCP et les défis annexes réutilisent directement `server/core/`. Chaque défi vit dans son propre dossier et se branche par une ligne dans un fichier `registry.js` (voir **[INTEGRATION.md](musee-souvenirs-futur/INTEGRATION.md)**).
+
+**Direction artistique : le cyanotype.** Les souvenirs sont des tirages bleu de Prusse qui pâlissent, et une lumière ambrée les « développe ». Le bleu nuit et le jaune rappellent les couleurs de la Nuit de l'Info.
+
+**Dépendances** : 6 en production (react, react-dom, react-router-dom, express, serverless-http, @netlify/blobs) et 2 pour le développement (vite, @vitejs/plugin-react).
+
+## Accessibilité
+
+- Audit automatique **axe-core** (WCAG 2.1 A/AA + bonnes pratiques) sur les 13 pages principales, sur ordinateur et sur mobile : **0 violation**.
+- Navigation complète au clavier : lien d'évitement, focus visible, focus replacé à chaque changement de page.
+- Contrastes AA, et un mode contraste renforcé.
+- `prefers-reduced-motion` respecté, avec en plus un réglage propre au site.
+- Le texte « effacé » est lu en entier par les lecteurs d'écran ; l'effet est purement visuel et peut être désactivé.
+- Lecture audio des fiches et des visites (synthèse vocale du navigateur).
+- Écho peut répondre en « Facile à lire et à comprendre » (FALC).
+- Aucun compte demandé : le visiteur est anonyme.
+
+## Usage de l'IA
+
+- **Dans le site** : Écho et la visite sur mesure utilisent Gemini via un proxy serveur (`server/core/ai.js`).
+  - Les prompts restent côté serveur, et le nombre de requêtes par visiteur est limité.
+  - Si un modèle est surchargé, le serveur bascule automatiquement sur un autre.
+  - Si l'IA est indisponible, des réponses de repli prennent le relais.
+  - Les identifiants de pièces renvoyés par l'IA sont vérifiés côté serveur, pour éviter toute pièce inventée.
+- **Pendant le développement** : nous avons utilisé un assistant IA (Claude) pour l'architecture, le code et la rédaction du contenu. Les faits des pièces réelles ont été relus et sont accompagnés de leurs sources.
+
+## Difficultés rencontrées
+
+- **Modèle Gemini surchargé** (erreurs 503) pendant la nuit → bascule automatique sur des modèles de secours.
+- **Netlify Blobs en mode Lambda** : la cohérence « strong » n'est pas disponible → passage en cohérence par défaut.
+- **Concilier l'effet « souvenirs qui s'effacent » et l'accessibilité** → texte complet pour les lecteurs d'écran, effet désactivable, contraste renforcé sans effet.
+- **Travailler à 4 en parallèle sans conflits** → un contrat d'API écrit en premier (INTEGRATION.md), un dossier par défi, des registres d'extension.
+
+## Équipe et rôles
+
+| Membre | Défi national | Défi annexe |
+|---|---|---|
+| Nolan | Intégration, déploiement, tests | Loader Litha Espresso (composant npm) |
+| Kevin | Tests de l'API | Serveur MCP |
+| Gabin | Relecture du contenu | Smart description Decathlon |
+| Gabriel | Tests des parcours | Casino |
+
+## Arborescence
+
+```
+musee-souvenirs-futur/
+├─ data/                 contenu JSON (salles, pièces, visites, expositions)
+├─ server/
+│  ├─ core/              logique métier (musée, visiteurs, IA, stockage, validation)
+│  ├─ routes/            API REST
+│  └─ challenges/        défis annexes côté serveur (MCP, casino, decathlon)
+├─ netlify/functions/    adaptateur serverless
+├─ src/
+│  ├─ styles/            design tokens + styles
+│  ├─ components/ pages/ hooks/ lib/
+│  ├─ loader/            point d'accroche du loader
+│  └─ challenges/        défis annexes côté front
+├─ INTEGRATION.md        guide technique de l'équipe (API, extensions, conventions)
+└─ netlify.toml
+```

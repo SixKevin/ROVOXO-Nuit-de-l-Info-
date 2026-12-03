@@ -35,7 +35,7 @@ export default function Layout() {
       <a className="skip-link" href="#main">Aller au contenu</a>
       <header className="site-header">
         <div className="container site-header__inner">
-          <Link to="/" className="brand" aria-label="Musée des Souvenirs du Futur, accueil">
+          <Link to="/" className="brand">
             <span className="brand__mark" aria-hidden="true">
               <svg viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M16 6a10 10 0 0 0 0 20" fill="currentColor" /><circle cx="16" cy="16" r="3" fill="var(--c-memory)" /></svg>
             </span>
@@ -43,6 +43,7 @@ export default function Layout() {
               <span className="brand__name">Musée des Souvenirs du Futur</span>
               <span className="brand__sub">2006–2046</span>
             </span>
+            <span className="sr-only">, retour à l'accueil</span>
           </Link>
 
           <button className="icon-btn nav-toggle" aria-expanded={menuOpen} aria-controls="site-nav" onClick={() => setMenuOpen((o) => !o)} aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}>

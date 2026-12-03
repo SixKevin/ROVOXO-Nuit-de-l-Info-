@@ -326,7 +326,7 @@ select:hover, input:hover { border-color: var(--c-ink-2); }
 .state__pulse { width: 46px; height: 46px; border-radius: 50%; border: 3px solid var(--c-line); border-top-color: var(--c-memory); animation: spin 0.9s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .state--empty { justify-items: center; text-align: center; color: var(--c-ink-2); }
-.notfound__code { font-family: var(--f-display); font-size: clamp(5rem, 20vw, 10rem); line-height: 1; color: var(--c-paper-2); -webkit-text-stroke: 2px var(--c-line); }
+.notfound__code { font-family: var(--f-display); font-size: clamp(5rem, 20vw, 10rem); line-height: 1; color: var(--c-blue); opacity: 0.9; }
 
 /* Loader par défaut (remplacé par Litha Espresso si enregistré) */
 #msf-default-loader { position: fixed; top: 0; left: 0; right: 0; z-index: 200; height: 3px; overflow: hidden; }
