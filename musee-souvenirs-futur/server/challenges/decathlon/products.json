@@ -1,0 +1,1686 @@
+[
+  {
+    "id": "chaussettes-rando-lot",
+    "name": "Chaussettes de randonnée Hike 100",
+    "brand": "Quechua",
+    "sport": "Randonnée",
+    "category": "Chaussettes",
+    "era": "passe",
+    "year": 2026,
+    "kind": "essentiel",
+    "theme": "essentiel",
+    "tagline": "Des chaussettes solides, simples, qui ne glissent pas dans la chaussure.",
+    "price": 4.99,
+    "currency": "EUR",
+    "rating": {
+      "avg": 4.6,
+      "count": 12840
+    },
+    "media": {
+      "icon": "sock",
+      "alt": "Paire de chaussettes de randonnée grises à talon renforcé bleu"
+    },
+    "pitch": {
+      "debutant": "Une paire qui tient chaud aux pieds, sèche vite et résiste aux longues marches. Prenez votre pointure habituelle, choisissez un lot, c'est tout.",
+      "expert": "Maille mi-épaisse 62 % polyamide recyclé, zones talon/pointe renforcées en densité 2×, bord côte anti-glisse. Validée 500 km en laboratoire d'abrasion Martindale."
+    },
+    "benefits": [
+      {
+        "icon": "shield",
+        "title": "Ne trouent pas vite",
+        "plain": "Talon et bout renforcés, là où ça s'use."
+      },
+      {
+        "icon": "drop",
+        "title": "Sèchent vite",
+        "plain": "Le pied reste au sec, moins d'ampoules."
+      },
+      {
+        "icon": "check",
+        "title": "Ne glissent pas",
+        "plain": "Un bord élastique qui tient sans serrer."
+      }
+    ],
+    "packs": [
+      {
+        "qty": 1,
+        "price": 4.99,
+        "label": "1 paire"
+      },
+      {
+        "qty": 3,
+        "price": 11.99,
+        "label": "Lot de 3",
+        "best": true
+      },
+      {
+        "qty": 5,
+        "price": 17.99,
+        "label": "Lot de 5"
+      }
+    ],
+    "colors": [
+      {
+        "id": "gris",
+        "label": "Gris chiné"
+      },
+      {
+        "id": "marine",
+        "label": "Bleu marine"
+      },
+      {
+        "id": "kaki",
+        "label": "Kaki"
+      }
+    ],
+    "durability": [
+      {
+        "label": "Lavages testés",
+        "value": "100 cycles à 40 °C",
+        "plain": "Elles restent belles après 2 ans de lavages."
+      },
+      {
+        "label": "Abrasion talon",
+        "value": "500 km équivalents",
+        "plain": "Testées sur l'équivalent de 500 km de marche."
+      },
+      {
+        "label": "Garantie",
+        "value": "2 ans",
+        "plain": "Un trou trop tôt ? On les remplace."
+      }
+    ],
+    "specs": [
+      {
+        "group": "Matière",
+        "label": "Composition",
+        "value": "62 % polyamide recyclé, 35 % coton, 3 % élasthanne",
+        "plain": "Surtout du tissu recyclé, avec un peu de coton pour le confort.",
+        "level": "debutant"
+      },
+      {
+        "group": "Matière",
+        "label": "Grammage",
+        "value": "Mi-épais, 210 g/m²",
+        "plain": "Ni trop fines, ni trop chaudes.",
+        "level": "debutant"
+      },
+      {
+        "group": "Conception",
+        "label": "Renforts",
+        "value": "Talon + pointe, maille densité 2×",
+        "level": "expert"
+      },
+      {
+        "group": "Conception",
+        "label": "Coutures",
+        "value": "Pointe remaillée à plat",
+        "level": "expert"
+      },
+      {
+        "group": "Conception",
+        "label": "Hauteur",
+        "value": "Mi-mollet (21 cm)",
+        "plain": "Elles montent au-dessus de la chaussure.",
+        "level": "debutant"
+      },
+      {
+        "group": "Entretien",
+        "label": "Lavage",
+        "value": "Machine 40 °C, pas de sèche-linge",
+        "plain": "En machine, comme le reste.",
+        "level": "debutant"
+      },
+      {
+        "group": "Tests",
+        "label": "Abrasion",
+        "value": "Martindale 40 000 cycles",
+        "level": "expert"
+      },
+      {
+        "group": "Impact",
+        "label": "Empreinte",
+        "value": "0,42 kg CO₂e par paire",
+        "level": "expert"
+      }
+    ],
+    "sizes": {
+      "system": "shoe",
+      "options": [
+        {
+          "id": "35-38",
+          "min": 35,
+          "max": 38
+        },
+        {
+          "id": "39-42",
+          "min": 39,
+          "max": 42
+        },
+        {
+          "id": "43-46",
+          "min": 43,
+          "max": 46
+        },
+        {
+          "id": "47-50",
+          "min": 47,
+          "max": 50
+        }
+      ]
+    },
+    "ecosystem": {
+      "repairIndex": {
+        "score": 3.5,
+        "criteria": [
+          {
+            "label": "Reprisage possible",
+            "score": 4
+          },
+          {
+            "label": "Fil de couleur fourni",
+            "score": 3
+          },
+          {
+            "label": "Tutoriel vidéo",
+            "score": 4
+          }
+        ]
+      },
+      "secondLife": {
+        "available": false,
+        "note": "Vos chaussettes usées se déposent dans le bac textile du magasin : elles deviennent du rembourrage de tapis de sol."
+      },
+      "rental": null,
+      "terrain": [
+        {
+          "label": "Sentier",
+          "pct": 60
+        },
+        {
+          "label": "Ville",
+          "pct": 30
+        },
+        {
+          "label": "Montagne",
+          "pct": 10
+        }
+      ]
+    },
+    "accessories": [
+      {
+        "id": "semelles",
+        "name": "Semelles de confort",
+        "price": 9.99,
+        "icon": "layers",
+        "for": [
+          "debutant"
+        ],
+        "priority": 2,
+        "reason": {
+          "debutant": "Si vous marchez plus d'une heure, elles évitent les douleurs sous le pied.",
+          "expert": "Amorti EVA 4 mm, utile sur portages longs."
+        }
+      },
+      {
+        "id": "pansements",
+        "name": "Pansements anti-ampoules",
+        "price": 5.99,
+        "icon": "plus",
+        "for": [
+          "debutant",
+          "expert"
+        ],
+        "priority": 3,
+        "reason": {
+          "debutant": "À garder dans le sac : une ampoule peut gâcher une balade.",
+          "expert": "Hydrocolloïde, à poser dès la première rougeur."
+        }
+      },
+      {
+        "id": "chaussettes-merinos",
+        "name": "Chaussettes laine mérinos",
+        "price": 14.99,
+        "icon": "sock",
+        "for": [
+          "expert"
+        ],
+        "priority": 2,
+        "reason": {
+          "debutant": "Plus chaudes pour l'hiver.",
+          "expert": "Thermorégulation et anti-odeur pour l'itinérance multi-jours."
+        }
+      },
+      {
+        "id": "sac-linge",
+        "name": "Sac à linge compressible",
+        "price": 3.99,
+        "icon": "box",
+        "for": [
+          "expert"
+        ],
+        "priority": 1,
+        "reason": {
+          "debutant": "Pour ranger le linge sale dans le sac à dos.",
+          "expert": "Sépare le linge humide en bivouac, 18 g."
+        }
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "balade",
+        "label": "Balade du dimanche (2 h)",
+        "fit": 98,
+        "note": {
+          "debutant": "Parfait : c'est exactement leur usage.",
+          "expert": "Surdimensionné en renforts, mais aucun défaut."
+        }
+      },
+      {
+        "id": "gr20",
+        "label": "Itinérance 5 jours",
+        "fit": 72,
+        "note": {
+          "debutant": "Prenez le lot de 5 pour en changer chaque jour.",
+          "expert": "Coton = séchage plus lent en bivouac : préférez mérinos en complément."
+        }
+      },
+      {
+        "id": "ville",
+        "label": "Tous les jours en ville",
+        "fit": 90,
+        "note": {
+          "debutant": "Confortables même en baskets.",
+          "expert": "Hauteur mi-mollet, visible avec un short."
+        }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "r1",
+        "author": "Martine",
+        "profile": "debutant",
+        "rating": 5,
+        "date": "2026-10-12",
+        "title": "Enfin des chaussettes qui durent",
+        "text": "Je les ai depuis un an, toujours pas de trou au talon. Confortables pour mes balades avec le chien.",
+        "tags": [
+          "+durabilite",
+          "+confort"
+        ],
+        "helpful": 48
+      },
+      {
+        "id": "r2",
+        "author": "Yanis",
+        "profile": "expert",
+        "rating": 4,
+        "date": "2026-09-03",
+        "title": "Bon rapport qualité-prix",
+        "text": "Renforts efficaces, mais en itinérance elles sèchent moins vite qu'une mérinos. Pour la journée, rien à redire.",
+        "tags": [
+          "+prix",
+          "+durabilite",
+          "-sechage"
+        ],
+        "helpful": 31
+      },
+      {
+        "id": "r3",
+        "author": "Chloé",
+        "profile": "debutant",
+        "rating": 5,
+        "date": "2026-11-20",
+        "title": "Le lot de 3 vaut le coup",
+        "text": "Trois paires pour le prix de deux et demie, taille parfaite en 39-42.",
+        "tags": [
+          "+prix",
+          "+taille"
+        ],
+        "helpful": 22
+      },
+      {
+        "id": "r4",
+        "author": "Paul",
+        "profile": "expert",
+        "rating": 3,
+        "date": "2026-08-14",
+        "title": "Un peu chaudes en été",
+        "text": "Au-dessus de 25 °C le pied chauffe. Très bien en mi-saison.",
+        "tags": [
+          "-chaleur",
+          "+confort"
+        ],
+        "helpful": 17
+      },
+      {
+        "id": "r5",
+        "author": "Inès",
+        "profile": "debutant",
+        "rating": 5,
+        "date": "2026-07-29",
+        "title": "Zéro ampoule",
+        "text": "Première randonnée de 15 km et aucune ampoule. Je recommande.",
+        "tags": [
+          "+confort",
+          "+ampoules"
+        ],
+        "helpful": 40
+      },
+      {
+        "id": "r6",
+        "author": "Hugo",
+        "profile": "expert",
+        "rating": 4,
+        "date": "2026-11-02",
+        "title": "Bord côte bien pensé",
+        "text": "Ne glissent pas dans une chaussure montante. Pointe plate sans frottement.",
+        "tags": [
+          "+maintien",
+          "+confort"
+        ],
+        "helpful": 12
+      }
+    ],
+    "sections": {
+      "debutant": [
+        "benefits",
+        "sizeGuide",
+        "scenarios",
+        "ecosystem",
+        "accessories",
+        "reviews",
+        "specs"
+      ],
+      "expert": [
+        "specs",
+        "durability",
+        "sizeGuide",
+        "scenarios",
+        "ecosystem",
+        "accessories",
+        "reviews"
+      ]
+    }
+  },
+  {
+    "id": "gravel-van-rysel-grvl",
+    "name": "Vélo Gravel GRVL 900",
+    "brand": "Van Rysel",
+    "sport": "Cyclisme",
+    "category": "Vélo gravel",
+    "era": "passe",
+    "year": 2026,
+    "kind": "technique",
+    "theme": "technique",
+    "tagline": "Cadre carbone, transmission 1×12, pneus 45 mm : fait pour les chemins blancs et les longues sorties.",
+    "price": 2499,
+    "currency": "EUR",
+    "rating": {
+      "avg": 4.7,
+      "count": 386
+    },
+    "media": {
+      "icon": "bike",
+      "alt": "Vélo gravel noir à cintre évasé, pneus larges à crampons fins"
+    },
+    "note": "Fiche de démonstration : caractéristiques plausibles inspirées de la gamme, pas une fiche officielle.",
+    "pitch": {
+      "debutant": "Un vélo qui roule aussi bien sur la route que sur les chemins de terre. Léger, confortable sur de longues distances, avec des freins puissants même sous la pluie.",
+      "expert": "Cadre carbone monocoque à géométrie endurance (stack/reach 0,72 en M), passage de roue 50 mm, transmission SRAM Rival XPLR AXS 1×12 10-44, roues carbone 25 mm int., 8,6 kg en M sans pédales."
+    },
+    "benefits": [
+      {
+        "icon": "road",
+        "title": "Route et chemins",
+        "plain": "Un seul vélo pour le bitume et la terre."
+      },
+      {
+        "icon": "feather",
+        "title": "Léger",
+        "plain": "Moins de 9 kg : facile à porter dans un escalier."
+      },
+      {
+        "icon": "shield",
+        "title": "Freine bien sous la pluie",
+        "plain": "Freins à disque comme sur une moto."
+      },
+      {
+        "icon": "wrench",
+        "title": "Réparable en magasin",
+        "plain": "Pièces disponibles 10 ans, atelier dans 300 magasins."
+      }
+    ],
+    "specs": [
+      {
+        "group": "Cadre",
+        "label": "Matériau",
+        "value": "Carbone monocoque HM, fibres T800",
+        "plain": "Carbone : léger et rigide.",
+        "level": "debutant"
+      },
+      {
+        "group": "Cadre",
+        "label": "Poids cadre",
+        "value": "1 020 g (M, peint)",
+        "level": "expert"
+      },
+      {
+        "group": "Cadre",
+        "label": "Passage de pneus",
+        "value": "700 × 50 mm / 650b × 2,1\"",
+        "plain": "Accepte des pneus très larges pour plus de confort.",
+        "level": "debutant"
+      },
+      {
+        "group": "Cadre",
+        "label": "Axe & boîtier",
+        "value": "Traversants 12 × 142 / 12 × 100, BB86 Press-Fit",
+        "level": "expert"
+      },
+      {
+        "group": "Cadre",
+        "label": "Fixations",
+        "value": "3 porte-bidons, top-tube bag, garde-boue, porte-bagage",
+        "plain": "On peut y accrocher des sacoches pour voyager.",
+        "level": "debutant"
+      },
+      {
+        "group": "Transmission",
+        "label": "Groupe",
+        "value": "SRAM Rival XPLR AXS, électronique sans fil",
+        "plain": "Les vitesses passent par un bouton, sans câble.",
+        "level": "debutant"
+      },
+      {
+        "group": "Transmission",
+        "label": "Développement",
+        "value": "Plateau 40 dents, cassette 10-44, 12 vitesses",
+        "plain": "De quoi monter les côtes raides sans forcer.",
+        "level": "debutant"
+      },
+      {
+        "group": "Transmission",
+        "label": "Plage de braquets",
+        "value": "440 %, 0,91 → 4,0 m/tour de pédale",
+        "level": "expert"
+      },
+      {
+        "group": "Freinage",
+        "label": "Freins",
+        "value": "Disques hydrauliques, rotors 160/160 mm CenterLock",
+        "plain": "Puissants et faciles à doser.",
+        "level": "debutant"
+      },
+      {
+        "group": "Roues",
+        "label": "Jantes",
+        "value": "Carbone 35 mm, largeur interne 25 mm, tubeless ready",
+        "level": "expert"
+      },
+      {
+        "group": "Roues",
+        "label": "Moyeux",
+        "value": "DT Swiss 370, roue libre 36 dents",
+        "level": "expert"
+      },
+      {
+        "group": "Roues",
+        "label": "Pneus",
+        "value": "Hutchinson Touareg 700 × 45 mm, tubeless",
+        "plain": "Larges et sans chambre à air : moins de crevaisons.",
+        "level": "debutant"
+      },
+      {
+        "group": "Poste de pilotage",
+        "label": "Cintre",
+        "value": "Aluminium flare 16°, 420 mm (M)",
+        "level": "expert"
+      },
+      {
+        "group": "Poste de pilotage",
+        "label": "Tige de selle",
+        "value": "Carbone 27,2 mm, déport 0 mm, flex 12 mm",
+        "level": "expert"
+      },
+      {
+        "group": "Général",
+        "label": "Poids total",
+        "value": "8,6 kg (M, sans pédales)",
+        "plain": "Moins de 9 kg.",
+        "level": "debutant"
+      },
+      {
+        "group": "Général",
+        "label": "Poids max. autorisé",
+        "value": "120 kg cycliste + bagages",
+        "level": "expert"
+      }
+    ],
+    "geometry": {
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "rows": [
+        {
+          "key": "stack",
+          "label": "Stack",
+          "unit": "mm",
+          "values": [
+            545,
+            568,
+            590,
+            612
+          ],
+          "plain": "Hauteur du guidon : plus c'est haut, plus on est redressé.",
+          "level": "debutant"
+        },
+        {
+          "key": "reach",
+          "label": "Reach",
+          "unit": "mm",
+          "values": [
+            383,
+            392,
+            401,
+            410
+          ],
+          "plain": "Distance jusqu'au guidon : plus c'est court, moins on s'étire.",
+          "level": "debutant"
+        },
+        {
+          "key": "seatTube",
+          "label": "Tube de selle",
+          "unit": "mm",
+          "values": [
+            480,
+            520,
+            550,
+            580
+          ],
+          "level": "expert"
+        },
+        {
+          "key": "topTube",
+          "label": "Tube horizontal effectif",
+          "unit": "mm",
+          "values": [
+            535,
+            555,
+            572,
+            590
+          ],
+          "level": "expert"
+        },
+        {
+          "key": "headAngle",
+          "label": "Angle de direction",
+          "unit": "°",
+          "values": [
+            70.5,
+            71,
+            71.5,
+            71.5
+          ],
+          "level": "expert"
+        },
+        {
+          "key": "seatAngle",
+          "label": "Angle de selle",
+          "unit": "°",
+          "values": [
+            74,
+            73.5,
+            73.5,
+            73
+          ],
+          "level": "expert"
+        },
+        {
+          "key": "chainstay",
+          "label": "Bases",
+          "unit": "mm",
+          "values": [
+            425,
+            425,
+            430,
+            430
+          ],
+          "level": "expert"
+        },
+        {
+          "key": "wheelbase",
+          "label": "Empattement",
+          "unit": "mm",
+          "values": [
+            1024,
+            1038,
+            1056,
+            1074
+          ],
+          "plain": "Plus il est long, plus le vélo est stable.",
+          "level": "debutant"
+        },
+        {
+          "key": "bbDrop",
+          "label": "Drop du pédalier",
+          "unit": "mm",
+          "values": [
+            72,
+            72,
+            74,
+            74
+          ],
+          "level": "expert"
+        },
+        {
+          "key": "trail",
+          "label": "Chasse",
+          "unit": "mm",
+          "values": [
+            68,
+            63,
+            60,
+            60
+          ],
+          "level": "expert"
+        }
+      ]
+    },
+    "sizes": {
+      "system": "frame",
+      "options": [
+        {
+          "id": "S",
+          "minHeight": 160,
+          "maxHeight": 170
+        },
+        {
+          "id": "M",
+          "minHeight": 170,
+          "maxHeight": 179
+        },
+        {
+          "id": "L",
+          "minHeight": 179,
+          "maxHeight": 187
+        },
+        {
+          "id": "XL",
+          "minHeight": 187,
+          "maxHeight": 197
+        }
+      ],
+      "inseamFactor": 0.665,
+      "frameBySize": {
+        "S": 49,
+        "M": 52,
+        "L": 55,
+        "XL": 58
+      }
+    },
+    "workshop": {
+      "partsYears": 10,
+      "stores": [
+        {
+          "id": "lille",
+          "name": "Atelier Lille Centre",
+          "delayDays": 1
+        },
+        {
+          "id": "lyon",
+          "name": "Atelier Lyon Part-Dieu",
+          "delayDays": 2
+        },
+        {
+          "id": "paris",
+          "name": "Atelier Paris Madeleine",
+          "delayDays": 3
+        }
+      ],
+      "services": [
+        {
+          "label": "Réglage offert après 1 mois",
+          "price": 0,
+          "duration": "30 min"
+        },
+        {
+          "label": "Révision complète",
+          "price": 69,
+          "duration": "1 h 30"
+        },
+        {
+          "label": "Purge freins hydrauliques",
+          "price": 25,
+          "duration": "40 min"
+        },
+        {
+          "label": "Montage tubeless",
+          "price": 20,
+          "duration": "30 min"
+        }
+      ]
+    },
+    "ecosystem": {
+      "repairIndex": {
+        "score": 8.2,
+        "criteria": [
+          {
+            "label": "Documentation",
+            "score": 9
+          },
+          {
+            "label": "Démontabilité",
+            "score": 8
+          },
+          {
+            "label": "Pièces détachées (10 ans)",
+            "score": 9
+          },
+          {
+            "label": "Prix des pièces",
+            "score": 7
+          }
+        ]
+      },
+      "secondLife": {
+        "available": true,
+        "price": 1690,
+        "condition": "Très bon état, révisé et garanti 1 an",
+        "buyback": 1150,
+        "note": "Reprise de votre ancien vélo en bon d'achat."
+      },
+      "rental": {
+        "perDay": 45,
+        "perWeek": 190,
+        "note": "Testez-le un week-end avant d'acheter : la location est déduite si vous achetez."
+      },
+      "terrain": [
+        {
+          "label": "Route",
+          "pct": 40
+        },
+        {
+          "label": "Chemins blancs",
+          "pct": 45
+        },
+        {
+          "label": "Single tracks",
+          "pct": 15
+        }
+      ]
+    },
+    "accessories": [
+      {
+        "id": "casque",
+        "name": "Casque route/gravel",
+        "price": 59,
+        "icon": "helmet",
+        "for": [
+          "debutant",
+          "expert"
+        ],
+        "priority": 3,
+        "reason": {
+          "debutant": "Indispensable : protège votre tête en cas de chute.",
+          "expert": "MIPS, 260 g, ventilation 18 ouvertures."
+        }
+      },
+      {
+        "id": "eclairage",
+        "name": "Kit éclairage USB",
+        "price": 29,
+        "icon": "sun",
+        "for": [
+          "debutant"
+        ],
+        "priority": 3,
+        "reason": {
+          "debutant": "Pour voir et être vu dès que le jour baisse (obligatoire la nuit).",
+          "expert": "400 lm avant, feu arrière à détection de freinage."
+        }
+      },
+      {
+        "id": "kit-crevaison",
+        "name": "Kit réparation tubeless",
+        "price": 19,
+        "icon": "wrench",
+        "for": [
+          "debutant",
+          "expert"
+        ],
+        "priority": 2,
+        "reason": {
+          "debutant": "Pour réparer une crevaison en 2 minutes sans démonter la roue.",
+          "expert": "Mèches + insert CO₂ 25 g."
+        }
+      },
+      {
+        "id": "capteur-puissance",
+        "name": "Pédales capteur de puissance",
+        "price": 549,
+        "icon": "gauge",
+        "for": [
+          "expert"
+        ],
+        "priority": 2,
+        "reason": {
+          "debutant": "Mesure l'effort fourni.",
+          "expert": "Double face ±1 %, ANT+/BLE, pour piloter vos séances au watt près."
+        }
+      },
+      {
+        "id": "sacoche",
+        "name": "Sacoche de cadre bikepacking 4 L",
+        "price": 39,
+        "icon": "box",
+        "for": [
+          "expert"
+        ],
+        "priority": 1,
+        "reason": {
+          "debutant": "Pour emporter un pique-nique.",
+          "expert": "Compatible fixations du tube horizontal, étanche IPX4."
+        }
+      },
+      {
+        "id": "pedales",
+        "name": "Pédales mixtes plates / auto",
+        "price": 35,
+        "icon": "layers",
+        "for": [
+          "debutant"
+        ],
+        "priority": 2,
+        "reason": {
+          "debutant": "Le vélo est livré sans pédales : celles-ci marchent avec vos baskets.",
+          "expert": "SPD une face, plateforme l'autre."
+        }
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "velotaf",
+        "label": "Trajet travail 15 km",
+        "fit": 85,
+        "note": {
+          "debutant": "Rapide et confortable. Ajoutez garde-boue et éclairage.",
+          "expert": "Fixations garde-boue présentes ; pneus 40 mm slick conseillés."
+        }
+      },
+      {
+        "id": "chemins",
+        "label": "Chemins blancs le week-end",
+        "fit": 97,
+        "note": {
+          "debutant": "C'est son terrain préféré.",
+          "expert": "Géométrie endurance + 45 mm à 2,2 bar : sweet spot."
+        }
+      },
+      {
+        "id": "bikepacking",
+        "label": "Bikepacking 3 jours",
+        "fit": 88,
+        "note": {
+          "debutant": "Possible avec des sacoches, prévoyez un essai avant.",
+          "expert": "3 PB + top-tube ; braquet 40×44 juste en côte chargée > 12 %."
+        }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "g1",
+        "author": "Thomas",
+        "profile": "expert",
+        "rating": 5,
+        "date": "2026-10-30",
+        "title": "Rapport poids/prix imbattable",
+        "text": "8,7 kg en L, AXS sans fil, roues carbone : à ce prix je ne vois pas d'équivalent. Géométrie stable en descente sur gravier.",
+        "tags": [
+          "+prix",
+          "+poids",
+          "+stabilite"
+        ],
+        "helpful": 64
+      },
+      {
+        "id": "g2",
+        "author": "Sarah",
+        "profile": "debutant",
+        "rating": 5,
+        "date": "2026-09-18",
+        "title": "Mon premier vrai vélo",
+        "text": "Le guide des tailles m'a conseillé un M, parfait pour 1,72 m. Les vitesses électroniques, c'est magique pour débuter.",
+        "tags": [
+          "+taille",
+          "+facilite"
+        ],
+        "helpful": 41
+      },
+      {
+        "id": "g3",
+        "author": "Karim",
+        "profile": "expert",
+        "rating": 4,
+        "date": "2026-08-02",
+        "title": "Manque un plateau en montagne",
+        "text": "En 1×12 avec 40 dents, c'est juste dans les cols chargé. Sinon, cadre impeccable et passage de roue généreux.",
+        "tags": [
+          "-braquet",
+          "+cadre"
+        ],
+        "helpful": 38
+      },
+      {
+        "id": "g4",
+        "author": "Léa",
+        "profile": "debutant",
+        "rating": 4,
+        "date": "2026-11-11",
+        "title": "Super, mais pas de pédales",
+        "text": "J'ai été surprise qu'il soit livré sans pédales. Le vendeur m'a tout expliqué et l'atelier a fait le réglage offert.",
+        "tags": [
+          "-pedales",
+          "+atelier"
+        ],
+        "helpful": 29
+      },
+      {
+        "id": "g5",
+        "author": "Marc",
+        "profile": "expert",
+        "rating": 3,
+        "date": "2026-07-21",
+        "title": "Boîtier press-fit",
+        "text": "Un léger grincement au bout de 3 000 km, réglé en atelier sous garantie. J'aurais préféré un boîtier fileté.",
+        "tags": [
+          "-boitier",
+          "+atelier"
+        ],
+        "helpful": 22
+      },
+      {
+        "id": "g6",
+        "author": "Julie",
+        "profile": "debutant",
+        "rating": 5,
+        "date": "2026-10-05",
+        "title": "Confortable sur 80 km",
+        "text": "Première sortie longue sans mal de dos. Les gros pneus absorbent tout.",
+        "tags": [
+          "+confort"
+        ],
+        "helpful": 33
+      }
+    ],
+    "sections": {
+      "debutant": [
+        "benefits",
+        "sizeGuide",
+        "scenarios",
+        "specs",
+        "workshop",
+        "ecosystem",
+        "accessories",
+        "reviews",
+        "geometry"
+      ],
+      "expert": [
+        "specs",
+        "geometry",
+        "sizeGuide",
+        "workshop",
+        "scenarios",
+        "ecosystem",
+        "accessories",
+        "reviews"
+      ]
+    },
+    "displayName": "GRVL 900",
+    "subtitle": "Un seul vélo pour la route et les chemins",
+    "collection": "Collection Mobilité & Énergie",
+    "story": {
+      "debutant": [
+        "Vers 2020, beaucoup de cyclistes voulaient quitter la route pour les chemins de terre, sans acheter deux vélos.",
+        "Le gravel est né de cette envie : un vélo léger comme un vélo de route, mais avec des pneus larges et une position plus confortable.",
+        "Le GRVL 900 est l'un de ces vélos, rapporté de 2026 pour le musée."
+      ],
+      "expert": [
+        "Le gravel s'est imposé au début des années 2020 comme la synthèse entre route endurance et VTT XC léger.",
+        "Le GRVL 900 en reprend les standards : cadre carbone à géométrie endurance, passage de 50 mm, transmission 1×12 sans fil, roues carbone 25 mm internes, tubeless.",
+        "Fiche de démonstration : caractéristiques plausibles, non officielles."
+      ]
+    },
+    "quote": "Le meilleur chemin est souvent celui qui n'est pas goudronné.",
+    "timeline": [
+      {
+        "year": 2019,
+        "label": "Van Rysel, marque vélo de route de Decathlon"
+      },
+      {
+        "year": 2021,
+        "label": "L'essor du gravel"
+      },
+      {
+        "year": 2024,
+        "label": "Essais sur chemins blancs"
+      },
+      {
+        "year": 2026,
+        "label": "Arrivée au musée"
+      }
+    ],
+    "impact": {
+      "debutant": "Le gravel a donné envie à beaucoup de gens de partir à vélo le week-end, loin des voitures, sur des chemins qu'on ne voyait qu'à pied.",
+      "expert": "Le segment gravel a tiré l'industrie vers des pneus plus larges, le tubeless et les transmissions 1× ; il a aussi relancé le bikepacking."
+    },
+    "regard": "Le GRVL 900 raconte un moment où le vélo a cessé de choisir entre vitesse et liberté."
+  },
+  {
+    "id": "velo-orbit-2046",
+    "name": "Vélo ORBIT 2046",
+    "brand": "Van Rysel",
+    "sport": "Cyclisme",
+    "category": "Gravel adaptatif",
+    "era": "futur",
+    "year": 2046,
+    "kind": "technique",
+    "theme": "futur",
+    "tagline": "Le vélo qui s'adapte à vous : sa géométrie, son assistance et ses pneus changent selon le terrain.",
+    "price": 3290,
+    "currency": "EUR",
+    "rating": {
+      "avg": 4.9,
+      "count": 2046
+    },
+    "media": {
+      "icon": "bike",
+      "alt": "Vélo futuriste au cadre fin couleur lin, sans câbles, aux pneus pleins alvéolés",
+      "hero": "orbit-vitrine"
+    },
+    "note": "Souvenir du futur : ce vélo n'existe pas encore. Tout ce qui suit est imaginé.",
+    "pitch": {
+      "debutant": "Vous montez dessus, il se règle tout seul à votre taille. Il vous aide un peu dans les côtes, ne crève jamais et se répare presque entièrement en magasin. Il est fabriqué avec des matériaux recyclés.",
+      "expert": "Cadre lin/graphène recyclé à rigidité pilotée (±18 %), géométrie active (stack ±15 mm, reach ±10 mm) asservie au terrain, assistance neuro-adaptative 0-120 W lissée sur EMG, batterie solide sodium 180 Wh rechargée au freinage, transmission courroie + boîte prédictive 14 rapports, pneus non pneumatiques auto-cicatrisants. 6,9 kg."
+    },
+    "benefits": [
+      {
+        "icon": "ruler",
+        "title": "Se règle tout seul",
+        "plain": "Une seule taille pour les personnes de 1,55 m à 2 m."
+      },
+      {
+        "icon": "spark",
+        "title": "Vous aide dans les côtes",
+        "plain": "Une petite aide qui s'allume seulement quand vous fatiguez."
+      },
+      {
+        "icon": "shield",
+        "title": "Ne crève jamais",
+        "plain": "Des pneus sans air qui se referment tout seuls."
+      },
+      {
+        "icon": "leaf",
+        "title": "Presque 100 % recyclable",
+        "plain": "Fabriqué en Europe avec du lin et des matériaux récupérés."
+      }
+    ],
+    "specs": [
+      {
+        "group": "Cadre",
+        "label": "Matériau",
+        "value": "Composite lin (60 %) + graphène recyclé, résine biosourcée",
+        "plain": "Une fibre végétale renforcée : solide et légère.",
+        "level": "debutant"
+      },
+      {
+        "group": "Cadre",
+        "label": "Rigidité pilotée",
+        "value": "Alliage à mémoire de forme, ±18 % en torsion, 4 profils",
+        "level": "expert"
+      },
+      {
+        "group": "Cadre",
+        "label": "Géométrie active",
+        "value": "Stack ±15 mm, reach ±10 mm, actionneurs linéaires 40 ms",
+        "plain": "Le guidon monte en montée et descend en descente.",
+        "level": "debutant"
+      },
+      {
+        "group": "Cadre",
+        "label": "Passeport matière",
+        "value": "Puce NFC : traçabilité 34 composants, 98 % recyclable",
+        "level": "expert"
+      },
+      {
+        "group": "Assistance",
+        "label": "Type",
+        "value": "Neuro-adaptative, 0-120 W, lissée sur capteurs EMG du cuissard",
+        "plain": "Elle sent quand vos jambes fatiguent et vous aide juste ce qu'il faut.",
+        "level": "debutant"
+      },
+      {
+        "group": "Assistance",
+        "label": "Batterie",
+        "value": "Solide sodium-ion 180 Wh, 1 900 g, 3 000 cycles",
+        "level": "expert"
+      },
+      {
+        "group": "Assistance",
+        "label": "Autonomie",
+        "value": "160 km en mode Éco, recharge régénérative au freinage +12 %",
+        "plain": "Environ une semaine de trajets sans la recharger.",
+        "level": "debutant"
+      },
+      {
+        "group": "Assistance",
+        "label": "Film solaire",
+        "value": "Cellules pérovskite sur tube supérieur, 6 W crête",
+        "level": "expert"
+      },
+      {
+        "group": "Transmission",
+        "label": "Système",
+        "value": "Courroie carbone + boîte prédictive 14 rapports dans le pédalier",
+        "plain": "Les vitesses changent toutes seules, sans chaîne à graisser.",
+        "level": "debutant"
+      },
+      {
+        "group": "Transmission",
+        "label": "Plage",
+        "value": "600 %, passage anticipé via carte topographique",
+        "level": "expert"
+      },
+      {
+        "group": "Transmission",
+        "label": "Entretien",
+        "value": "Courroie 30 000 km, boîte étanche IP68, vidange 20 000 km",
+        "level": "expert"
+      },
+      {
+        "group": "Roues",
+        "label": "Pneus",
+        "value": "Non pneumatiques, alvéoles polymère auto-cicatrisant, 48 mm",
+        "plain": "Plus jamais de crevaison.",
+        "level": "debutant"
+      },
+      {
+        "group": "Roues",
+        "label": "Amortissement",
+        "value": "Alvéoles à densité variable, équivalent 1,8 → 3,2 bar piloté",
+        "level": "expert"
+      },
+      {
+        "group": "Sécurité",
+        "label": "Détection",
+        "value": "Radar 360° + LiDAR avant, alerte haptique dans le cintre",
+        "plain": "Le guidon vibre si une voiture arrive trop vite derrière vous.",
+        "level": "debutant"
+      },
+      {
+        "group": "Sécurité",
+        "label": "Éclairage",
+        "value": "Matrice LED adaptative 1 200 lm, feu stop intégré",
+        "level": "expert"
+      },
+      {
+        "group": "Sécurité",
+        "label": "Antivol",
+        "value": "Blocage moteur + géolocalisation, déverrouillage biométrique",
+        "plain": "Le vélo ne roule que pour vous.",
+        "level": "debutant"
+      },
+      {
+        "group": "Données",
+        "label": "Jumeau numérique",
+        "value": "Diagnostic d'usure prédictif, partagé avec l'atelier (opt-in)",
+        "level": "expert"
+      },
+      {
+        "group": "Données",
+        "label": "Vie privée",
+        "value": "Traitement embarqué, aucune donnée envoyée sans accord",
+        "plain": "Vos trajets restent à vous.",
+        "level": "debutant"
+      },
+      {
+        "group": "Général",
+        "label": "Poids",
+        "value": "6,9 kg (batterie incluse)",
+        "plain": "Plus léger qu'un vélo de course de 2026.",
+        "level": "debutant"
+      },
+      {
+        "group": "Général",
+        "label": "Fabrication",
+        "value": "Lille, 2046, bilan 38 kg CO₂e cycle de vie",
+        "level": "expert"
+      }
+    ],
+    "geometry": {
+      "adaptive": true,
+      "sizes": [
+        "Mode Ville",
+        "Mode Gravel",
+        "Mode Aéro"
+      ],
+      "rows": [
+        {
+          "key": "stack",
+          "label": "Stack",
+          "unit": "mm",
+          "values": [
+            610,
+            585,
+            560
+          ],
+          "plain": "Hauteur du guidon : le vélo la change selon le mode.",
+          "level": "debutant"
+        },
+        {
+          "key": "reach",
+          "label": "Reach",
+          "unit": "mm",
+          "values": [
+            380,
+            392,
+            402
+          ],
+          "plain": "Distance au guidon : courte en ville, longue en aéro.",
+          "level": "debutant"
+        },
+        {
+          "key": "headAngle",
+          "label": "Angle de direction",
+          "unit": "°",
+          "values": [
+            70,
+            71,
+            72.5
+          ],
+          "level": "expert"
+        },
+        {
+          "key": "seatAngle",
+          "label": "Angle de selle",
+          "unit": "°",
+          "values": [
+            73,
+            73.5,
+            75
+          ],
+          "level": "expert"
+        },
+        {
+          "key": "wheelbase",
+          "label": "Empattement",
+          "unit": "mm",
+          "values": [
+            1050,
+            1040,
+            1010
+          ],
+          "plain": "Plus long = plus stable.",
+          "level": "debutant"
+        },
+        {
+          "key": "bbDrop",
+          "label": "Drop du pédalier",
+          "unit": "mm",
+          "values": [
+            70,
+            74,
+            72
+          ],
+          "level": "expert"
+        },
+        {
+          "key": "trail",
+          "label": "Chasse",
+          "unit": "mm",
+          "values": [
+            70,
+            63,
+            56
+          ],
+          "level": "expert"
+        }
+      ]
+    },
+    "sizes": {
+      "system": "adaptive",
+      "minHeight": 155,
+      "maxHeight": 200,
+      "saddleFactor": 0.883
+    },
+    "workshop": {
+      "partsYears": 25,
+      "stores": [
+        {
+          "id": "lille",
+          "name": "Atelier Lille — robot de réparation",
+          "delayDays": 0
+        },
+        {
+          "id": "lyon",
+          "name": "Atelier Lyon Confluence",
+          "delayDays": 1
+        },
+        {
+          "id": "drone",
+          "name": "Atelier mobile à domicile",
+          "delayDays": 1
+        }
+      ],
+      "services": [
+        {
+          "label": "Diagnostic jumeau numérique",
+          "price": 0,
+          "duration": "5 min"
+        },
+        {
+          "label": "Remplacement module batterie",
+          "price": 49,
+          "duration": "15 min"
+        },
+        {
+          "label": "Recyclage alvéoles pneus",
+          "price": 0,
+          "duration": "20 min"
+        },
+        {
+          "label": "Mise à jour boîte prédictive",
+          "price": 0,
+          "duration": "à distance"
+        }
+      ]
+    },
+    "ecosystem": {
+      "repairIndex": {
+        "score": 9.4,
+        "criteria": [
+          {
+            "label": "Modules clipsables",
+            "score": 10
+          },
+          {
+            "label": "Pièces (25 ans)",
+            "score": 10
+          },
+          {
+            "label": "Diagnostic auto",
+            "score": 9
+          },
+          {
+            "label": "Outils standards",
+            "score": 8.5
+          }
+        ]
+      },
+      "secondLife": {
+        "available": true,
+        "price": 1890,
+        "condition": "Reconditionné, nouvelle batterie, garanti 3 ans",
+        "buyback": 1400,
+        "note": "Le cadre est conçu pour 3 vies : il est repris, révisé et revendu."
+      },
+      "rental": {
+        "perDay": 12,
+        "perWeek": 59,
+        "note": "Abonnement « Vélo à vie » : 29 €/mois, entretien et remplacement inclus."
+      },
+      "terrain": [
+        {
+          "label": "Ville",
+          "pct": 35
+        },
+        {
+          "label": "Chemins",
+          "pct": 45
+        },
+        {
+          "label": "Route rapide",
+          "pct": 20
+        }
+      ]
+    },
+    "accessories": [
+      {
+        "id": "cuissard-emg",
+        "name": "Cuissard capteurs EMG",
+        "price": 129,
+        "icon": "chip",
+        "for": [
+          "expert"
+        ],
+        "priority": 3,
+        "reason": {
+          "debutant": "Rend l'assistance encore plus douce.",
+          "expert": "Active le mode neuro-adaptatif complet : lissage sur 6 groupes musculaires."
+        }
+      },
+      {
+        "id": "casque-airbag",
+        "name": "Col airbag connecté",
+        "price": 199,
+        "icon": "helmet",
+        "for": [
+          "debutant",
+          "expert"
+        ],
+        "priority": 3,
+        "reason": {
+          "debutant": "Se gonfle en 0,1 seconde si vous tombez. Plus léger qu'un casque.",
+          "expert": "Déclenchement IMU 200 Hz, certifié EN 1078-2044."
+        }
+      },
+      {
+        "id": "sacoches-modulaires",
+        "name": "Sacoches magnétiques 2 × 12 L",
+        "price": 89,
+        "icon": "box",
+        "for": [
+          "debutant"
+        ],
+        "priority": 2,
+        "reason": {
+          "debutant": "Pour les courses : elles se clipsent en un geste.",
+          "expert": "Fixation magnétique 40 kg, compensation de poids par l'assistance."
+        }
+      },
+      {
+        "id": "module-solaire",
+        "name": "Module batterie solaire +90 Wh",
+        "price": 149,
+        "icon": "sun",
+        "for": [
+          "expert"
+        ],
+        "priority": 2,
+        "reason": {
+          "debutant": "Pour rouler plus loin.",
+          "expert": "+80 km en Éco, hot-swap sans outil, pour l'itinérance hors réseau."
+        }
+      },
+      {
+        "id": "cours",
+        "name": "Cours « Premier vélo » (1 h)",
+        "price": 0,
+        "icon": "chat",
+        "for": [
+          "debutant"
+        ],
+        "priority": 3,
+        "reason": {
+          "debutant": "Un coach vous apprend les réglages et à rouler en sécurité. Offert.",
+          "expert": "Inutile pour vous."
+        }
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "velotaf",
+        "label": "Trajet travail 15 km",
+        "fit": 99,
+        "note": {
+          "debutant": "Il passe en mode Ville tout seul et vous arrivez sans transpirer.",
+          "expert": "Assistance plafonnée 25 km/h, radar 360° utile en trafic dense."
+        }
+      },
+      {
+        "id": "chemins",
+        "label": "Chemins blancs le week-end",
+        "fit": 94,
+        "note": {
+          "debutant": "Les pneus s'adoucissent sur les cailloux.",
+          "expert": "Mode Gravel : densité alvéoles ~2,1 bar équivalent, stack +25 mm."
+        }
+      },
+      {
+        "id": "tour",
+        "label": "Tour d'Europe en 30 jours",
+        "fit": 90,
+        "note": {
+          "debutant": "Le soleil recharge la batterie pendant que vous roulez.",
+          "expert": "Module +90 Wh conseillé ; réseau d'ateliers dans 41 pays."
+        }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "o1",
+        "author": "Aïcha (2046)",
+        "profile": "debutant",
+        "rating": 5,
+        "date": "2046-03-14",
+        "title": "Je n'avais pas fait de vélo depuis 20 ans",
+        "text": "Il s'est réglé à ma taille en 3 secondes. Dans les côtes, je sens une petite main dans le dos. Je vais au travail tous les jours maintenant.",
+        "tags": [
+          "+facilite",
+          "+assistance"
+        ],
+        "helpful": 210
+      },
+      {
+        "id": "o2",
+        "author": "Noé (2046)",
+        "profile": "expert",
+        "rating": 5,
+        "date": "2046-02-02",
+        "title": "La géométrie active change tout",
+        "text": "Passage Gravel→Aéro en 40 ms dans les relances : on gagne 8 % de CdA sans perdre en confort. La boîte prédictive anticipe vraiment les rampes.",
+        "tags": [
+          "+geometrie",
+          "+transmission"
+        ],
+        "helpful": 156
+      },
+      {
+        "id": "o3",
+        "author": "Lin (2046)",
+        "profile": "expert",
+        "rating": 4,
+        "date": "2046-04-20",
+        "title": "Pneus pleins un peu lents sur route",
+        "text": "Excellents en chemins, mais sur bitume lisse on perd environ 6 W par rapport à un tubeless. Le compromis vaut le coup pour zéro crevaison.",
+        "tags": [
+          "-rendement",
+          "+fiabilite"
+        ],
+        "helpful": 98
+      },
+      {
+        "id": "o4",
+        "author": "Bastien (2046)",
+        "profile": "debutant",
+        "rating": 5,
+        "date": "2046-05-01",
+        "title": "Réparé en 15 minutes",
+        "text": "Batterie fatiguée après 6 ans : l'atelier a changé le module pendant que je prenais un café.",
+        "tags": [
+          "+atelier",
+          "+reparabilite"
+        ],
+        "helpful": 120
+      },
+      {
+        "id": "o5",
+        "author": "Sofia (2046)",
+        "profile": "expert",
+        "rating": 4,
+        "date": "2046-01-09",
+        "title": "Données bien protégées",
+        "text": "Apprécié le traitement embarqué. Dommage que l'export des données brutes EMG soit réservé au cuissard de la marque.",
+        "tags": [
+          "+vie-privee",
+          "-ecosysteme-ferme"
+        ],
+        "helpful": 61
+      }
+    ],
+    "sections": {
+      "debutant": [
+        "benefits",
+        "sizeGuide",
+        "scenarios",
+        "specs",
+        "ecosystem",
+        "workshop",
+        "accessories",
+        "reviews"
+      ],
+      "expert": [
+        "specs",
+        "geometry",
+        "sizeGuide",
+        "scenarios",
+        "workshop",
+        "ecosystem",
+        "accessories",
+        "reviews"
+      ]
+    },
+    "displayName": "ORBIT 2046",
+    "subtitle": "Le vélo qui a réinventé la liberté",
+    "collection": "Collection Mobilité & Énergie",
+    "story": {
+      "debutant": [
+        "En 2038, se déplacer était devenu compliqué. Les villes étaient saturées, l'énergie coûtait cher et les transports habituels ne suffisaient plus.",
+        "Une équipe de Van Rysel a alors imaginé un vélo qui s'adapte tout seul à la personne qui le conduit, à la route et à la fatigue.",
+        "Après huit années de recherche, l'ORBIT est sorti en 2046. On monte dessus, il se règle, et on part."
+      ],
+      "expert": [
+        "En 2038, la congestion urbaine et le prix de l'énergie rendaient la mobilité individuelle motorisée intenable, sans que le vélo classique ne couvre les distances périurbaines.",
+        "Le cahier des charges de Van Rysel : un cadre à géométrie active (stack ±15 mm, reach ±10 mm), une assistance plafonnée à 120 W pilotée par EMG, une transmission sans entretien et des pneus non pneumatiques.",
+        "Huit ans de développement, 34 composants tracés par passeport matière et 98 % de recyclabilité : l'ORBIT sort en 2046 à 6,9 kg."
+      ]
+    },
+    "quote": "Le futur ne se construit pas en allant toujours plus vite, mais en apprenant à avancer autrement.",
+    "timeline": [
+      {
+        "year": 2038,
+        "label": "Le défi des villes"
+      },
+      {
+        "year": 2041,
+        "label": "Les premiers prototypes"
+      },
+      {
+        "year": 2044,
+        "label": "Les tests sur terrain"
+      },
+      {
+        "year": 2046,
+        "label": "Lancement d'ORBIT"
+      }
+    ],
+    "impact": {
+      "debutant": "L'ORBIT a rendu le vélo possible pour beaucoup plus de monde : on va plus loin sans se fatiguer, et il ne tombe presque jamais en panne. En ville, il a fait baisser les émissions liées aux trajets et redonné au vélo sa place dans le quotidien.",
+      "expert": "Avec une autonomie de 160 km, 25 ans de pièces garanties et un cadre conçu pour trois vies, l'ORBIT a déplacé le point d'équilibre entre voiture et vélo sur les trajets de 10 à 30 km. Bilan cycle de vie : 38 kg CO₂e."
+    },
+    "regard": "L'ORBIT 2046 est bien plus qu'un vélo. C'est le symbole d'une époque où l'innovation et l'écologie ont enfin marché ensemble."
+  }
+]
