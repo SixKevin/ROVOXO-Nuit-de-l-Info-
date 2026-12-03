@@ -407,3 +407,14 @@ select:hover, input:hover { border-color: var(--c-ink-2); }
 @keyframes tj-glitch { 0% { transform: translateX(-3px); text-shadow: 3px 0 var(--c-future), -3px 0 var(--c-memory); } 50% { transform: translateX(3px); } 100% { transform: none; text-shadow: none; } }
 :root[data-theme='2046'] .ecard__plate, :root[data-theme='2046'] .exhibit__plate { background-color: #163a63; color: #eaf6ff; }
 :root[data-theme='2046'] .ecard--futur .ecard__plate, :root[data-theme='2046'] .exhibit--futur .exhibit__plate { background-color: #0f4e57; color: var(--c-future); }
+
+/* Masquer le badge injecté par Netlify */
+iframe#nl-badge-frame,
+iframe[data-nl-ready] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  pointer-events: none !important;
+}
