@@ -3,18 +3,52 @@
     "id": "ensemble",
     "title": "Personne n'invente seul",
     "intro": "Exposition éphémère : des réussites nées d'équipes, de collectifs et de voisins.",
-    "exhibitIds": ["repair-cafe", "greniers-communs", "philae-comete", "interprete-signes"]
+    "exhibitIds": [
+      "repair-cafe",
+      "greniers-communs",
+      "cartographie-haiti",
+      "accord-de-paris",
+      "universite-grands-parents",
+      "philae-comete"
+    ]
   },
   {
     "id": "reparer",
     "title": "Réparer le monde",
     "intro": "Exposition éphémère : corps, planète, objets… tout ce que l'Humanité a appris à réparer.",
-    "exhibitIds": ["crispr-cas9", "beton-puits-carbone", "enzyme-mange-plastique", "repair-cafe"]
+    "exhibitIds": [
+      "crispr-cas9",
+      "vaccins-arn-messager",
+      "beton-puits-carbone",
+      "enzyme-mange-plastique",
+      "fin-du-paludisme",
+      "repair-cafe"
+    ]
   },
   {
     "id": "petits-objets",
     "title": "Petits objets, grandes idées",
     "intro": "Exposition éphémère : des inventions qui tiennent dans une main.",
-    "exhibitIds": ["raspberry-pi", "parapluie-eolienne", "pharmacie-de-poche"]
+    "exhibitIds": [
+      "raspberry-pi",
+      "ingenuity-mars",
+      "parapluie-eolienne",
+      "pharmacie-de-poche",
+      "graphene-ruban-adhesif",
+      "pain-qui-ne-rassit-pas"
+    ]
+  },
+  {
+    "id": "perseverance",
+    "title": "Ils n'ont rien lâché",
+    "intro": "Exposition éphémère : refus, échecs, rebonds… des réussites arrachées à force de persévérance.",
+    "exhibitIds": [
+      "vaccins-arn-messager",
+      "ignition-fusion-nif",
+      "philae-comete",
+      "premier-kwh-fusion",
+      "alphafold",
+      "internet-des-toits"
+    ]
   }
 ]

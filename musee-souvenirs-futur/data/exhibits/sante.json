@@ -10,13 +10,30 @@
     "summary": "Deux chercheuses transforment le système immunitaire d'une bactérie en outil capable de couper l'ADN avec précision.",
     "story": "Emmanuelle Charpentier, microbiologiste française, étudie comment les bactéries se défendent contre les virus. Elle découvre une petite molécule d'ARN impliquée dans ce mécanisme et contacte Jennifer Doudna, biochimiste à Berkeley. Les deux équipes travaillent ensemble à distance, entre l'Europe et la Californie. En 2012, elles publient l'article qui montre qu'on peut programmer ce système pour couper n'importe quelle séquence d'ADN. En 2020, elles reçoivent ensemble le prix Nobel de chimie, une première pour deux femmes.",
     "impact": "Modifier un gène est devenu plus rapide, moins cher et plus précis. Des traitements contre certaines maladies génétiques du sang ont été autorisés à partir de 2023.",
-    "people": ["Emmanuelle Charpentier", "Jennifer Doudna"],
+    "people": [
+      "Emmanuelle Charpentier",
+      "Jennifer Doudna"
+    ],
     "place": "Umeå (Suède) et Berkeley (États-Unis)",
-    "tags": ["génétique", "médecine", "biologie", "prix Nobel"],
-    "media": { "icon": "dna", "alt": "Une double hélice d'ADN coupée par une paire de ciseaux" },
+    "tags": [
+      "génétique",
+      "médecine",
+      "biologie",
+      "prix Nobel"
+    ],
+    "media": {
+      "icon": "dna",
+      "alt": "Une double hélice d'ADN coupée par une paire de ciseaux"
+    },
     "sources": [
-      { "label": "Prix Nobel de chimie 2020 — communiqué officiel", "url": "https://www.nobelprize.org/prizes/chemistry/2020/press-release/" },
-      { "label": "Wikipédia — CRISPR-Cas9", "url": "https://fr.wikipedia.org/wiki/CRISPR-Cas9" }
+      {
+        "label": "Prix Nobel de chimie 2020 — communiqué officiel",
+        "url": "https://www.nobelprize.org/prizes/chemistry/2020/press-release/"
+      },
+      {
+        "label": "Wikipédia — CRISPR-Cas9",
+        "url": "https://fr.wikipedia.org/wiki/CRISPR-Cas9"
+      }
     ],
     "details": {
       "field": "Biologie moléculaire",
@@ -36,15 +53,125 @@
     "summary": "Une imprimante de la taille d'une boîte à chaussures fabrique, au dispensaire, le médicament exact dont un patient a besoin.",
     "story": "Tout commence dans un dispensaire rural où une infirmière, Awa Diallo, voit des patients repartir sans traitement faute de stock. Avec un collectif de pharmaciens et d'étudiants en chimie, elle imagine une machine qui synthétise les molécules les plus courantes à partir de cartouches de base. Les plans sont publiés en accès libre dès le premier prototype. En quelques années, des milliers de centres de santé en fabriquent leur propre version.",
     "impact": "En 2046, les ruptures de stock de médicaments essentiels ont presque disparu des zones isolées.",
-    "people": ["Awa Diallo (fiction)", "Collectif OpenPharma (fiction)"],
+    "people": [
+      "Awa Diallo (fiction)",
+      "Collectif OpenPharma (fiction)"
+    ],
     "place": "Région de Kédougou (Sénégal)",
-    "tags": ["médicament", "open source", "accès aux soins"],
-    "media": { "icon": "flask", "alt": "Un petit appareil cubique d'où sort une gélule" },
+    "tags": [
+      "médicament",
+      "open source",
+      "accès aux soins"
+    ],
+    "media": {
+      "icon": "flask",
+      "alt": "Un petit appareil cubique d'où sort une gélule"
+    },
     "sources": [],
     "details": {
       "inventor": "Awa Diallo et le collectif OpenPharma",
       "howItWorks": "Des micro-réacteurs enchaînent les étapes de synthèse chimique à partir de cartouches de réactifs standard ; un contrôle optique vérifie la pureté avant de mettre en gélule.",
-      "materials": ["micro-réacteurs en verre", "cartouches de réactifs", "capteur spectroscopique", "logiciel libre"]
+      "materials": [
+        "micro-réacteurs en verre",
+        "cartouches de réactifs",
+        "capteur spectroscopique",
+        "logiciel libre"
+      ]
+    }
+  },
+  {
+    "id": "vaccins-arn-messager",
+    "title": "Les vaccins à ARN messager",
+    "year": 2020,
+    "era": "passe",
+    "type": "aventure",
+    "hall": "sante",
+    "origin": "savant",
+    "summary": "Une chercheuse que personne ne voulait financer ouvre la voie aux vaccins qui ont aidé le monde à sortir de la pandémie de Covid-19.",
+    "story": "Pendant des années, la biochimiste hongroise Katalin Karikó croit à une idée que presque tout le monde juge sans avenir : utiliser l'ARN messager pour faire produire des protéines par nos propres cellules. Ses demandes de financement sont refusées, et l'université de Pennsylvanie la rétrograde. Avec l'immunologiste Drew Weissman, rencontré devant une photocopieuse, elle trouve en 2005 comment modifier l'ARN pour qu'il ne déclenche pas d'inflammation. Quinze ans plus tard, quand le Covid-19 frappe, cette découverte permet de concevoir des vaccins en un temps record : les premiers sont autorisés en décembre 2020. Les deux chercheurs reçoivent le prix Nobel de médecine en 2023.",
+    "impact": "Des centaines de millions de personnes vaccinées en quelques mois, et une technologie désormais étudiée contre d'autres maladies.",
+    "people": [
+      "Katalin Karikó",
+      "Drew Weissman"
+    ],
+    "place": "Philadelphie (États-Unis)",
+    "tags": [
+      "vaccin",
+      "médecine",
+      "Covid-19",
+      "prix Nobel",
+      "persévérance"
+    ],
+    "media": {
+      "icon": "flask",
+      "alt": "Un flacon de vaccin entouré de brins d'ARN"
+    },
+    "sources": [
+      {
+        "label": "Prix Nobel de médecine 2023 — communiqué officiel",
+        "url": "https://www.nobelprize.org/prizes/medicine/2023/press-release/"
+      },
+      {
+        "label": "Wikipédia — Katalin Karikó",
+        "url": "https://fr.wikipedia.org/wiki/Katalin_Karik%C3%B3"
+      }
+    ],
+    "details": {
+      "team": "Katalin Karikó, Drew Weissman, puis les équipes de BioNTech, Pfizer et Moderna",
+      "steps": [
+        "Premières recherches sur l'ARN messager (années 1990)",
+        "Rétrogradation et refus de financements",
+        "Découverte de l'ARN modifié avec Drew Weissman (2005)",
+        "Vaccins contre le Covid-19 autorisés (décembre 2020)",
+        "Prix Nobel de médecine (2023)"
+      ],
+      "obstacles": [
+        "Manque de financements",
+        "Scepticisme de la communauté scientifique",
+        "ARN trop fragile et inflammatoire au départ"
+      ]
+    }
+  },
+  {
+    "id": "fin-du-paludisme",
+    "title": "La dernière piqûre du paludisme",
+    "year": 2039,
+    "era": "futur",
+    "type": "aventure",
+    "hall": "sante",
+    "origin": "collectif",
+    "summary": "Après des siècles de ravages, le paludisme est déclaré éliminé de la planète grâce à une alliance de villages, de chercheurs et de brigades de jeunes.",
+    "story": "Le dernier pas n'est pas venu d'un seul laboratoire. Dans des milliers de villages, des brigades de jeunes équipées de téléphones signalent chaque cas en quelques minutes. Des chercheurs africains mettent au point un vaccin à dose unique, produit sur le continent. Les agents de santé communautaires, souvent des femmes, vont de maison en maison. En 2039, l'Organisation mondiale de la santé annonce qu'aucun nouveau cas n'a été détecté depuis trois ans.",
+    "impact": "Chaque année, des centaines de milliers d'enfants qui auraient été emportés par la maladie grandissent, vont à l'école et construisent leur pays.",
+    "people": [
+      "Brigades Moustiques Zéro (fiction)",
+      "Agents de santé communautaires"
+    ],
+    "place": "Afrique subsaharienne et Asie du Sud-Est",
+    "tags": [
+      "santé mondiale",
+      "vaccin",
+      "jeunesse",
+      "coopération"
+    ],
+    "media": {
+      "icon": "heart",
+      "alt": "Un moustique barré au-dessus d'un village en fête"
+    },
+    "sources": [],
+    "details": {
+      "team": "Des millions de personnes : villageois, chercheurs, soignants, jeunes volontaires",
+      "steps": [
+        "Réseau de signalement par téléphone (2029)",
+        "Vaccin à dose unique produit en Afrique (2033)",
+        "Campagnes de porte à porte",
+        "Trois ans sans nouveau cas (2039)"
+      ],
+      "obstacles": [
+        "Moustiques résistants aux insecticides",
+        "Zones difficiles d'accès",
+        "Financements fragiles"
+      ]
     }
   }
 ]

@@ -6,11 +6,26 @@
     "audience": "tous",
     "intro": "Cinq minutes, cinq souvenirs. Le tour le plus rapide de vingt ans d'Histoire, avant que tout ne s'efface.",
     "steps": [
-      { "exhibitId": "crispr-cas9", "narration": "On commence fort : deux chercheuses, des milliers de kilomètres entre elles, et un outil qui a changé la médecine. Retenez bien leurs noms, ma mémoire est déjà floue." },
-      { "exhibitId": "ignition-fusion-nif", "narration": "Décembre 2022. Une capsule plus petite qu'un grain de poivre, et pour la première fois, un soleil miniature rend plus qu'il ne prend." },
-      { "exhibitId": "repair-cafe", "narration": "Ici, pas de laboratoire : un café, des tournevis, et des voisins. Les grandes idées sont parfois toutes simples." },
-      { "exhibitId": "interprete-signes", "narration": "Là, on bascule dans le futur. Ce souvenir vient de 2030 : je l'ai vu de mes yeux. Des lunettes qui font tomber le mur entre deux langues." },
-      { "exhibitId": "base-lunaire-shackleton", "narration": "Dernier arrêt, 2041. Si vous levez les yeux un soir, pensez à eux. Et peut-être qu'un jour, ce sera vous là-haut." }
+      {
+        "exhibitId": "crispr-cas9",
+        "narration": "On commence fort : deux chercheuses, des milliers de kilomètres entre elles, et un outil qui a changé la médecine. Retenez bien leurs noms, ma mémoire est déjà floue."
+      },
+      {
+        "exhibitId": "ignition-fusion-nif",
+        "narration": "Décembre 2022. Une capsule plus petite qu'un grain de poivre, et pour la première fois, un soleil miniature rend plus qu'il ne prend."
+      },
+      {
+        "exhibitId": "repair-cafe",
+        "narration": "Ici, pas de laboratoire : un café, des tournevis, et des voisins. Les grandes idées sont parfois toutes simples."
+      },
+      {
+        "exhibitId": "interprete-signes",
+        "narration": "Là, on bascule dans le futur. Ce souvenir vient de 2030 : je l'ai vu de mes yeux. Des lunettes qui font tomber le mur entre deux langues."
+      },
+      {
+        "exhibitId": "base-lunaire-shackleton",
+        "narration": "Dernier arrêt, 2041. Si vous levez les yeux un soir, pensez à eux. Et peut-être qu'un jour, ce sera vous là-haut."
+      }
     ]
   },
   {
@@ -20,10 +35,51 @@
     "audience": "tous",
     "intro": "Des échantillons oubliés, des expériences ratées, des parapluies retournés : la preuve que se tromper peut changer le monde.",
     "steps": [
-      { "exhibitId": "enzyme-mange-plastique", "narration": "Ils voulaient juste regarder. Ils ont amélioré la nature sans le faire exprès. Comme quoi, la curiosité paie toujours." },
-      { "exhibitId": "beton-puits-carbone", "narration": "Un échantillon oublié pendant les vacances. Si Inès avait fait le ménage avant de partir, nos villes ne respireraient pas aujourd'hui." },
-      { "exhibitId": "parapluie-eolienne", "narration": "Le jury a ri. Puis il a applaudi. Retenez-le : une idée qui fait rire n'est pas forcément une mauvaise idée." },
-      { "exhibitId": "philae-comete", "narration": "Rien ne s'est passé comme prévu : harpons bloqués, rebonds, ombre. Et pourtant, la mission est un succès. Improviser, c'est aussi une réussite." }
+      {
+        "exhibitId": "enzyme-mange-plastique",
+        "narration": "Ils voulaient juste regarder. Ils ont amélioré la nature sans le faire exprès. Comme quoi, la curiosité paie toujours."
+      },
+      {
+        "exhibitId": "beton-puits-carbone",
+        "narration": "Un échantillon oublié pendant les vacances. Si Inès avait fait le ménage avant de partir, nos villes ne respireraient pas aujourd'hui."
+      },
+      {
+        "exhibitId": "parapluie-eolienne",
+        "narration": "Le jury a ri. Puis il a applaudi. Retenez-le : une idée qui fait rire n'est pas forcément une mauvaise idée."
+      },
+      {
+        "exhibitId": "philae-comete",
+        "narration": "Rien ne s'est passé comme prévu : harpons bloqués, rebonds, ombre. Et pourtant, la mission est un succès. Improviser, c'est aussi une réussite."
+      }
+    ]
+  },
+  {
+    "id": "jeune-public",
+    "title": "Les petits curieux",
+    "duration": 7,
+    "audience": "enfants",
+    "intro": "Une visite pour les 7-11 ans : un hélicoptère sur Mars, un parapluie magique et du scotch qui vaut un prix Nobel !",
+    "steps": [
+      {
+        "exhibitId": "ingenuity-mars",
+        "narration": "Imagine un hélicoptère plus léger qu'un gros chat. Il a volé sur Mars ! Là-bas, l'air est si léger que ses hélices doivent tourner super vite."
+      },
+      {
+        "exhibitId": "graphene-ruban-adhesif",
+        "narration": "Deux savants ont joué avec du scotch, encore et encore. Ils ont trouvé le matériau le plus fin du monde. Et ils ont gagné le plus grand prix des scientifiques !"
+      },
+      {
+        "exhibitId": "repair-cafe",
+        "narration": "Ton jouet est cassé ? Ne le jette pas ! Dans un Repair Café, des voisins t'aident à le réparer. C'est gratuit et c'est rigolo."
+      },
+      {
+        "exhibitId": "parapluie-eolienne",
+        "narration": "Ce souvenir vient du futur. Un papi inventeur a mis des petites hélices dans son parapluie. Quand il y a du vent, il recharge un téléphone !"
+      },
+      {
+        "exhibitId": "abysses-cartographies",
+        "narration": "Dans le futur, des élèves comme toi ont construit des robots sous-marins. Ensemble, ils ont dessiné la carte de tout le fond des océans. Et toi, que construiras-tu ?"
+      }
     ]
   }
 ]

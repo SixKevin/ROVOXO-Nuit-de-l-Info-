@@ -10,13 +10,31 @@
     "summary": "En cherchant seulement à comprendre une enzyme qui digère le plastique, des chercheurs en créent par hasard une version plus efficace.",
     "story": "En 2016, des chercheurs japonais découvrent, dans un centre de recyclage, une bactérie capable de se nourrir de PET, le plastique des bouteilles. Deux ans plus tard, une équipe britannique et américaine veut simplement observer la structure de son enzyme. En modifiant légèrement la molécule pour comprendre son fonctionnement, ils obtiennent une enzyme qui dégrade le plastique mieux que l'originale. Une surprise totale, devenue une piste sérieuse pour le recyclage.",
     "impact": "La preuve qu'on peut accélérer le travail de la nature pour décomposer le plastique ; des procédés de recyclage enzymatique sont depuis développés, notamment en France.",
-    "people": ["John McGeehan", "Gregg Beckham", "Équipes de l'université de Portsmouth et du NREL"],
+    "people": [
+      "John McGeehan",
+      "Gregg Beckham",
+      "Équipes de l'université de Portsmouth et du NREL"
+    ],
     "place": "Portsmouth (Royaume-Uni) et Golden (États-Unis)",
-    "tags": ["plastique", "recyclage", "biologie", "hasard"],
-    "media": { "icon": "bottle", "alt": "Une bouteille en plastique qui se défait en petits morceaux" },
+    "tags": [
+      "plastique",
+      "recyclage",
+      "biologie",
+      "hasard"
+    ],
+    "media": {
+      "icon": "bottle",
+      "alt": "Une bouteille en plastique qui se défait en petits morceaux"
+    },
     "sources": [
-      { "label": "Wikipédia — PETase", "url": "https://fr.wikipedia.org/wiki/PETase" },
-      { "label": "Wikipédia — Ideonella sakaiensis", "url": "https://fr.wikipedia.org/wiki/Ideonella_sakaiensis" }
+      {
+        "label": "Wikipédia — PETase",
+        "url": "https://fr.wikipedia.org/wiki/PETase"
+      },
+      {
+        "label": "Wikipédia — Ideonella sakaiensis",
+        "url": "https://fr.wikipedia.org/wiki/Ideonella_sakaiensis"
+      }
     ],
     "details": {
       "field": "Biochimie",
@@ -36,15 +54,111 @@
     "summary": "Médaille d'or au concours Lépine : un parapluie qui recharge votre téléphone quand le vent souffle.",
     "story": "Gérard Lambert, professeur de technologie à la retraite à Boulogne-sur-Mer, en a assez de voir son parapluie se retourner à chaque coup de vent. Il se dit qu'il vaudrait mieux en profiter. Dans son garage, il intègre de minuscules turbines dans les baleines et une batterie dans le manche. Le prototype fait rire le jury du concours Lépine… jusqu'à ce qu'il recharge un téléphone en pleine démonstration sous la soufflerie.",
     "impact": "Un objet culte de la Côte d'Opale, et le début de la mode des micro-éoliennes intégrées aux objets du quotidien.",
-    "people": ["Gérard Lambert (fiction)"],
+    "people": [
+      "Gérard Lambert (fiction)"
+    ],
     "place": "Boulogne-sur-Mer (France)",
-    "tags": ["concours Lépine", "énergie", "objet du quotidien", "humour"],
-    "media": { "icon": "umbrella", "alt": "Un parapluie ouvert avec de petites hélices sur ses baleines" },
+    "tags": [
+      "concours Lépine",
+      "énergie",
+      "objet du quotidien",
+      "humour"
+    ],
+    "media": {
+      "icon": "umbrella",
+      "alt": "Un parapluie ouvert avec de petites hélices sur ses baleines"
+    },
     "sources": [],
     "details": {
       "inventor": "Gérard Lambert",
       "howItWorks": "Six micro-turbines logées dans les baleines tournent avec le vent et alimentent une batterie dans le manche, équipé d'un port USB-C.",
-      "materials": ["micro-turbines", "toile déperlante recyclée", "batterie sodium-ion", "manche en bambou"]
+      "materials": [
+        "micro-turbines",
+        "toile déperlante recyclée",
+        "batterie sodium-ion",
+        "manche en bambou"
+      ]
+    }
+  },
+  {
+    "id": "graphene-ruban-adhesif",
+    "title": "Le graphène, découvert avec du ruban adhésif",
+    "year": 2010,
+    "era": "passe",
+    "type": "decouverte",
+    "hall": "insolite",
+    "origin": "savant",
+    "summary": "Deux physiciens isolent le matériau le plus fin du monde… avec un rouleau de scotch, et reçoivent le prix Nobel.",
+    "story": "À l'université de Manchester, Andre Geim organise des « expériences du vendredi soir » : des recherches un peu folles, sans rapport avec ses travaux habituels. Il avait déjà fait léviter une grenouille avec un aimant, ce qui lui avait valu un prix Ig Nobel. Avec Konstantin Novoselov, il s'amuse à décoller des couches de graphite avec du ruban adhésif, encore et encore, jusqu'à obtenir une couche d'un seul atome d'épaisseur : le graphène. Le matériau est à la fois incroyablement solide, souple et conducteur. En 2010, les deux chercheurs reçoivent le prix Nobel de physique.",
+    "impact": "Un nouveau monde de matériaux ultra-fins s'est ouvert, étudié pour l'électronique, les batteries ou la filtration de l'eau.",
+    "people": [
+      "Andre Geim",
+      "Konstantin Novoselov"
+    ],
+    "place": "Manchester (Royaume-Uni)",
+    "tags": [
+      "physique",
+      "matériaux",
+      "prix Nobel",
+      "curiosité",
+      "humour"
+    ],
+    "media": {
+      "icon": "spark",
+      "alt": "Un rouleau de ruban adhésif d'où sort une feuille en nid d'abeille"
+    },
+    "sources": [
+      {
+        "label": "Prix Nobel de physique 2010 — communiqué officiel",
+        "url": "https://www.nobelprize.org/prizes/physics/2010/press-release/"
+      },
+      {
+        "label": "Wikipédia — Graphène",
+        "url": "https://fr.wikipedia.org/wiki/Graph%C3%A8ne"
+      }
+    ],
+    "details": {
+      "field": "Physique de la matière condensée",
+      "method": "Exfoliation mécanique : décoller des couches de graphite avec du ruban adhésif jusqu'à n'en garder qu'une seule, puis la repérer au microscope.",
+      "before": "On pensait qu'un matériau d'un seul atome d'épaisseur ne pouvait pas exister de façon stable.",
+      "after": "Le graphène existe, se manipule, et ouvre la famille des matériaux 2D."
+    }
+  },
+  {
+    "id": "pain-qui-ne-rassit-pas",
+    "title": "Le pain qui ne rassit pas",
+    "year": 2032,
+    "era": "futur",
+    "type": "invention",
+    "hall": "insolite",
+    "origin": "hasard",
+    "summary": "Un boulanger distrait oublie sa pâte une nuit entière près d'un pot de levain ancien : son pain reste frais trois semaines.",
+    "story": "Karim Benali, boulanger à Calais, rentre épuisé un soir de livraison et oublie un bac de pâte à côté d'un levain que lui avait légué son grand-père. Le lendemain, faute de temps, il la cuit quand même. Trois semaines plus tard, un pain oublié sur une étagère est encore moelleux. Des chercheurs découvrent dans ce levain une bactérie rare qui ralentit le rassissement. Karim refuse de breveter la souche : il la distribue gratuitement à tous les boulangers qui en font la demande.",
+    "impact": "Le gaspillage de pain, autrefois considérable, est divisé par cinq ; la recette fait le tour du monde des boulangeries.",
+    "people": [
+      "Karim Benali (fiction)"
+    ],
+    "place": "Calais (France)",
+    "tags": [
+      "anti-gaspillage",
+      "alimentation",
+      "hasard",
+      "Calais"
+    ],
+    "media": {
+      "icon": "box",
+      "alt": "Une baguette dorée entourée d'un calendrier de trois semaines"
+    },
+    "sources": [],
+    "details": {
+      "inventor": "Karim Benali, boulanger",
+      "howItWorks": "Une souche bactérienne du levain produit des enzymes qui empêchent l'amidon de se recristalliser, la cause du pain rassis.",
+      "materials": [
+        "farine",
+        "eau",
+        "sel",
+        "levain ancien Benali"
+      ]
     }
   }
 ]

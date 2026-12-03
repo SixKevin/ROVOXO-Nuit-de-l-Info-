@@ -15,7 +15,8 @@ let writing = Promise.resolve();
 export async function useBlobs() {
   if (driver === 'blobs') return;
   const { getStore } = await import('@netlify/blobs');
-  blobStore = getStore({ name: 'musee', consistency: 'strong' });
+  // Pas de consistency 'strong' : non supportée en mode Lambda (connectLambda) → erreur « uncachedEdgeURL ».
+  blobStore = getStore('musee');
   driver = 'blobs';
 }
 

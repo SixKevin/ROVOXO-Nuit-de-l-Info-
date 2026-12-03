@@ -10,12 +10,25 @@
     "summary": "Pour la première fois, une réaction de fusion nucléaire produit plus d'énergie que celle apportée par les lasers pour la déclencher.",
     "story": "Pendant plus de dix ans, les équipes de la National Ignition Facility, en Californie, enchaînent les tirs ratés. Leur machine concentre 192 lasers sur une capsule plus petite qu'un grain de poivre. Le 5 décembre 2022, un tir libère environ 3,15 mégajoules pour 2,05 mégajoules de lumière laser reçue. Des centaines de physiciens, d'ingénieurs et de techniciens avaient travaillé à ce moment.",
     "impact": "La preuve que reproduire l'énergie des étoiles est physiquement possible. Le chemin vers une centrale reste long, mais il est désormais ouvert.",
-    "people": ["Équipes de la National Ignition Facility"],
+    "people": [
+      "Équipes de la National Ignition Facility"
+    ],
     "place": "Lawrence Livermore National Laboratory (Californie, États-Unis)",
-    "tags": ["fusion", "énergie", "physique", "laser"],
-    "media": { "icon": "atom", "alt": "Une petite sphère illuminée de toutes parts par des faisceaux laser" },
+    "tags": [
+      "fusion",
+      "énergie",
+      "physique",
+      "laser"
+    ],
+    "media": {
+      "icon": "atom",
+      "alt": "Une petite sphère illuminée de toutes parts par des faisceaux laser"
+    },
     "sources": [
-      { "label": "Wikipédia — National Ignition Facility", "url": "https://fr.wikipedia.org/wiki/National_Ignition_Facility" }
+      {
+        "label": "Wikipédia — National Ignition Facility",
+        "url": "https://fr.wikipedia.org/wiki/National_Ignition_Facility"
+      }
     ],
     "details": {
       "field": "Physique des plasmas",
@@ -35,15 +48,104 @@
     "summary": "Un béton qui absorbe le CO₂ de l'air pendant toute sa vie transforme chaque bâtiment en petit puits de carbone.",
     "story": "Dans un laboratoire de Lille, une doctorante, Inès Morel, oublie un échantillon de béton enrichi en minéraux dans une salle mal ventilée pendant les vacances. À son retour, l'échantillon a pris du poids : il a capté le dioxyde de carbone de la pièce. Plutôt que de jeter l'expérience ratée, l'équipe cherche à comprendre. Cinq ans plus tard, la recette est adoptée par les premières villes pour leurs écoles et leurs gymnases.",
     "impact": "En 2046, le secteur du bâtiment, autrefois l'un des plus émetteurs, absorbe davantage de CO₂ qu'il n'en rejette.",
-    "people": ["Inès Morel (fiction)"],
+    "people": [
+      "Inès Morel (fiction)"
+    ],
     "place": "Lille (France)",
-    "tags": ["climat", "construction", "carbone"],
-    "media": { "icon": "leaf", "alt": "Un mur de béton parcouru de nervures vertes comme une feuille" },
+    "tags": [
+      "climat",
+      "construction",
+      "carbone"
+    ],
+    "media": {
+      "icon": "leaf",
+      "alt": "Un mur de béton parcouru de nervures vertes comme une feuille"
+    },
     "sources": [],
     "details": {
       "adoption": "Imposé dans les bâtiments publics européens à partir de 2038.",
       "scale": "Plusieurs milliards de mètres carrés de murs et de routes.",
       "users": "Villes, bailleurs sociaux, artisans du bâtiment."
+    }
+  },
+  {
+    "id": "accord-de-paris",
+    "title": "L'Accord de Paris sur le climat",
+    "year": 2015,
+    "era": "passe",
+    "type": "aventure",
+    "hall": "energie",
+    "origin": "collectif",
+    "summary": "Pour la première fois, presque tous les pays du monde s'engagent ensemble à limiter le réchauffement climatique.",
+    "story": "En décembre 2015, au Bourget, près de Paris, les délégations de 195 pays négocient pendant deux semaines lors de la COP21. Les discussions durent souvent toute la nuit. Le 12 décembre, l'accord est adopté sous les applaudissements : contenir le réchauffement nettement en dessous de 2 °C et poursuivre les efforts pour le limiter à 1,5 °C. Chaque pays doit présenter ses propres engagements et les renforcer régulièrement. Derrière ce texte, il y a aussi des années de mobilisation de scientifiques, d'associations et de jeunes.",
+    "impact": "Un cadre commun qui oriente depuis les politiques climatiques des États et les investissements vers les énergies bas carbone.",
+    "people": [
+      "Délégations de 195 pays",
+      "Laurent Fabius, président de la COP21"
+    ],
+    "place": "Le Bourget (France)",
+    "tags": [
+      "climat",
+      "diplomatie",
+      "COP21",
+      "coopération internationale"
+    ],
+    "media": {
+      "icon": "leaf",
+      "alt": "Une planète tenue par de nombreuses mains"
+    },
+    "sources": [
+      {
+        "label": "Wikipédia — Accord de Paris sur le climat",
+        "url": "https://fr.wikipedia.org/wiki/Accord_de_Paris_sur_le_climat"
+      }
+    ],
+    "details": {
+      "team": "Négociateurs de 195 pays, scientifiques du GIEC, société civile",
+      "steps": [
+        "Échec du sommet de Copenhague (2009)",
+        "Préparation diplomatique pendant des années",
+        "Deux semaines de négociations à la COP21",
+        "Adoption de l'accord (12 décembre 2015)",
+        "Entrée en vigueur (novembre 2016)"
+      ],
+      "obstacles": [
+        "Intérêts économiques divergents",
+        "Méfiance entre pays riches et pays en développement",
+        "Un texte qui doit convenir à tous"
+      ]
+    }
+  },
+  {
+    "id": "premier-kwh-fusion",
+    "title": "Le premier kilowattheure de fusion sur le réseau",
+    "year": 2044,
+    "era": "futur",
+    "type": "innovation",
+    "hall": "energie",
+    "origin": "equipe",
+    "summary": "Une centrale à fusion injecte pour la première fois de l'électricité dans le réseau, vingt-deux ans après la première ignition.",
+    "story": "Après l'ignition de 2022, il restait à transformer l'exploit en machine utile. Des équipes du monde entier se relaient pendant deux décennies pour fabriquer des aimants plus puissants et des matériaux capables de résister au cœur d'une étoile. Le jour J, dans la salle de contrôle, une ingénieure appuie sur le bouton : les compteurs du réseau électrique bougent. Le premier kilowattheure est symboliquement offert à une école voisine, qui allume ses lumières avec.",
+    "impact": "Une source d'énergie abondante, sans émission de CO₂ et sans déchets à vie longue commence à rejoindre le solaire et l'éolien.",
+    "people": [
+      "Équipes internationales de la fusion (fiction)"
+    ],
+    "place": "Europe",
+    "tags": [
+      "fusion",
+      "énergie",
+      "électricité",
+      "coopération"
+    ],
+    "media": {
+      "icon": "atom",
+      "alt": "Un éclair qui jaillit d'une petite étoile enfermée dans un anneau"
+    },
+    "sources": [],
+    "details": {
+      "adoption": "Une première centrale de démonstration, puis des projets dans plusieurs pays.",
+      "scale": "Quelques centaines de mégawatts au début.",
+      "users": "Les réseaux électriques, et à terme tous les foyers."
     }
   }
 ]

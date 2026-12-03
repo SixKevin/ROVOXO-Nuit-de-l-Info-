@@ -10,12 +10,25 @@
     "summary": "Un samedi par mois, des voisins se retrouvent pour réparer ensemble grille-pains, vélos et vêtements plutôt que de les jeter.",
     "story": "En octobre 2009, à Amsterdam, la journaliste Martine Postma organise un premier atelier : des bénévoles bricoleurs, des outils, du café, et des habitants qui apportent leurs objets cassés. L'idée est si simple qu'elle se répand partout. On n'y vient pas seulement pour réparer : on y apprend, on y discute, on y rencontre ses voisins. Des milliers de Repair Cafés existent aujourd'hui dans le monde.",
     "impact": "Des tonnes d'objets sauvés de la poubelle, et l'idée que réparer est un droit, reprise plus tard dans les lois européennes sur le droit à la réparation.",
-    "people": ["Martine Postma", "Bénévoles du monde entier"],
+    "people": [
+      "Martine Postma",
+      "Bénévoles du monde entier"
+    ],
     "place": "Amsterdam (Pays-Bas)",
-    "tags": ["réparation", "économie circulaire", "entraide"],
-    "media": { "icon": "wrench", "alt": "Une clé à molette posée sur une tasse de café" },
+    "tags": [
+      "réparation",
+      "économie circulaire",
+      "entraide"
+    ],
+    "media": {
+      "icon": "wrench",
+      "alt": "Une clé à molette posée sur une tasse de café"
+    },
     "sources": [
-      { "label": "Wikipédia — Repair Café", "url": "https://fr.wikipedia.org/wiki/Repair_Caf%C3%A9" }
+      {
+        "label": "Wikipédia — Repair Café",
+        "url": "https://fr.wikipedia.org/wiki/Repair_Caf%C3%A9"
+      }
     ],
     "details": {
       "adoption": "Lancé dans un quartier, copié dans des dizaines de pays.",
@@ -34,15 +47,105 @@
     "summary": "Chaque quartier possède son grenier partagé où l'on emprunte perceuses, tentes, poussettes ou instruments de musique.",
     "story": "Pendant une longue canicule, les habitants d'un quartier de Calais réalisent qu'ils possèdent quinze perceuses mais aucun climatiseur commun pour les personnes âgées. Ils transforment un local vide en grenier partagé : chacun dépose un objet, tout le monde peut emprunter. Une application libre gère les réservations, et les plus jeunes livrent à vélo. Le modèle est copié ville après ville.",
     "impact": "En 2046, un foyer moyen possède trois fois moins d'objets qu'en 2026, sans manquer de rien.",
-    "people": ["Habitants du quartier du Beau-Marais (fiction)"],
+    "people": [
+      "Habitants du quartier du Beau-Marais (fiction)"
+    ],
     "place": "Calais (France)",
-    "tags": ["partage", "sobriété", "quartier", "Calais"],
-    "media": { "icon": "box", "alt": "Des étagères pleines d'objets partagés, étiquetés" },
+    "tags": [
+      "partage",
+      "sobriété",
+      "quartier",
+      "Calais"
+    ],
+    "media": {
+      "icon": "box",
+      "alt": "Des étagères pleines d'objets partagés, étiquetés"
+    },
     "sources": [],
     "details": {
       "adoption": "Un grenier pour 2 000 habitants dans la plupart des villes françaises.",
       "scale": "Plus de 40 000 greniers en Europe.",
       "users": "Tous les habitants, notamment les familles et les personnes âgées."
+    }
+  },
+  {
+    "id": "cartographie-haiti",
+    "title": "La carte d'Haïti dessinée par des bénévoles",
+    "year": 2010,
+    "era": "passe",
+    "type": "aventure",
+    "hall": "collectifs",
+    "origin": "collectif",
+    "summary": "Après le séisme, des centaines de bénévoles connectés du monde entier dessinent en quelques jours la carte qui guide les secours.",
+    "story": "Le 12 janvier 2010, un séisme dévaste Port-au-Prince. Les secouristes arrivent, mais les cartes de la ville sont anciennes ou inexistantes. Sur OpenStreetMap, la carte libre du monde, des bénévoles de nombreux pays se mettent à tracer les rues, les bâtiments effondrés et les camps de réfugiés à partir d'images satellites. En quelques jours, la capitale haïtienne devient l'une des villes les mieux cartographiées. Les équipes de secours utilisent ces cartes sur leurs GPS. De cette expérience naît l'Humanitarian OpenStreetMap Team.",
+    "impact": "La cartographie humanitaire bénévole est devenue un réflexe à chaque catastrophe ; chacun peut y participer depuis son ordinateur.",
+    "people": [
+      "Bénévoles d'OpenStreetMap",
+      "Humanitarian OpenStreetMap Team"
+    ],
+    "place": "Port-au-Prince (Haïti) et le monde entier",
+    "tags": [
+      "solidarité",
+      "carte",
+      "logiciel libre",
+      "catastrophe"
+    ],
+    "media": {
+      "icon": "map",
+      "alt": "Une carte de ville qui se dessine rue par rue"
+    },
+    "sources": [
+      {
+        "label": "Wikipédia — Humanitarian OpenStreetMap Team (en anglais)",
+        "url": "https://en.wikipedia.org/wiki/Humanitarian_OpenStreetMap_Team"
+      }
+    ],
+    "details": {
+      "team": "Des centaines de cartographes bénévoles, sans se connaître",
+      "steps": [
+        "Séisme à Haïti (12 janvier 2010)",
+        "Mise à disposition d'images satellites",
+        "Tracé collaboratif des rues et des bâtiments",
+        "Cartes utilisées sur le terrain par les secours"
+      ],
+      "obstacles": [
+        "Urgence absolue",
+        "Images à interpréter à distance",
+        "Coordination de bénévoles inconnus les uns des autres"
+      ]
+    }
+  },
+  {
+    "id": "universite-grands-parents",
+    "title": "L'Université des grands-parents",
+    "year": 2028,
+    "era": "futur",
+    "type": "innovation",
+    "hall": "collectifs",
+    "origin": "collectif",
+    "summary": "Dans chaque quartier, des aînés transmettent gratuitement leurs savoir-faire : réparer, coudre, jardiner, cuisiner sans gaspiller.",
+    "story": "Tout part d'une vidéo devenue virale : une grand-mère de Roubaix apprend à son petit-fils à raccommoder un jean, avec beaucoup d'humour. Des milliers de commentaires demandent : « Elle donne des cours ? » Une association transforme l'idée en réseau : des retraités volontaires accueillent qui veut apprendre, une fois par semaine, dans les maisons de quartier. Les jeunes, eux, leur apprennent en échange à se servir des outils numériques.",
+    "impact": "La solitude des personnes âgées recule, et des savoir-faire qui allaient disparaître sont transmis à une nouvelle génération.",
+    "people": [
+      "Mamie Jeanine (fiction)",
+      "Association Fil d'Argent (fiction)"
+    ],
+    "place": "Roubaix (France)",
+    "tags": [
+      "transmission",
+      "générations",
+      "savoir-faire",
+      "entraide"
+    ],
+    "media": {
+      "icon": "hands",
+      "alt": "Une main âgée et une jeune main qui tiennent ensemble une aiguille"
+    },
+    "sources": [],
+    "details": {
+      "adoption": "Une « université » dans la plupart des quartiers de France en 2040.",
+      "scale": "Plus d'un million d'aînés enseignants.",
+      "users": "Jeunes, familles, personnes âgées."
     }
   }
 ]

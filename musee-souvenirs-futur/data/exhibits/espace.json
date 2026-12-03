@@ -10,18 +10,45 @@
     "summary": "Après dix ans de voyage, un petit robot européen atterrit pour la première fois sur le noyau d'une comète.",
     "story": "La sonde Rosetta quitte la Terre en 2004 avec, accroché à elle, l'atterrisseur Philae. Elle met dix ans à rattraper la comète 67P/Tchourioumov-Guérassimenko. Le 12 novembre 2014, Philae se détache : ses harpons ne se déclenchent pas et il rebondit deux fois avant de s'immobiliser à l'ombre d'une falaise. Privé de soleil, il a tout juste le temps d'envoyer ses mesures avant que ses batteries ne s'épuisent. Les équipes au sol, à Darmstadt, Toulouse et Cologne, vivent ces heures en direct.",
     "impact": "Les premières analyses faites à la surface d'une comète, ces vestiges de la naissance du système solaire.",
-    "people": ["Agence spatiale européenne (ESA)", "CNES", "DLR"],
+    "people": [
+      "Agence spatiale européenne (ESA)",
+      "CNES",
+      "DLR"
+    ],
     "place": "Comète 67P, à environ 500 millions de km de la Terre",
-    "tags": ["espace", "comète", "ESA", "robotique"],
-    "media": { "icon": "comet", "alt": "Un petit robot à trois pattes posé sur une comète sombre" },
+    "tags": [
+      "espace",
+      "comète",
+      "ESA",
+      "robotique"
+    ],
+    "media": {
+      "icon": "comet",
+      "alt": "Un petit robot à trois pattes posé sur une comète sombre"
+    },
     "sources": [
-      { "label": "Wikipédia — Philae (atterrisseur)", "url": "https://fr.wikipedia.org/wiki/Philae_(atterrisseur)" },
-      { "label": "Wikipédia — Rosetta (sonde spatiale)", "url": "https://fr.wikipedia.org/wiki/Rosetta_(sonde_spatiale)" }
+      {
+        "label": "Wikipédia — Philae (atterrisseur)",
+        "url": "https://fr.wikipedia.org/wiki/Philae_(atterrisseur)"
+      },
+      {
+        "label": "Wikipédia — Rosetta (sonde spatiale)",
+        "url": "https://fr.wikipedia.org/wiki/Rosetta_(sonde_spatiale)"
+      }
     ],
     "details": {
       "team": "Des centaines d'ingénieurs et de scientifiques européens (ESA, CNES, DLR)",
-      "steps": ["Lancement de Rosetta (2004)", "Trois survols de la Terre et un de Mars pour prendre de la vitesse", "Mise en orbite autour de la comète (août 2014)", "Atterrissage mouvementé de Philae (12 novembre 2014)"],
-      "obstacles": ["Harpons d'ancrage défaillants", "Rebonds incontrôlés", "Atterrissage à l'ombre, sans énergie solaire"]
+      "steps": [
+        "Lancement de Rosetta (2004)",
+        "Trois survols de la Terre et un de Mars pour prendre de la vitesse",
+        "Mise en orbite autour de la comète (août 2014)",
+        "Atterrissage mouvementé de Philae (12 novembre 2014)"
+      ],
+      "obstacles": [
+        "Harpons d'ancrage défaillants",
+        "Rebonds incontrôlés",
+        "Atterrissage à l'ombre, sans énergie solaire"
+      ]
     }
   },
   {
@@ -35,15 +62,118 @@
     "summary": "Douze pays ouvrent au pôle Sud de la Lune la première base habitée en permanence, construite avec la poussière lunaire.",
     "story": "Plutôt que de rivaliser, plusieurs agences spatiales décident de bâtir ensemble. Les robots arrivent les premiers : pendant deux ans, ils impriment des murs avec le régolithe, la poussière lunaire. Les premières habitantes et habitants s'installent en 2041 au bord du cratère Shackleton, où la glace d'eau permet de produire eau et oxygène. Chaque jour, une classe d'école différente sur Terre peut parler en direct avec l'équipage.",
     "impact": "Un laboratoire pour apprendre à vivre avec très peu de ressources ; de nombreuses techniques de recyclage de l'eau mises au point là-haut sont aujourd'hui utilisées sur Terre.",
-    "people": ["Équipage international Shackleton-1 (fiction)"],
+    "people": [
+      "Équipage international Shackleton-1 (fiction)"
+    ],
     "place": "Cratère Shackleton, pôle Sud de la Lune",
-    "tags": ["Lune", "coopération internationale", "recyclage"],
-    "media": { "icon": "moon", "alt": "Des dômes posés au bord d'un cratère lunaire, la Terre à l'horizon" },
+    "tags": [
+      "Lune",
+      "coopération internationale",
+      "recyclage"
+    ],
+    "media": {
+      "icon": "moon",
+      "alt": "Des dômes posés au bord d'un cratère lunaire, la Terre à l'horizon"
+    },
     "sources": [],
     "details": {
       "team": "Douze agences spatiales et plus de 4 000 personnes au sol",
-      "steps": ["Robots d'impression 3D envoyés (2038)", "Construction des dômes en régolithe", "Arrivée du premier équipage (2041)", "Ouverture du programme « Une classe, un appel »"],
-      "obstacles": ["Poussière lunaire abrasive", "Nuits de 14 jours", "Rayonnements cosmiques"]
+      "steps": [
+        "Robots d'impression 3D envoyés (2038)",
+        "Construction des dômes en régolithe",
+        "Arrivée du premier équipage (2041)",
+        "Ouverture du programme « Une classe, un appel »"
+      ],
+      "obstacles": [
+        "Poussière lunaire abrasive",
+        "Nuits de 14 jours",
+        "Rayonnements cosmiques"
+      ]
+    }
+  },
+  {
+    "id": "ingenuity-mars",
+    "title": "Ingenuity, le premier vol sur Mars",
+    "year": 2021,
+    "era": "passe",
+    "type": "invention",
+    "hall": "espace",
+    "origin": "equipe",
+    "summary": "Un hélicoptère de moins de 2 kg réussit le premier vol motorisé et contrôlé sur une autre planète.",
+    "story": "Voler sur Mars semblait impossible : l'atmosphère y est environ cent fois moins dense que sur Terre. L'équipe du Jet Propulsion Laboratory de la NASA, dirigée par MiMi Aung, conçoit un hélicoptère ultra-léger dont les pales tournent à près de 2 500 tours par minute. Arrivé sur Mars en février 2021 accroché sous le rover Perseverance, Ingenuity décolle le 19 avril 2021 dans le cratère Jezero. Prévu pour cinq vols d'essai, il en réalise 72 en presque trois ans.",
+    "impact": "La preuve qu'on peut explorer les autres planètes par les airs ; de futurs hélicoptères martiens sont à l'étude.",
+    "people": [
+      "MiMi Aung",
+      "Équipe du Jet Propulsion Laboratory (NASA)"
+    ],
+    "place": "Cratère Jezero, Mars",
+    "tags": [
+      "Mars",
+      "espace",
+      "robotique",
+      "aéronautique"
+    ],
+    "media": {
+      "icon": "rocket",
+      "alt": "Un petit hélicoptère à double rotor au-dessus du sol rouge de Mars"
+    },
+    "sources": [
+      {
+        "label": "Wikipédia — Ingenuity (hélicoptère)",
+        "url": "https://fr.wikipedia.org/wiki/Ingenuity_(h%C3%A9licopt%C3%A8re)"
+      }
+    ],
+    "details": {
+      "inventor": "Équipe Ingenuity du JPL (NASA), dirigée par MiMi Aung",
+      "howItWorks": "Deux rotors contrarotatifs de 1,2 m tournent très vite pour s'appuyer sur un air martien très ténu ; un panneau solaire recharge les batteries, et le vol est entièrement automatique.",
+      "materials": [
+        "fibre de carbone",
+        "panneau solaire",
+        "batteries lithium-ion",
+        "processeur de téléphone portable"
+      ]
+    }
+  },
+  {
+    "id": "abysses-cartographies",
+    "title": "Les abysses enfin cartographiés",
+    "year": 2034,
+    "era": "futur",
+    "type": "aventure",
+    "hall": "espace",
+    "origin": "collectif",
+    "summary": "Des milliers de petits drones sous-marins, dont beaucoup construits par des collégiens, achèvent la carte complète du fond des océans.",
+    "story": "En 2026, on connaissait mieux la surface de la Lune que le fond de nos propres océans. Un programme international décide de changer ça, mais les navires coûtent trop cher. L'idée vient d'un professeur de technologie de Brest : faire construire de petits drones sous-marins par des classes du monde entier. Chaque drone explore une petite zone et remonte ses mesures. En 2034, la dernière zone blanche, au milieu du Pacifique, est cartographiée par un drone baptisé « Têtu » par ses jeunes constructeurs.",
+    "impact": "La carte complète des fonds marins aide à protéger les écosystèmes, à prévoir les tsunamis et a révélé des milliers d'espèces inconnues.",
+    "people": [
+      "Programme Abysses pour tous (fiction)",
+      "Des milliers de classes de collège"
+    ],
+    "place": "Brest (France) et tous les océans",
+    "tags": [
+      "océan",
+      "exploration",
+      "éducation",
+      "robotique"
+    ],
+    "media": {
+      "icon": "compass",
+      "alt": "Une carte des fonds marins tracée par de petits drones"
+    },
+    "sources": [],
+    "details": {
+      "team": "Des milliers de classes, des océanographes et des marins bénévoles",
+      "steps": [
+        "Premiers drones construits en classe (2028)",
+        "Mise à l'eau depuis des bateaux de pêche volontaires",
+        "Partage libre de toutes les données",
+        "Dernière zone cartographiée par « Têtu » (2034)"
+      ],
+      "obstacles": [
+        "Pression écrasante des grandes profondeurs",
+        "Drones perdus en mer",
+        "Coordination de milliers d'équipes"
+      ]
     }
   }
 ]
