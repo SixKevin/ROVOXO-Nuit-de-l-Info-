@@ -1,0 +1,48 @@
+[
+  {
+    "id": "raspberry-pi",
+    "title": "Le Raspberry Pi, l'ordinateur à 35 dollars",
+    "year": 2012,
+    "era": "passe",
+    "type": "invention",
+    "hall": "numerique",
+    "origin": "equipe",
+    "summary": "Un ordinateur complet de la taille d'une carte de crédit, conçu pour redonner aux jeunes l'envie de programmer.",
+    "story": "À l'université de Cambridge, Eben Upton constate que les candidats en informatique savent de moins en moins programmer : les ordinateurs familiaux sont devenus des boîtes fermées. Avec quelques collègues, il crée une fondation et conçoit une carte minuscule, vendue au prix d'un livre. Les premières unités sont mises en vente en février 2012 et la demande dépasse tout ce qui était prévu. Le petit ordinateur finit dans les salles de classe, les robots d'amateurs et même dans l'espace.",
+    "impact": "Des dizaines de millions d'exemplaires vendus ; une génération a appris à programmer, bricoler et comprendre le matériel grâce à lui.",
+    "people": ["Eben Upton", "Fondation Raspberry Pi"],
+    "place": "Cambridge (Royaume-Uni)",
+    "tags": ["ordinateur", "éducation", "programmation", "matériel"],
+    "media": { "icon": "chip", "alt": "Une petite carte électronique verte avec ses ports USB" },
+    "sources": [
+      { "label": "Wikipédia — Raspberry Pi", "url": "https://fr.wikipedia.org/wiki/Raspberry_Pi" }
+    ],
+    "details": {
+      "inventor": "Eben Upton et la Fondation Raspberry Pi",
+      "howItWorks": "Un processeur de téléphone portable, de la mémoire et des connecteurs réunis sur une seule carte ; le système s'installe sur une carte micro-SD.",
+      "materials": ["processeur ARM", "carte micro-SD", "broches GPIO", "système Linux"]
+    }
+  },
+  {
+    "id": "interprete-signes",
+    "title": "L'interprète universel en langue des signes",
+    "year": 2030,
+    "era": "futur",
+    "type": "innovation",
+    "hall": "numerique",
+    "origin": "collectif",
+    "summary": "Des lunettes traduisent en direct la langue des signes en voix, et la voix en signes affichés par un avatar.",
+    "story": "Le projet naît d'une association de personnes sourdes de Toulouse, lassées des outils conçus sans elles. Elles posent une règle simple : rien sur nous sans nous. Pendant trois ans, des milliers de signeurs enregistrent bénévolement leurs gestes pour entraîner un modèle d'IA ouvert. Le système respecte les variantes régionales et l'humour propre à chaque langue des signes.",
+    "impact": "En 2046, un rendez-vous chez le médecin, un entretien d'embauche ou un cours se déroulent sans barrière de langue pour les personnes sourdes.",
+    "people": ["Association Mains Libres (fiction)"],
+    "place": "Toulouse (France)",
+    "tags": ["accessibilité", "IA", "langue des signes", "inclusion"],
+    "media": { "icon": "hand", "alt": "Une main qui signe, entourée d'ondes sonores" },
+    "sources": [],
+    "details": {
+      "adoption": "Remboursé par l'Assurance maladie depuis 2034.",
+      "scale": "Plus de 300 langues des signes prises en charge.",
+      "users": "Personnes sourdes et malentendantes, leurs proches, les services publics."
+    }
+  }
+]

@@ -1,0 +1,48 @@
+[
+  {
+    "id": "repair-cafe",
+    "title": "Le Repair Café",
+    "year": 2009,
+    "era": "passe",
+    "type": "innovation",
+    "hall": "collectifs",
+    "origin": "collectif",
+    "summary": "Un samedi par mois, des voisins se retrouvent pour réparer ensemble grille-pains, vélos et vêtements plutôt que de les jeter.",
+    "story": "En octobre 2009, à Amsterdam, la journaliste Martine Postma organise un premier atelier : des bénévoles bricoleurs, des outils, du café, et des habitants qui apportent leurs objets cassés. L'idée est si simple qu'elle se répand partout. On n'y vient pas seulement pour réparer : on y apprend, on y discute, on y rencontre ses voisins. Des milliers de Repair Cafés existent aujourd'hui dans le monde.",
+    "impact": "Des tonnes d'objets sauvés de la poubelle, et l'idée que réparer est un droit, reprise plus tard dans les lois européennes sur le droit à la réparation.",
+    "people": ["Martine Postma", "Bénévoles du monde entier"],
+    "place": "Amsterdam (Pays-Bas)",
+    "tags": ["réparation", "économie circulaire", "entraide"],
+    "media": { "icon": "wrench", "alt": "Une clé à molette posée sur une tasse de café" },
+    "sources": [
+      { "label": "Wikipédia — Repair Café", "url": "https://fr.wikipedia.org/wiki/Repair_Caf%C3%A9" }
+    ],
+    "details": {
+      "adoption": "Lancé dans un quartier, copié dans des dizaines de pays.",
+      "scale": "Plusieurs milliers d'ateliers dans le monde.",
+      "users": "Habitants, bricoleurs bénévoles, écoles, mairies."
+    }
+  },
+  {
+    "id": "greniers-communs",
+    "title": "Les greniers communs",
+    "year": 2033,
+    "era": "futur",
+    "type": "innovation",
+    "hall": "collectifs",
+    "origin": "collectif",
+    "summary": "Chaque quartier possède son grenier partagé où l'on emprunte perceuses, tentes, poussettes ou instruments de musique.",
+    "story": "Pendant une longue canicule, les habitants d'un quartier de Calais réalisent qu'ils possèdent quinze perceuses mais aucun climatiseur commun pour les personnes âgées. Ils transforment un local vide en grenier partagé : chacun dépose un objet, tout le monde peut emprunter. Une application libre gère les réservations, et les plus jeunes livrent à vélo. Le modèle est copié ville après ville.",
+    "impact": "En 2046, un foyer moyen possède trois fois moins d'objets qu'en 2026, sans manquer de rien.",
+    "people": ["Habitants du quartier du Beau-Marais (fiction)"],
+    "place": "Calais (France)",
+    "tags": ["partage", "sobriété", "quartier", "Calais"],
+    "media": { "icon": "box", "alt": "Des étagères pleines d'objets partagés, étiquetés" },
+    "sources": [],
+    "details": {
+      "adoption": "Un grenier pour 2 000 habitants dans la plupart des villes françaises.",
+      "scale": "Plus de 40 000 greniers en Europe.",
+      "users": "Tous les habitants, notamment les familles et les personnes âgées."
+    }
+  }
+]

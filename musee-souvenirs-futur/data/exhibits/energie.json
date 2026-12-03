@@ -1,0 +1,49 @@
+[
+  {
+    "id": "ignition-fusion-nif",
+    "title": "La première ignition de fusion",
+    "year": 2022,
+    "era": "passe",
+    "type": "decouverte",
+    "hall": "energie",
+    "origin": "equipe",
+    "summary": "Pour la première fois, une réaction de fusion nucléaire produit plus d'énergie que celle apportée par les lasers pour la déclencher.",
+    "story": "Pendant plus de dix ans, les équipes de la National Ignition Facility, en Californie, enchaînent les tirs ratés. Leur machine concentre 192 lasers sur une capsule plus petite qu'un grain de poivre. Le 5 décembre 2022, un tir libère environ 3,15 mégajoules pour 2,05 mégajoules de lumière laser reçue. Des centaines de physiciens, d'ingénieurs et de techniciens avaient travaillé à ce moment.",
+    "impact": "La preuve que reproduire l'énergie des étoiles est physiquement possible. Le chemin vers une centrale reste long, mais il est désormais ouvert.",
+    "people": ["Équipes de la National Ignition Facility"],
+    "place": "Lawrence Livermore National Laboratory (Californie, États-Unis)",
+    "tags": ["fusion", "énergie", "physique", "laser"],
+    "media": { "icon": "atom", "alt": "Une petite sphère illuminée de toutes parts par des faisceaux laser" },
+    "sources": [
+      { "label": "Wikipédia — National Ignition Facility", "url": "https://fr.wikipedia.org/wiki/National_Ignition_Facility" }
+    ],
+    "details": {
+      "field": "Physique des plasmas",
+      "method": "Fusion par confinement inertiel : 192 lasers compriment et chauffent une capsule d'hydrogène lourd jusqu'à déclencher la fusion.",
+      "before": "Toutes les expériences de fusion consommaient plus d'énergie qu'elles n'en produisaient.",
+      "after": "Le gain d'énergie de la réaction elle-même est démontré : l'étape « ignition » est franchie."
+    }
+  },
+  {
+    "id": "beton-puits-carbone",
+    "title": "Le béton qui respire",
+    "year": 2031,
+    "era": "futur",
+    "type": "innovation",
+    "hall": "energie",
+    "origin": "hasard",
+    "summary": "Un béton qui absorbe le CO₂ de l'air pendant toute sa vie transforme chaque bâtiment en petit puits de carbone.",
+    "story": "Dans un laboratoire de Lille, une doctorante, Inès Morel, oublie un échantillon de béton enrichi en minéraux dans une salle mal ventilée pendant les vacances. À son retour, l'échantillon a pris du poids : il a capté le dioxyde de carbone de la pièce. Plutôt que de jeter l'expérience ratée, l'équipe cherche à comprendre. Cinq ans plus tard, la recette est adoptée par les premières villes pour leurs écoles et leurs gymnases.",
+    "impact": "En 2046, le secteur du bâtiment, autrefois l'un des plus émetteurs, absorbe davantage de CO₂ qu'il n'en rejette.",
+    "people": ["Inès Morel (fiction)"],
+    "place": "Lille (France)",
+    "tags": ["climat", "construction", "carbone"],
+    "media": { "icon": "leaf", "alt": "Un mur de béton parcouru de nervures vertes comme une feuille" },
+    "sources": [],
+    "details": {
+      "adoption": "Imposé dans les bâtiments publics européens à partir de 2038.",
+      "scale": "Plusieurs milliards de mètres carrés de murs et de routes.",
+      "users": "Villes, bailleurs sociaux, artisans du bâtiment."
+    }
+  }
+]

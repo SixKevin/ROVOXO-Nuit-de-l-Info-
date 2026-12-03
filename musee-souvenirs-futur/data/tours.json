@@ -1,0 +1,29 @@
+[
+  {
+    "id": "express",
+    "title": "La visite express",
+    "duration": 5,
+    "audience": "tous",
+    "intro": "Cinq minutes, cinq souvenirs. Le tour le plus rapide de vingt ans d'Histoire, avant que tout ne s'efface.",
+    "steps": [
+      { "exhibitId": "crispr-cas9", "narration": "On commence fort : deux chercheuses, des milliers de kilomètres entre elles, et un outil qui a changé la médecine. Retenez bien leurs noms, ma mémoire est déjà floue." },
+      { "exhibitId": "ignition-fusion-nif", "narration": "Décembre 2022. Une capsule plus petite qu'un grain de poivre, et pour la première fois, un soleil miniature rend plus qu'il ne prend." },
+      { "exhibitId": "repair-cafe", "narration": "Ici, pas de laboratoire : un café, des tournevis, et des voisins. Les grandes idées sont parfois toutes simples." },
+      { "exhibitId": "interprete-signes", "narration": "Là, on bascule dans le futur. Ce souvenir vient de 2030 : je l'ai vu de mes yeux. Des lunettes qui font tomber le mur entre deux langues." },
+      { "exhibitId": "base-lunaire-shackleton", "narration": "Dernier arrêt, 2041. Si vous levez les yeux un soir, pensez à eux. Et peut-être qu'un jour, ce sera vous là-haut." }
+    ]
+  },
+  {
+    "id": "hasards-heureux",
+    "title": "Les hasards heureux",
+    "duration": 8,
+    "audience": "tous",
+    "intro": "Des échantillons oubliés, des expériences ratées, des parapluies retournés : la preuve que se tromper peut changer le monde.",
+    "steps": [
+      { "exhibitId": "enzyme-mange-plastique", "narration": "Ils voulaient juste regarder. Ils ont amélioré la nature sans le faire exprès. Comme quoi, la curiosité paie toujours." },
+      { "exhibitId": "beton-puits-carbone", "narration": "Un échantillon oublié pendant les vacances. Si Inès avait fait le ménage avant de partir, nos villes ne respireraient pas aujourd'hui." },
+      { "exhibitId": "parapluie-eolienne", "narration": "Le jury a ri. Puis il a applaudi. Retenez-le : une idée qui fait rire n'est pas forcément une mauvaise idée." },
+      { "exhibitId": "philae-comete", "narration": "Rien ne s'est passé comme prévu : harpons bloqués, rebonds, ombre. Et pourtant, la mission est un succès. Improviser, c'est aussi une réussite." }
+    ]
+  }
+]

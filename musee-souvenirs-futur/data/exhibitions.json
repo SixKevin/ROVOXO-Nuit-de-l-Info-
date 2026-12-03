@@ -1,0 +1,20 @@
+[
+  {
+    "id": "ensemble",
+    "title": "Personne n'invente seul",
+    "intro": "Exposition éphémère : des réussites nées d'équipes, de collectifs et de voisins.",
+    "exhibitIds": ["repair-cafe", "greniers-communs", "philae-comete", "interprete-signes"]
+  },
+  {
+    "id": "reparer",
+    "title": "Réparer le monde",
+    "intro": "Exposition éphémère : corps, planète, objets… tout ce que l'Humanité a appris à réparer.",
+    "exhibitIds": ["crispr-cas9", "beton-puits-carbone", "enzyme-mange-plastique", "repair-cafe"]
+  },
+  {
+    "id": "petits-objets",
+    "title": "Petits objets, grandes idées",
+    "intro": "Exposition éphémère : des inventions qui tiennent dans une main.",
+    "exhibitIds": ["raspberry-pi", "parapluie-eolienne", "pharmacie-de-poche"]
+  }
+]

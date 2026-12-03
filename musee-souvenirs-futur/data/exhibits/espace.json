@@ -1,0 +1,49 @@
+[
+  {
+    "id": "philae-comete",
+    "title": "Philae se pose sur une comète",
+    "year": 2014,
+    "era": "passe",
+    "type": "aventure",
+    "hall": "espace",
+    "origin": "equipe",
+    "summary": "Après dix ans de voyage, un petit robot européen atterrit pour la première fois sur le noyau d'une comète.",
+    "story": "La sonde Rosetta quitte la Terre en 2004 avec, accroché à elle, l'atterrisseur Philae. Elle met dix ans à rattraper la comète 67P/Tchourioumov-Guérassimenko. Le 12 novembre 2014, Philae se détache : ses harpons ne se déclenchent pas et il rebondit deux fois avant de s'immobiliser à l'ombre d'une falaise. Privé de soleil, il a tout juste le temps d'envoyer ses mesures avant que ses batteries ne s'épuisent. Les équipes au sol, à Darmstadt, Toulouse et Cologne, vivent ces heures en direct.",
+    "impact": "Les premières analyses faites à la surface d'une comète, ces vestiges de la naissance du système solaire.",
+    "people": ["Agence spatiale européenne (ESA)", "CNES", "DLR"],
+    "place": "Comète 67P, à environ 500 millions de km de la Terre",
+    "tags": ["espace", "comète", "ESA", "robotique"],
+    "media": { "icon": "comet", "alt": "Un petit robot à trois pattes posé sur une comète sombre" },
+    "sources": [
+      { "label": "Wikipédia — Philae (atterrisseur)", "url": "https://fr.wikipedia.org/wiki/Philae_(atterrisseur)" },
+      { "label": "Wikipédia — Rosetta (sonde spatiale)", "url": "https://fr.wikipedia.org/wiki/Rosetta_(sonde_spatiale)" }
+    ],
+    "details": {
+      "team": "Des centaines d'ingénieurs et de scientifiques européens (ESA, CNES, DLR)",
+      "steps": ["Lancement de Rosetta (2004)", "Trois survols de la Terre et un de Mars pour prendre de la vitesse", "Mise en orbite autour de la comète (août 2014)", "Atterrissage mouvementé de Philae (12 novembre 2014)"],
+      "obstacles": ["Harpons d'ancrage défaillants", "Rebonds incontrôlés", "Atterrissage à l'ombre, sans énergie solaire"]
+    }
+  },
+  {
+    "id": "base-lunaire-shackleton",
+    "title": "La base lunaire Shackleton",
+    "year": 2041,
+    "era": "futur",
+    "type": "aventure",
+    "hall": "espace",
+    "origin": "equipe",
+    "summary": "Douze pays ouvrent au pôle Sud de la Lune la première base habitée en permanence, construite avec la poussière lunaire.",
+    "story": "Plutôt que de rivaliser, plusieurs agences spatiales décident de bâtir ensemble. Les robots arrivent les premiers : pendant deux ans, ils impriment des murs avec le régolithe, la poussière lunaire. Les premières habitantes et habitants s'installent en 2041 au bord du cratère Shackleton, où la glace d'eau permet de produire eau et oxygène. Chaque jour, une classe d'école différente sur Terre peut parler en direct avec l'équipage.",
+    "impact": "Un laboratoire pour apprendre à vivre avec très peu de ressources ; de nombreuses techniques de recyclage de l'eau mises au point là-haut sont aujourd'hui utilisées sur Terre.",
+    "people": ["Équipage international Shackleton-1 (fiction)"],
+    "place": "Cratère Shackleton, pôle Sud de la Lune",
+    "tags": ["Lune", "coopération internationale", "recyclage"],
+    "media": { "icon": "moon", "alt": "Des dômes posés au bord d'un cratère lunaire, la Terre à l'horizon" },
+    "sources": [],
+    "details": {
+      "team": "Douze agences spatiales et plus de 4 000 personnes au sol",
+      "steps": ["Robots d'impression 3D envoyés (2038)", "Construction des dômes en régolithe", "Arrivée du premier équipage (2041)", "Ouverture du programme « Une classe, un appel »"],
+      "obstacles": ["Poussière lunaire abrasive", "Nuits de 14 jours", "Rayonnements cosmiques"]
+    }
+  }
+]

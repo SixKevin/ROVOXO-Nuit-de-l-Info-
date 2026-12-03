@@ -1,0 +1,116 @@
+/* =========================================================================
+   DESIGN TOKENS — Musée des Souvenirs du Futur
+   Direction : le cyanotype. Les souvenirs sont des tirages bleu de Prusse
+   qui pâlissent ; la lumière ambrée du « développement » les restaure.
+   (Bleu nuit + jaune : clin d'œil aux couleurs de la Nuit de l'Info.)
+   ⚠ Fichier gelé : toute modification se discute en équipe.
+   ========================================================================= */
+:root {
+  /* — Couleurs de base — */
+  --c-ink: #0d1f3c;          /* bleu de Prusse profond : texte, fonds sombres */
+  --c-ink-2: #3a4d6b;        /* texte secondaire (AA sur --c-paper) */
+  --c-paper: #f3f5f8;        /* papier à cyanotype, blanc froid */
+  --c-paper-2: #e3e9f1;      /* surfaces secondaires */
+  --c-surface: #ffffff;
+  --c-line: #c4cfdd;
+  --c-blue: #2557a0;         /* bleu cyanotype : liens, actions */
+  --c-blue-ink: #ffffff;
+
+  --c-memory: #f5b83d;       /* ambre « souvenir restauré » (accent principal) */
+  --c-memory-ink: #0d1f3c;   /* texte posé sur l'ambre */
+  --c-future: #5ed6c4;       /* menthe lumineuse « souvenir du futur » */
+  --c-future-ink: #08332d;
+  --c-past: #8a5a2b;         /* sépia « passé réel » */
+  --c-past-bg: #f4e7d6;
+
+  --c-ok: #1d7a4f;
+  --c-warn: #9a6400;
+  --c-danger: #b3261e;
+  --c-focus: #f5b83d;
+
+  /* — Accents des salles (décoratifs : barres, icônes ; jamais en petit texte) — */
+  --hall-sante: #c8435a;
+  --hall-energie: #2f9468;
+  --hall-numerique: #2b7fb8;
+  --hall-espace: #4b4fb8;
+  --hall-collectifs: #c9741c;
+  --hall-insolite: #9a4fc2;
+
+  /* — Typographie — */
+  --f-display: 'Gloock', 'Georgia', serif;
+  --f-body: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono: 'Atkinson Hyperlegible Mono', ui-monospace, 'Consolas', monospace;
+
+  /* échelle fluide (rapport ≈ 1.25) */
+  --fs-xs: 0.8125rem;
+  --fs-s: 0.9375rem;
+  --fs-m: 1.0625rem;
+  --fs-l: clamp(1.2rem, 1.1rem + 0.4vw, 1.375rem);
+  --fs-xl: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
+  --fs-2xl: clamp(2rem, 1.6rem + 1.8vw, 2.875rem);
+  --fs-3xl: clamp(2.6rem, 1.8rem + 4vw, 5rem);
+  --lh-body: 1.6;
+  --lh-tight: 1.1;
+  --measure: 68ch;
+
+  /* — Espacements (4 → 96 px) — */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2.25rem;
+  --sp-7: 3.5rem;
+  --sp-8: 6rem;
+
+  /* — Formes — */
+  --r-s: 4px;
+  --r-m: 10px;
+  --r-l: 22px;
+  --shadow-1: 0 1px 2px rgba(13, 31, 60, 0.08), 0 2px 6px rgba(13, 31, 60, 0.06);
+  --shadow-2: 0 10px 30px rgba(13, 31, 60, 0.18);
+
+  /* — Mouvement — */
+  --dur-fast: 140ms;
+  --dur-med: 280ms;
+  --dur-slow: 900ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --header-h: 64px;
+  color-scheme: light;
+}
+
+/* Contraste renforcé (préférence du site ou du système) */
+:root[data-contrast='high'] {
+  --c-ink: #000000;
+  --c-ink-2: #1a1a1a;
+  --c-paper: #ffffff;
+  --c-paper-2: #f0f0f0;
+  --c-line: #000000;
+  --c-blue: #0033aa;
+  --c-past: #5c3a12;
+  --c-focus: #000000;
+}
+
+/* Taille du texte */
+:root[data-text='lg'] { font-size: 112.5%; }
+:root[data-text='xl'] { font-size: 125%; }
+
+/* Animations réduites : système OU préférence du site */
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-med: 0ms; --dur-slow: 0ms; }
+}
+:root[data-motion='reduce'] { --dur-fast: 0ms; --dur-med: 0ms; --dur-slow: 0ms; }
+
+/* Thème 2046 (easter egg) : la palette bascule */
+:root[data-theme='2046'] {
+  --c-paper: #0b1a2e;
+  --c-paper-2: #12263f;
+  --c-surface: #102238;
+  --c-ink: #e9f6ff;
+  --c-ink-2: #a9c3dc;
+  --c-line: #29466a;
+  --c-blue: #5ed6c4;
+  --c-blue-ink: #08332d;
+  color-scheme: dark;
+}

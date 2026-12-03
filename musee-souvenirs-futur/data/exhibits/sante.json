@@ -1,0 +1,50 @@
+[
+  {
+    "id": "crispr-cas9",
+    "title": "Les ciseaux génétiques CRISPR-Cas9",
+    "year": 2012,
+    "era": "passe",
+    "type": "decouverte",
+    "hall": "sante",
+    "origin": "equipe",
+    "summary": "Deux chercheuses transforment le système immunitaire d'une bactérie en outil capable de couper l'ADN avec précision.",
+    "story": "Emmanuelle Charpentier, microbiologiste française, étudie comment les bactéries se défendent contre les virus. Elle découvre une petite molécule d'ARN impliquée dans ce mécanisme et contacte Jennifer Doudna, biochimiste à Berkeley. Les deux équipes travaillent ensemble à distance, entre l'Europe et la Californie. En 2012, elles publient l'article qui montre qu'on peut programmer ce système pour couper n'importe quelle séquence d'ADN. En 2020, elles reçoivent ensemble le prix Nobel de chimie, une première pour deux femmes.",
+    "impact": "Modifier un gène est devenu plus rapide, moins cher et plus précis. Des traitements contre certaines maladies génétiques du sang ont été autorisés à partir de 2023.",
+    "people": ["Emmanuelle Charpentier", "Jennifer Doudna"],
+    "place": "Umeå (Suède) et Berkeley (États-Unis)",
+    "tags": ["génétique", "médecine", "biologie", "prix Nobel"],
+    "media": { "icon": "dna", "alt": "Une double hélice d'ADN coupée par une paire de ciseaux" },
+    "sources": [
+      { "label": "Prix Nobel de chimie 2020 — communiqué officiel", "url": "https://www.nobelprize.org/prizes/chemistry/2020/press-release/" },
+      { "label": "Wikipédia — CRISPR-Cas9", "url": "https://fr.wikipedia.org/wiki/CRISPR-Cas9" }
+    ],
+    "details": {
+      "field": "Biologie moléculaire",
+      "method": "Détourner le système de défense immunitaire des bactéries (une protéine Cas9 guidée par un ARN) pour en faire un outil de découpe programmable.",
+      "before": "Modifier un gène demandait des mois de travail et des outils coûteux, réservés à quelques laboratoires.",
+      "after": "N'importe quel laboratoire de biologie peut cibler un gène en quelques semaines."
+    }
+  },
+  {
+    "id": "pharmacie-de-poche",
+    "title": "La pharmacie de poche",
+    "year": 2036,
+    "era": "futur",
+    "type": "invention",
+    "hall": "sante",
+    "origin": "collectif",
+    "summary": "Une imprimante de la taille d'une boîte à chaussures fabrique, au dispensaire, le médicament exact dont un patient a besoin.",
+    "story": "Tout commence dans un dispensaire rural où une infirmière, Awa Diallo, voit des patients repartir sans traitement faute de stock. Avec un collectif de pharmaciens et d'étudiants en chimie, elle imagine une machine qui synthétise les molécules les plus courantes à partir de cartouches de base. Les plans sont publiés en accès libre dès le premier prototype. En quelques années, des milliers de centres de santé en fabriquent leur propre version.",
+    "impact": "En 2046, les ruptures de stock de médicaments essentiels ont presque disparu des zones isolées.",
+    "people": ["Awa Diallo (fiction)", "Collectif OpenPharma (fiction)"],
+    "place": "Région de Kédougou (Sénégal)",
+    "tags": ["médicament", "open source", "accès aux soins"],
+    "media": { "icon": "flask", "alt": "Un petit appareil cubique d'où sort une gélule" },
+    "sources": [],
+    "details": {
+      "inventor": "Awa Diallo et le collectif OpenPharma",
+      "howItWorks": "Des micro-réacteurs enchaînent les étapes de synthèse chimique à partir de cartouches de réactifs standard ; un contrôle optique vérifie la pureté avant de mettre en gélule.",
+      "materials": ["micro-réacteurs en verre", "cartouches de réactifs", "capteur spectroscopique", "logiciel libre"]
+    }
+  }
+]

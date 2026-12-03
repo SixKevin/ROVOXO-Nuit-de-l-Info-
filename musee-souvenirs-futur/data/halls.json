@@ -1,0 +1,56 @@
+[
+  {
+    "id": "sante",
+    "name": "Santé & Vivant",
+    "tagline": "Réparer les corps, comprendre le vivant.",
+    "description": "Des ciseaux génétiques aux traitements qui se fabriquent au chevet du patient : vingt ans où la médecine a appris à lire, corriger et prendre soin du vivant.",
+    "accent": "--hall-sante",
+    "icon": "heart",
+    "order": 1
+  },
+  {
+    "id": "energie",
+    "name": "Énergie & Climat",
+    "tagline": "Allumer des soleils, refroidir la planète.",
+    "description": "La salle des sueurs froides et des grands soulagements : comment l'Humanité a appris à produire son énergie sans brûler son avenir.",
+    "accent": "--hall-energie",
+    "icon": "sun",
+    "order": 2
+  },
+  {
+    "id": "numerique",
+    "name": "Numérique & IA",
+    "tagline": "Des machines qui comprennent, des humains qui décident.",
+    "description": "Ordinateurs à 35 dollars, intelligences artificielles, réseaux partagés : le numérique qui a cessé d'être réservé à quelques-uns.",
+    "accent": "--hall-numerique",
+    "icon": "chip",
+    "order": 3
+  },
+  {
+    "id": "espace",
+    "name": "Espace & Océans",
+    "tagline": "Explorer loin pour mieux voir chez soi.",
+    "description": "Se poser sur une comète, cartographier les abysses, habiter la Lune : les grandes expéditions qui ont changé notre regard sur la Terre.",
+    "accent": "--hall-espace",
+    "icon": "rocket",
+    "order": 4
+  },
+  {
+    "id": "collectifs",
+    "name": "Collectifs & Solidarités",
+    "tagline": "Personne n'invente seul.",
+    "description": "Réparer ensemble, partager les savoirs, s'organiser entre voisins : les réussites nées d'un groupe plutôt que d'un génie.",
+    "accent": "--hall-collectifs",
+    "icon": "hands",
+    "order": 5
+  },
+  {
+    "id": "insolite",
+    "name": "Insolite & Hasards heureux",
+    "tagline": "Les erreurs les plus utiles de l'Histoire.",
+    "description": "Inventeurs du concours Lépine, accidents de laboratoire, idées griffonnées sur un coin de table : la salle où le hasard a du génie.",
+    "accent": "--hall-insolite",
+    "icon": "spark",
+    "order": 6
+  }
+]
