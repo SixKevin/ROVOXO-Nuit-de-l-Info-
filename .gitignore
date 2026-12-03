@@ -1,0 +1,28 @@
+# Dépendances
+node_modules/
+vendor/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Fichiers d'environnement et secrets
+.env
+.env.local
+.env.*.local
+
+# Éditeurs et IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Système
+.DS_Store
+Thumbs.db
+
+# Builds et logs
+dist/
+build/
+.next/
+*.log
