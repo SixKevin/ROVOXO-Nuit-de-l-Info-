@@ -1,9 +1,11 @@
 // Chargement de données API avec états loading / error / data + relance.
 import { useCallback, useEffect, useState } from 'react';
 import { api } from '../api/client.js';
+import { useI18n } from '../i18n/index.jsx';
 
 export function useFetch(path, query) {
-  const key = path ? path + JSON.stringify(query || {}) : null;
+  const { lang } = useI18n();
+  const key = path ? lang + path + JSON.stringify(query || {}) : null;
   const [state, setState] = useState({ data: null, error: null, loading: Boolean(path) });
   const [tick, setTick] = useState(0);
 

@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import { PrefsProvider } from './hooks/usePrefs.jsx';
+import { I18nProvider } from './i18n/index.jsx';
 import { VisitorProvider } from './hooks/useVisitor.jsx';
 import { GuideProvider } from './components/Guide.jsx';
 import { challengeRoutes } from './lib/extensions.js';
@@ -15,10 +16,12 @@ import Search from './pages/Search.jsx';
 import Accessibility from './pages/Accessibility.jsx';
 import Build from './pages/Build.jsx';
 import About from './pages/About.jsx';
+import SecretRoom from './pages/SecretRoom.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 export default function App() {
   return (
+    <I18nProvider>
     <PrefsProvider>
       <VisitorProvider>
         <GuideProvider>
@@ -36,6 +39,7 @@ export default function App() {
                 <Route path="accessibilite" element={<Accessibility />} />
                 <Route path="construire" element={<Build />} />
                 <Route path="a-propos" element={<About />} />
+                <Route path="salle-secrete" element={<SecretRoom />} />
                 {challengeRoutes.map((r) => (
                   <Route key={r.path} path={r.path.replace(/^\//, '')} element={r.element} />
                 ))}
@@ -46,5 +50,6 @@ export default function App() {
         </GuideProvider>
       </VisitorProvider>
     </PrefsProvider>
+    </I18nProvider>
   );
 }

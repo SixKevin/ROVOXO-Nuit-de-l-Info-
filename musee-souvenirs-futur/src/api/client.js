@@ -3,6 +3,10 @@
 import { startLoading, stopLoading } from '../loader/bridge.js';
 
 const VID_KEY = 'msf.visitorId';
+let currentLang = 'fr';
+/** Langue envoyée à l'API (en-tête X-Lang). Réglée par le module i18n. */
+export function setApiLang(lang) { currentLang = lang === 'en' ? 'en' : 'fr'; }
+export const getApiLang = () => currentLang;
 
 export class ApiError extends Error {
   constructor(status, code, message) {
@@ -32,11 +36,11 @@ async function request(method, path, { query, body, silent = false } = {}) {
     try {
       res = await fetch(url, {
         method,
-        headers: body !== undefined ? { 'Content-Type': 'application/json' } : undefined,
+        headers: { 'X-Lang': currentLang, ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}) },
         body: body !== undefined ? JSON.stringify(body) : undefined
       });
     } catch {
-      throw new ApiError(0, 'NETWORK', 'Connexion impossible. Vérifiez votre réseau puis réessayez.');
+      throw new ApiError(0, 'NETWORK', currentLang === 'en' ? 'Unable to connect. Check your network and try again.' : 'Connexion impossible. Vérifiez votre réseau puis réessayez.');
     }
     const data = await res.json().catch(() => null);
     if (!res.ok) {

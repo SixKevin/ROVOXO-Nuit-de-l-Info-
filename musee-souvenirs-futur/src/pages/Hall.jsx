@@ -6,12 +6,14 @@ import { usePageTitle } from '../components/Layout.jsx';
 import { Loading, ErrorState, Empty } from '../components/States.jsx';
 import ExhibitCard from '../components/ExhibitCard.jsx';
 import Icon from '../components/Icon.jsx';
-import { TYPE_LABELS, ERA_LABELS } from '../lib/labels.js';
+import { ENUM_TYPES, ENUM_ERAS } from '../lib/labels.js';
+import { useI18n } from '../i18n/index.jsx';
 
 export default function Hall() {
   const { id } = useParams();
   const { data, error, loading, reload } = useFetch(`/halls/${id}`);
   const { restored } = useVisitor();
+  const { t } = useI18n();
   const [era, setEra] = useState('');
   const [type, setType] = useState('');
   usePageTitle(data?.name);
@@ -31,33 +33,33 @@ export default function Hall() {
     <div className="page" style={{ '--accent': `var(${data.accent})` }}>
       <header className="hall-head">
         <div className="container stack">
-          <nav aria-label="Fil d'Ariane" className="crumbs"><Link to="/salles">Les salles</Link> <span aria-hidden="true">/</span> <span aria-current="page">{data.name}</span></nav>
+          <nav aria-label={t('crumbs')} className="crumbs"><Link to="/salles">{t('nav.halls')}</Link> <span aria-hidden="true">/</span> <span aria-current="page">{data.name}</span></nav>
           <div className="hall-head__title">
             <span className="hall-head__icon" aria-hidden="true"><Icon name={data.icon} size={40} /></span>
             <h1>{data.name}</h1>
           </div>
           <p className="lead measure">{data.description}</p>
-          <p className="hall-head__progress">{done} souvenir{done > 1 ? 's' : ''} restauré{done > 1 ? 's' : ''} sur {data.exhibits.length} dans cette salle</p>
+          <p className="hall-head__progress">{t('hall.progress', { n: done, total: data.exhibits.length })}</p>
         </div>
       </header>
 
       <div className="container">
-        <form className="filters" aria-label="Filtrer les pièces" onSubmit={(e) => e.preventDefault()}>
+        <form className="filters" aria-label={t('filters.label')} onSubmit={(e) => e.preventDefault()}>
           <label>
-            <span>Époque</span>
+            <span>{t('filters.era')}</span>
             <select value={era} onChange={(e) => setEra(e.target.value)}>
-              <option value="">Toutes</option>
-              {Object.entries(ERA_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+              <option value="">{t('filters.all')}</option>
+              {ENUM_ERAS.map((k) => <option key={k} value={k}>{t(`era.${k}`)}</option>)}
             </select>
           </label>
           <label>
-            <span>Type</span>
+            <span>{t('filters.type')}</span>
             <select value={type} onChange={(e) => setType(e.target.value)}>
-              <option value="">Tous</option>
-              {Object.entries(TYPE_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+              <option value="">{t('filters.allTypes')}</option>
+              {ENUM_TYPES.map((k) => <option key={k} value={k}>{t(`type.${k}`)}</option>)}
             </select>
           </label>
-          <p className="filters__count" aria-live="polite">{items.length} pièce{items.length > 1 ? 's' : ''}</p>
+          <p className="filters__count" aria-live="polite">{t('filters.count', { n: items.length })}</p>
         </form>
 
         {items.length ? (
@@ -65,9 +67,9 @@ export default function Hall() {
             {items.map((e) => <li key={e.id}><ExhibitCard exhibit={e} headingLevel={2} /></li>)}
           </ul>
         ) : (
-          <Empty title="Aucune pièce ne correspond">
-            <p>Essayez une autre époque ou un autre type.</p>
-            <button className="btn" onClick={() => { setEra(''); setType(''); }}>Afficher toutes les pièces</button>
+          <Empty title={t('filters.emptyTitle')}>
+            <p>{t('filters.emptyText')}</p>
+            <button className="btn" onClick={() => { setEra(''); setType(''); }}>{t('filters.reset')}</button>
           </Empty>
         )}
       </div>

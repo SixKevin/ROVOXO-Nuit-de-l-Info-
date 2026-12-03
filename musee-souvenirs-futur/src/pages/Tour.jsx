@@ -7,7 +7,7 @@ import { Loading, ErrorState } from '../components/States.jsx';
 import Icon from '../components/Icon.jsx';
 import { emit } from '../api/client.js';
 import { useSpeech } from '../lib/speech.js';
-import { TYPE_LABELS, ERA_LABELS } from '../lib/labels.js';
+import { useI18n } from '../i18n/index.jsx';
 
 export default function Tour() {
   const { id } = useParams();
@@ -19,6 +19,7 @@ export default function Tour() {
     : fetched;
   const { restore } = useVisitor();
   const speech = useSpeech();
+  const { t } = useI18n();
   const [step, setStep] = useState(-1); // -1 = introduction
   const headingRef = useRef(null);
   usePageTitle(tour?.title);
@@ -42,12 +43,12 @@ export default function Tour() {
 
   return (
     <div className="page container--narrow tour">
-      <nav aria-label="Fil d'Ariane" className="crumbs"><Link to="/visites">Visites guidées</Link> <span aria-hidden="true">/</span> <span aria-current="page">{tour.title}</span></nav>
+      <nav aria-label={t('crumbs')} className="crumbs"><Link to="/visites">{t('tours.title')}</Link> <span aria-hidden="true">/</span> <span aria-current="page">{tour.title}</span></nav>
 
-      <ol className="tour__progress" role="list" aria-label="Progression de la visite">
+      <ol className="tour__progress" role="list" aria-label={t('tour.progress')}>
         {tour.steps.map((s, i) => (
           <li key={s.exhibitId} className={i < step ? 'is-done' : i === step ? 'is-current' : ''}>
-            <span className="sr-only">Étape {i + 1} : {s.exhibit.title}{i < step ? ', vue' : i === step ? ', en cours' : ''}</span>
+            <span className="sr-only">{t('tour.stepSr', { i: i + 1, title: s.exhibit.title, state: i < step ? 'done' : i === step ? 'current' : '' })}</span>
           </li>
         ))}
       </ol>
@@ -55,29 +56,29 @@ export default function Tour() {
       <div className="tour__stage" aria-live="polite">
         {step === -1 && (
           <div className="stack">
-            <p className="tour__count">{total} étapes, environ {tour.duration} minutes</p>
+            <p className="tour__count">{t('tour.intro', { n: total, d: tour.duration })}</p>
             <h1 ref={headingRef} tabIndex={-1}>{tour.title}</h1>
             <p className="lead">{tour.intro}</p>
             <div className="cluster">
-              <button className="btn btn--memory" onClick={() => go(0)}>Commencer la visite</button>
+              <button className="btn btn--memory" onClick={() => go(0)}>{t('tour.start')}</button>
             </div>
           </div>
         )}
 
         {current && (
           <div className="stack" style={{ '--accent': `var(--hall-${current.exhibit.hall})` }}>
-            <p className="tour__count">Étape {step + 1} sur {total}</p>
+            <p className="tour__count">{t('tour.step', { i: step + 1, n: total })}</p>
             <h1 ref={headingRef} tabIndex={-1} className="tour__title">{current.exhibit.title}</h1>
             <div className="tour__card">
               <span className="tour__icon" aria-hidden="true"><Icon name={current.exhibit.media?.icon} size={56} strokeWidth={1.3} /></span>
               <div className="stack" style={{ '--stack': 'var(--sp-2)' }}>
                 <div className="cluster">
-                  <span className={`badge badge--${current.exhibit.era}`}>{ERA_LABELS[current.exhibit.era]}</span>
+                  <span className={`badge badge--${current.exhibit.era}`}>{t(`era.${current.exhibit.era}`)}</span>
                   <span className="badge">{current.exhibit.year}</span>
-                  <span className="badge">{TYPE_LABELS[current.exhibit.type]}</span>
+                  <span className="badge">{t(`type.${current.exhibit.type}`)}</span>
                 </div>
                 <p>{current.exhibit.summary}</p>
-                <Link to={`/pieces/${current.exhibit.id}`}>Voir la fiche complète</Link>
+                <Link to={`/pieces/${current.exhibit.id}`}>{t('tour.full')}</Link>
               </div>
             </div>
             <blockquote className="tour__narration">
@@ -86,7 +87,7 @@ export default function Tour() {
             </blockquote>
             {speech.supported && (
               <button className="btn btn--ghost btn--small" onClick={() => (speech.speaking ? speech.stop() : speech.speak(current.narration))} aria-pressed={speech.speaking}>
-                <Icon name={speech.speaking ? 'pause' : 'volume'} size={18} /> {speech.speaking ? 'Arrêter' : 'Écouter Écho'}
+                <Icon name={speech.speaking ? 'pause' : 'volume'} size={18} /> {speech.speaking ? t('tour.stop') : t('tour.listen')}
               </button>
             )}
           </div>
@@ -94,12 +95,12 @@ export default function Tour() {
 
         {done && (
           <div className="stack">
-            <p className="tour__count">Visite terminée</p>
-            <h1 ref={headingRef} tabIndex={-1}>Vous avez restauré {total} souvenirs</h1>
-            <p className="lead">Merci. Grâce à vous, ces réussites ne s'effaceront pas. Reste une question : laquelle de celles de 2046 allez-vous commencer ?</p>
+            <p className="tour__count">{t('tour.done')}</p>
+            <h1 ref={headingRef} tabIndex={-1}>{t('tour.doneTitle', { n: total })}</h1>
+            <p className="lead">{t('tour.doneText')}</p>
             <div className="cluster">
-              <Link className="btn btn--memory" to="/construire">Construire 2046</Link>
-              <Link className="btn btn--ghost" to="/visites">Choisir une autre visite</Link>
+              <Link className="btn btn--memory" to="/construire">{t('footer.build')}</Link>
+              <Link className="btn btn--ghost" to="/visites">{t('tour.other')}</Link>
             </div>
           </div>
         )}
@@ -108,11 +109,11 @@ export default function Tour() {
       {step >= 0 && (
         <div className="tour__nav">
           <button className="btn btn--ghost" onClick={() => go(step - 1)}>
-            <Icon name="arrowLeft" size={20} /> {step === 0 ? 'Introduction' : 'Étape précédente'}
+            <Icon name="arrowLeft" size={20} /> {step === 0 ? t('tour.prevIntro') : t('tour.prev')}
           </button>
           {!done && (
             <button className="btn" onClick={() => go(step + 1)}>
-              {step === total - 1 ? 'Terminer la visite' : 'Étape suivante'} <Icon name="arrowRight" size={20} />
+              {step === total - 1 ? t('tour.finish') : t('tour.next')} <Icon name="arrowRight" size={20} />
             </button>
           )}
         </div>

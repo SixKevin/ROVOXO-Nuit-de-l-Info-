@@ -2,15 +2,17 @@ import { useFetch } from '../hooks/useFetch.js';
 import { usePageTitle } from '../components/Layout.jsx';
 import { Loading, ErrorState } from '../components/States.jsx';
 import { HallGrid } from './Home.jsx';
+import { useI18n } from '../i18n/index.jsx';
 
 export default function Halls() {
-  usePageTitle('Les salles');
+  const { t } = useI18n();
+  usePageTitle(t('nav.halls'));
   const { data, error, loading, reload } = useFetch('/halls');
   return (
     <div className="page container">
       <header className="page__head stack">
-        <h1>Les salles du musée</h1>
-        <p className="lead measure">Chaque salle rassemble des réussites réelles, entre 2006 et 2026, et des souvenirs rapportés de 2046. Entrez où vous voulez : il n'y a pas de sens de visite.</p>
+        <h1>{t('halls.title')}</h1>
+        <p className="lead measure">{t('halls.lead')}</p>
       </header>
       {loading && <Loading />}
       {error && <ErrorState error={error} onRetry={reload} />}

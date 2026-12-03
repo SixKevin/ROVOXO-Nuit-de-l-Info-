@@ -328,18 +328,26 @@ Toutes les erreurs lèvent une `ApiError` `{ status, code, message }`.
 
 ---
 
+## 5.9 Version anglaise (FR / EN)
+
+- **API** : la langue est lue dans l'en-tête `X-Lang: en` (ou `?lang=en`). Le client `api` l'envoie automatiquement. Les textes du musée reviennent traduits ; les identifiants et les champs `type`, `origin`, `era`, `hall` ne changent jamais.
+- **core** : les fonctions de `museum.js` acceptent un dernier paramètre `lang` (`'fr'` par défaut) : `getExhibit(id, 'en')`, `listHalls('en')`, `search(q, 10, 'en')`, `listExhibits({ ..., lang: 'en' })`. `askGuide({ ..., lang })` et `runTask(name, { lang, ... })` répondent dans la langue demandée.
+- **Contenu** : le français est la source (`data/`), l'anglais est une surcouche dans `data/en/*.json` (mêmes ids, champs traduits). `npm run check:data` signale les traductions manquantes.
+- **Front** : `import { useI18n } from '../../i18n/index.jsx'; const { t, lang, setLang } = useI18n();`. Ajoutez vos propres textes dans **votre dossier** (ex. un petit objet `{ fr: {...}, en: {...} }` lu avec `lang`) plutôt que dans `src/i18n/fr.js` / `en.js`, pour éviter les conflits.
+
 ## 6. Design tokens (`src/styles/tokens.css`)
 
 Utilisez **uniquement** les variables, jamais de couleur en dur.
 
 ```css
---c-ink --c-ink-2 --c-paper --c-paper-2 --c-line        /* fonds / textes */
---c-memory  --c-memory-ink                               /* ambre « souvenir » (accent) */
---c-future  --c-future-ink                               /* cyan « futur » */
---c-past                                                 /* sépia « passé » */
+--c-ink --c-ink-2 --c-paper --c-paper-2 --c-surface --c-line   /* textes / fonds (lin, brun anthracite) */
+--c-night                                                /* vert forêt : fonds sombres (texte clair dessus) */
+--c-memory  --c-memory-ink  --c-gold-light               /* doré sourd (accent) ; doré clair sur fond sombre */
+--c-future  --c-future-ink                               /* vert-de-gris « futur » */
+--c-past  --c-past-bg  --c-wine                          /* bordeaux « passé réel » */
 --c-ok --c-warn --c-danger
 --hall-sante --hall-energie --hall-numerique --hall-espace --hall-collectifs --hall-insolite
---f-display --f-body --f-mono                            /* Gloock / Atkinson Hyperlegible / Atkinson Hyperlegible Mono */
+--f-display --f-body --f-mono                            /* Libre Caslon Display / Atkinson Hyperlegible / Libre Caslon Text */
 --fs-xs … --fs-3xl                                       /* échelle typo fluide */
 --sp-1 … --sp-8                                          /* espacements (4 → 96 px) */
 --r-s --r-m --r-l   --shadow-1 --shadow-2

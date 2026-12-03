@@ -6,10 +6,11 @@ import { usePageTitle } from '../components/Layout.jsx';
 import { Loading, ErrorState } from '../components/States.jsx';
 import FadedText from '../components/FadedText.jsx';
 import Icon from '../components/Icon.jsx';
-import { TYPE_LABELS } from '../lib/labels.js';
+import { useI18n } from '../i18n/index.jsx';
 
 export default function Timeline() {
-  usePageTitle('La frise 2006–2046');
+  const { t } = useI18n();
+  usePageTitle(t('timeline.docTitle'));
   const { data, error, loading, reload } = useFetch('/timeline');
   const { restored } = useVisitor();
   const [era, setEra] = useState('');
@@ -20,10 +21,10 @@ export default function Timeline() {
   return (
     <div className="page container">
       <header className="page__head stack">
-        <h1>La frise, de 2006 à 2046</h1>
-        <p className="lead measure">À gauche de 2026, ce qui est vraiment arrivé. Au-delà, ce qu'Écho a vu en 2046. Suivez le fil.</p>
-        <div className="seg" role="group" aria-label="Filtrer par époque">
-          {[['', 'Tout'], ['passe', 'Réel'], ['futur', 'Souvenirs du futur']].map(([v, l]) => (
+        <h1>{t('timeline.title')}</h1>
+        <p className="lead measure">{t('timeline.lead')}</p>
+        <div className="seg" role="group" aria-label={t('timeline.filter')}>
+          {[['', t('timeline.all')], ['passe', t('timeline.past')], ['futur', t('timeline.future')]].map(([v, l]) => (
             <button key={v} className={`seg__btn ${era === v ? 'is-active' : ''}`} aria-pressed={era === v} onClick={() => setEra(v)}>{l}</button>
           ))}
         </div>
@@ -36,9 +37,9 @@ export default function Timeline() {
           {years.map((y, i) => (
             <li key={y.year} className={`timeline__year timeline__year--${y.era}`}>
               {i === firstFuture && (
-                <div className="timeline__now" role="separator" aria-label="Aujourd'hui, 2026 : au-delà commencent les souvenirs du futur">
-                  <span>Aujourd'hui, 2026</span>
-                  <span className="timeline__now-sub">Au-delà, ce sont mes souvenirs du futur</span>
+                <div className="timeline__now" role="separator" aria-label={`${t('timeline.now')} : ${t('timeline.nowSub')}`}>
+                  <span>{t('timeline.now')}</span>
+                  <span className="timeline__now-sub">{t('timeline.nowSub')}</span>
                 </div>
               )}
               <h2 className="timeline__label">{y.year}</h2>
@@ -49,7 +50,7 @@ export default function Timeline() {
                       <span className="tl-item__icon" aria-hidden="true"><Icon name={e.media?.icon} size={26} /></span>
                       <span className="tl-item__text">
                         <span className="tl-item__title"><FadedText text={e.title} faded={!restored.has(e.id)} strength={0.3} /></span>
-                        <span className="tl-item__kind">{TYPE_LABELS[e.type]}</span>
+                        <span className="tl-item__kind">{t(`type.${e.type}`)}</span>
                       </span>
                     </Link>
                   </li>

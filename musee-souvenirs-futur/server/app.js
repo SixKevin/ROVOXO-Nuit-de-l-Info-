@@ -6,7 +6,7 @@ import visitorRoutes from './routes/visitor.js';
 import aiRoutes from './routes/ai.js';
 import challenges from './challenges/registry.js';
 import { registerTask, aiEnabled } from './core/ai.js';
-import { countExhibits } from './core/museum.js';
+import { countExhibits, normLang } from './core/museum.js';
 import { driverName } from './core/store.js';
 import { sendError } from './routes/http.js';
 
@@ -15,6 +15,12 @@ export function createApp() {
   app.disable('x-powered-by');
   app.set('trust proxy', true);
   app.use(express.json({ limit: '64kb' }));
+
+  // Langue de la requête : ?lang=en, en-tête X-Lang, sinon français
+  app.use((req, res, next) => {
+    req.lang = normLang(req.query.lang || req.get('x-lang') || 'fr');
+    next();
+  });
 
   const api = express.Router();
   api.get('/health', (req, res) =>

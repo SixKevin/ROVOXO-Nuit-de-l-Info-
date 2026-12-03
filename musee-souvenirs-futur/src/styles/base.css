@@ -25,7 +25,9 @@ ul[role='list'], ol[role='list'] { list-style: none; margin: 0; padding: 0; }
 /* — Mise en page — */
 .container { width: min(100% - 2.5rem, 1180px); margin-inline: auto; }
 .container--narrow { width: min(100% - 2.5rem, 760px); margin-inline: auto; }
-.stack > * + * { margin-top: var(--stack, var(--sp-4)); }
+/* Pile verticale : gap plutôt que marges (aucune règle `margin: 0` ne peut l'écraser) */
+.stack { display: flex; flex-direction: column; gap: var(--stack, var(--sp-4)); }
+.stack > .btn, .stack > .badge, .stack > .chip { align-self: flex-start; }
 .cluster { display: flex; flex-wrap: wrap; gap: var(--cluster, var(--sp-3)); align-items: center; }
 .measure { max-width: var(--measure); }
 
@@ -33,7 +35,7 @@ ul[role='list'], ol[role='list'] { list-style: none; margin: 0; padding: 0; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
   min-height: 44px; padding: 0.6rem 1.15rem;
-  border: 2px solid var(--c-blue); border-radius: 999px;
+  border: 2px solid var(--c-blue); border-radius: var(--r-s); letter-spacing: 0.01em;
   background: var(--c-blue); color: var(--c-blue-ink);
   font-weight: 700; text-decoration: none; line-height: 1.2;
   transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
@@ -43,7 +45,7 @@ ul[role='list'], ol[role='list'] { list-style: none; margin: 0; padding: 0; }
 .btn--ghost { background: transparent; color: var(--c-blue); }
 .btn--ghost:hover { background: var(--c-blue); color: var(--c-blue-ink); border-color: var(--c-blue); }
 .btn--memory { background: var(--c-memory); border-color: var(--c-memory); color: var(--c-memory-ink); }
-.btn--memory:hover { background: #ffd27a; border-color: #ffd27a; color: var(--c-memory-ink); }
+.btn--memory:hover { background: var(--c-gold-light); border-color: var(--c-gold-light); color: var(--c-memory-ink); }
 .btn--small { min-height: 36px; padding: 0.35rem 0.85rem; font-size: var(--fs-s); }
 .btn[disabled] { opacity: 0.5; cursor: not-allowed; }
 
@@ -57,7 +59,7 @@ ul[role='list'], ol[role='list'] { list-style: none; margin: 0; padding: 0; }
 .card { background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-m); }
 .badge {
   display: inline-flex; align-items: center; gap: 0.35em;
-  padding: 0.15rem 0.6rem; border-radius: 999px;
+  padding: 0.15rem 0.6rem; border-radius: var(--r-s);
   font-size: var(--fs-xs); font-weight: 700; line-height: 1.5;
   background: var(--c-paper-2); color: var(--c-ink);
 }

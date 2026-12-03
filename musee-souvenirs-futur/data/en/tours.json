@@ -1,0 +1,34 @@
+{
+  "express": {
+    "title": "The express tour",
+    "intro": "Five minutes, five memories. The quickest tour of twenty years of History, before everything fades.",
+    "steps": [
+      "Let's start strong: two researchers, thousands of kilometres apart, and a tool that changed medicine. Remember their names, my memory is already blurry.",
+      "December 2022. A capsule smaller than a peppercorn, and for the first time, a miniature sun gives back more than it takes.",
+      "No laboratory here: a café, screwdrivers and neighbours. Great ideas are sometimes very simple.",
+      "Now we cross into the future. This memory comes from 2030, I saw it with my own eyes. Glasses that bring down the wall between two languages.",
+      "Last stop, 2041. If you look up one evening, think of them. And maybe one day, it will be you up there."
+    ]
+  },
+  "hasards-heureux": {
+    "title": "Happy accidents",
+    "intro": "Forgotten samples, failed experiments, inside-out umbrellas: proof that making mistakes can change the world.",
+    "steps": [
+      "They only wanted to look. They improved nature without meaning to. Curiosity always pays off.",
+      "A sample forgotten over the holidays. If Inès had tidied up before leaving, our cities would not breathe today.",
+      "The jury laughed. Then it applauded. Remember this: an idea that makes people laugh is not necessarily a bad idea.",
+      "Nothing went as planned: stuck harpoons, bounces, shadow. And yet the mission was a success. Improvising is a kind of success too."
+    ]
+  },
+  "jeune-public": {
+    "title": "Little explorers",
+    "intro": "A tour for ages 7 to 11: a helicopter on Mars, a magic umbrella and sticky tape worth a Nobel Prize!",
+    "steps": [
+      "Imagine a helicopter lighter than a big cat. It flew on Mars! Over there, the air is so thin that its blades have to spin super fast.",
+      "Two scientists played with sticky tape, again and again. They found the thinnest material in the world. And they won the biggest prize in science!",
+      "Your toy is broken? Don't throw it away! At a Repair Café, neighbours help you fix it. It's free and it's fun.",
+      "This memory comes from the future. An inventor grandpa put tiny propellers in his umbrella. When it's windy, it charges a phone!",
+      "In the future, pupils just like you built underwater robots. Together, they drew the map of the whole ocean floor. And you, what will you build?"
+    ]
+  }
+}

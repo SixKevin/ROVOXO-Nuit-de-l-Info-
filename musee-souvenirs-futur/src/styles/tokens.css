@@ -1,46 +1,48 @@
 /* =========================================================================
    DESIGN TOKENS — Musée des Souvenirs du Futur
-   Direction : le cyanotype. Les souvenirs sont des tirages bleu de Prusse
-   qui pâlissent ; la lumière ambrée du « développement » les restaure.
-   (Bleu nuit + jaune : clin d'œil aux couleurs de la Nuit de l'Info.)
+   Direction : Patrimoine & Beaux-Arts. Papier d'archive lin, vert forêt
+   des salles d'exposition, bordeaux des cartels, doré sourd des cadres.
+   Les souvenirs sont une encre qui pâlit ; la restauration se fait à la feuille d'or.
    ⚠ Fichier gelé : toute modification se discute en équipe.
    ========================================================================= */
 :root {
   /* — Couleurs de base — */
-  --c-ink: #0d1f3c;          /* bleu de Prusse profond : texte, fonds sombres */
-  --c-ink-2: #3a4d6b;        /* texte secondaire (AA sur --c-paper) */
-  --c-night: #0d1f3c;        /* fonds sombres fixes (en-tête, héros, guide) : texte clair dessus */
-  --c-paper: #f3f5f8;        /* papier à cyanotype, blanc froid */
-  --c-paper-2: #e3e9f1;      /* surfaces secondaires */
-  --c-surface: #ffffff;
-  --c-line: #c4cfdd;
-  --c-blue: #2557a0;         /* bleu cyanotype : liens, actions */
-  --c-blue-ink: #ffffff;
+  --c-ink: #22201e;          /* brun anthracite : texte principal */
+  --c-ink-2: #5a524a;        /* texte secondaire (AA sur --c-paper) */
+  --c-night: #1b3b2b;        /* vert forêt profond : en-tête, héros, guide (texte clair dessus) */
+  --c-paper: #f5f2eb;        /* lin / pierre claire : papier d'archive */
+  --c-paper-2: #ebe5d8;      /* surfaces secondaires */
+  --c-surface: #fcfaf6;      /* cartels, cartes */
+  --c-line: #d8cfbd;
+  --c-blue: #1b3b2b;         /* couleur d'action principale (nom historique conservé) */
+  --c-blue-ink: #f5f2eb;
 
-  --c-memory: #f5b83d;       /* ambre « souvenir restauré » (accent principal) */
-  --c-memory-ink: #0d1f3c;   /* texte posé sur l'ambre */
-  --c-future: #5ed6c4;       /* menthe lumineuse « souvenir du futur » */
-  --c-future-ink: #08332d;
-  --c-past: #8a5a2b;         /* sépia « passé réel » */
-  --c-past-bg: #f4e7d6;
+  --c-memory: #b89758;       /* doré sourd : souvenir restauré, accent principal */
+  --c-memory-ink: #22201e;   /* texte posé sur le doré */
+  --c-gold-light: #dcc38c;   /* doré lisible sur fond sombre */
+  --c-future: #cfe3d6;       /* vert-de-gris : souvenir du futur (fond de badge) */
+  --c-future-ink: #1b3b2b;
+  --c-past: #6e1e2a;         /* bordeaux : passé réel */
+  --c-past-bg: #f1dfdc;
+  --c-wine: #6e1e2a;
 
-  --c-ok: #1d7a4f;
-  --c-warn: #9a6400;
-  --c-danger: #b3261e;
-  --c-focus: #f5b83d;
+  --c-ok: #2f6b45;
+  --c-warn: #8a5a00;
+  --c-danger: #a3222f;
+  --c-focus: #b89758;
 
-  /* — Accents des salles (décoratifs : barres, icônes ; jamais en petit texte) — */
-  --hall-sante: #c8435a;
-  --hall-energie: #2f9468;
-  --hall-numerique: #2b7fb8;
-  --hall-espace: #4b4fb8;
-  --hall-collectifs: #c9741c;
-  --hall-insolite: #9a4fc2;
+  /* — Accents des salles : pigments anciens (décoratifs : filets, icônes) — */
+  --hall-sante: #9b3b4a;
+  --hall-energie: #5e7a3a;
+  --hall-numerique: #3d5a80;
+  --hall-espace: #3b3f75;
+  --hall-collectifs: #b0742a;
+  --hall-insolite: #6e4a7e;
 
   /* — Typographie — */
-  --f-display: 'Gloock', 'Georgia', serif;
+  --f-display: 'Libre Caslon Display', 'Libre Caslon Text', 'Georgia', serif;
   --f-body: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --f-mono: 'Atkinson Hyperlegible Mono', ui-monospace, 'Consolas', monospace;
+  --f-mono: 'Libre Caslon Text', 'Georgia', serif; /* chiffres et dates : elzévirien plutôt que monospace */
 
   /* échelle fluide (rapport ≈ 1.25) */
   --fs-xs: 0.8125rem;
@@ -51,7 +53,7 @@
   --fs-2xl: clamp(2rem, 1.6rem + 1.8vw, 2.875rem);
   --fs-3xl: clamp(2.6rem, 1.8rem + 4vw, 5rem);
   --lh-body: 1.6;
-  --lh-tight: 1.1;
+  --lh-tight: 1.12;
   --measure: 68ch;
 
   /* — Espacements (4 → 96 px) — */
@@ -64,12 +66,13 @@
   --sp-7: 3.5rem;
   --sp-8: 6rem;
 
-  /* — Formes — */
-  --r-s: 4px;
-  --r-m: 10px;
-  --r-l: 22px;
-  --shadow-1: 0 1px 2px rgba(13, 31, 60, 0.08), 0 2px 6px rgba(13, 31, 60, 0.06);
-  --shadow-2: 0 10px 30px rgba(13, 31, 60, 0.18);
+  /* — Formes : angles discrets, cadres plutôt qu'ombres — */
+  --r-s: 2px;
+  --r-m: 4px;
+  --r-l: 8px;
+  --shadow-1: 0 1px 2px rgba(34, 32, 30, 0.08), 0 2px 6px rgba(34, 32, 30, 0.06);
+  --shadow-2: 0 12px 32px rgba(34, 32, 30, 0.2);
+  --frame: inset 0 0 0 6px var(--c-night), inset 0 0 0 7px var(--c-memory);
 
   /* — Mouvement — */
   --dur-fast: 140ms;
@@ -88,8 +91,9 @@
   --c-paper: #ffffff;
   --c-paper-2: #f0f0f0;
   --c-line: #000000;
-  --c-blue: #0033aa;
-  --c-past: #5c3a12;
+  --c-blue: #0f2a1d;
+  --c-night: #0f2a1d;
+  --c-past: #4a0f18;
   --c-focus: #000000;
 }
 
@@ -105,15 +109,17 @@
 
 /* Thème 2046 (easter egg) : la palette bascule */
 :root[data-theme='2046'] {
-  --c-paper: #0b1a2e;
-  --c-paper-2: #12263f;
-  --c-surface: #102238;
-  --c-ink: #e9f6ff;
-  --c-ink-2: #a9c3dc;
-  --c-line: #29466a;
-  --c-blue: #5ed6c4;
-  --c-blue-ink: #08332d;
-  --c-night: #050f1d;
-  --c-memory-ink: #0d1f3c;
+  --c-paper: #10201a;
+  --c-paper-2: #182c24;
+  --c-surface: #152821;
+  --c-ink: #f0ead9;
+  --c-ink-2: #c3b9a3;
+  --c-line: #2f4a3e;
+  --c-blue: #dcc38c;
+  --c-blue-ink: #10201a;
+  --c-night: #0a1712;
+  --c-memory-ink: #22201e;
+  --c-past-bg: #3a1a1f;
+  --c-past: #f1c7c0;
   color-scheme: dark;
 }

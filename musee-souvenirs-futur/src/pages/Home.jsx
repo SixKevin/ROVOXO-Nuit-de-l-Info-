@@ -6,10 +6,13 @@ import ExhibitCard from '../components/ExhibitCard.jsx';
 import Icon from '../components/Icon.jsx';
 import Slot from '../components/Slot.jsx';
 import { Loading, ErrorState } from '../components/States.jsx';
-
-const TITLE = 'Le Musée des Souvenirs du Futur';
+import { useVisitor } from '../hooks/useVisitor.jsx';
+import { useSecretUnlocked, SECRET_UNLOCK_AT } from '../lib/secret.js';
+import { useI18n } from '../i18n/index.jsx';
 
 export default function Home() {
+  const { t } = useI18n();
+  const TITLE = t('home.title');
   usePageTitle(null);
   const halls = useFetch('/halls');
   const expo = useFetch('/exhibitions/current');
@@ -23,19 +26,19 @@ export default function Home() {
           <div className="hero__text">
             <h1 id="hero-title" className="hero__title">
               <span className="sr-only">{TITLE}</span>
-              <span aria-hidden="true" className="develop">
+              <span aria-hidden="true" className="develop" key={TITLE}>
                 {[...TITLE].map((c, i) => (
                   <span key={i} style={{ '--i': i }}>{c}</span>
                 ))}
               </span>
             </h1>
             <div className="hero__story stack">
-              <p>Vous avez tapé n'importe quoi dans le prompt d'une obscure IA. Vous vous êtes réveillé en 2046.</p>
-              <p>Vous en êtes revenu avec vingt ans de réussites de l'Humanité plein la tête. Mais ces souvenirs s'effacent déjà : chaque pièce que vous visitez est restaurée, pour vous et pour tous les autres visiteurs.</p>
+              <p>{t('home.story1')}</p>
+              <p>{t('home.story2')}</p>
             </div>
             <div className="cluster hero__cta">
-              <Link className="btn btn--memory" to="/salles">Entrer dans le musée</Link>
-              <Link className="btn btn--ghost hero__ghost" to="/visites/express">Suivre la visite express (5 min)</Link>
+              <Link className="btn btn--memory" to="/salles">{t('home.enter')}</Link>
+              <Link className="btn btn--ghost hero__ghost" to="/visites/express">{t('home.express')}</Link>
             </div>
           </div>
           <TimeArc />
@@ -45,8 +48,8 @@ export default function Home() {
       <section className="section container" aria-labelledby="mem-title">
         <div className="memory-block">
           <div className="stack">
-            <h2 id="mem-title">Aidez Écho à se souvenir</h2>
-            <p className="measure">Les pièces pâlies sont des souvenirs en train de disparaître. Ouvrez-les pour les restaurer : chaque visite compte pour la mémoire collective du musée.</p>
+            <h2 id="mem-title">{t('home.memTitle')}</h2>
+            <p className="measure">{t('home.memText')}</p>
           </div>
           <MemoryGauge total={total} />
         </div>
@@ -54,8 +57,8 @@ export default function Home() {
 
       <section className="section container" aria-labelledby="halls-title">
         <div className="section__head">
-          <h2 id="halls-title">Six salles, quarante ans</h2>
-          <Link to="/salles">Voir toutes les salles</Link>
+          <h2 id="halls-title">{t('home.hallsTitle')}</h2>
+          <Link to="/salles">{t('home.allHalls')}</Link>
         </div>
         {halls.loading && <Loading />}
         {halls.error && <ErrorState error={halls.error} onRetry={halls.reload} />}
@@ -67,7 +70,7 @@ export default function Home() {
           <div className="container">
             <div className="section__head">
               <div className="stack" style={{ '--stack': 'var(--sp-2)' }}>
-                <p className="kicker"><Icon name="clock" size={18} /> Exposition éphémère, jusqu'à minuit</p>
+                <p className="kicker"><Icon name="clock" size={18} /> {t('home.expoKicker')}</p>
                 <h2 id="expo-title">{expo.data.title}</h2>
                 <p className="measure">{expo.data.intro}</p>
               </div>
@@ -82,16 +85,16 @@ export default function Home() {
       {tours.data && (
         <section className="section container" aria-labelledby="tours-title">
           <div className="section__head">
-            <h2 id="tours-title">Se laisser guider</h2>
-            <Link to="/visites">Toutes les visites</Link>
+            <h2 id="tours-title">{t('home.toursTitle')}</h2>
+            <Link to="/visites">{t('home.allTours')}</Link>
           </div>
           <ul role="list" className="tour-list">
-            {tours.data.map((t) => (
-              <li key={t.id}>
-                <Link to={`/visites/${t.id}`} className="tour-item">
-                  <span className="tour-item__dur">{t.duration} min</span>
-                  <span className="tour-item__title">{t.title}</span>
-                  <span className="tour-item__intro">{t.intro}</span>
+            {tours.data.map((tour) => (
+              <li key={tour.id}>
+                <Link to={`/visites/${tour.id}`} className="tour-item">
+                  <span className="tour-item__dur">{t('tours.min', { d: tour.duration })}</span>
+                  <span className="tour-item__title">{tour.title}</span>
+                  <span className="tour-item__intro">{tour.intro}</span>
                 </Link>
               </li>
             ))}
@@ -105,6 +108,10 @@ export default function Home() {
 }
 
 export function HallGrid({ halls }) {
+  const { t } = useI18n();
+  const unlocked = useSecretUnlocked();
+  const { restored } = useVisitor();
+  const n = Math.min(restored.size, SECRET_UNLOCK_AT);
   return (
     <ul role="list" className="hall-grid">
       {halls.map((h) => (
@@ -113,16 +120,34 @@ export function HallGrid({ halls }) {
             <span className="hall-tile__icon" aria-hidden="true"><Icon name={h.icon} size={30} /></span>
             <span className="hall-tile__name">{h.name}</span>
             <span className="hall-tile__tagline">{h.tagline}</span>
-            <span className="hall-tile__count">{h.count} pièce{h.count > 1 ? 's' : ''}</span>
+            <span className="hall-tile__count">{t('hall.count', { n: h.count })}</span>
           </Link>
         </li>
       ))}
+      <li>
+        {unlocked ? (
+          <Link to="/salle-secrete" className="hall-tile hall-tile--secret">
+            <span className="hall-tile__icon" aria-hidden="true"><Icon name="moon" size={30} /></span>
+            <span className="hall-tile__name">{t('secret.tileName')}</span>
+            <span className="hall-tile__tagline">{t('secret.tileText')}</span>
+            <span className="hall-tile__count">{t('secret.tileCount')}</span>
+          </Link>
+        ) : (
+          <Link to="/salle-secrete" className="hall-tile hall-tile--locked">
+            <span className="hall-tile__icon" aria-hidden="true"><Icon name="box" size={30} /></span>
+            <span className="hall-tile__name">{t('secret.lockedName')}</span>
+            <span className="hall-tile__tagline">{t('secret.lockedText', { n: SECRET_UNLOCK_AT })}</span>
+            <span className="hall-tile__count">{t('secret.progress', { n, total: SECRET_UNLOCK_AT })}</span>
+          </Link>
+        )}
+      </li>
     </ul>
   );
 }
 
 /** Arc 2006 → 2046 avec le repère « aujourd'hui ». Purement décoratif. */
 function TimeArc() {
+  const { t } = useI18n();
   const ticks = Array.from({ length: 41 }, (_, i) => i);
   return (
     <figure className="time-arc" aria-hidden="true">
@@ -147,8 +172,8 @@ function TimeArc() {
         <text x="200" y="58" textAnchor="middle" className="time-arc__label time-arc__label--now">2026</text>
         <text x="50" y="262" textAnchor="middle" className="time-arc__label">2006</text>
         <text x="350" y="262" textAnchor="middle" className="time-arc__label">2046</text>
-        <text x="120" y="300" textAnchor="middle" className="time-arc__small">ce qui est arrivé</text>
-        <text x="280" y="300" textAnchor="middle" className="time-arc__small">ce que j'ai vu</text>
+        <text x="120" y="300" textAnchor="middle" className="time-arc__small">{t('arc.past')}</text>
+        <text x="280" y="300" textAnchor="middle" className="time-arc__small">{t('arc.future')}</text>
       </svg>
     </figure>
   );

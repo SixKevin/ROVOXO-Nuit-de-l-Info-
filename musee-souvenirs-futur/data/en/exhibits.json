@@ -1,0 +1,678 @@
+{
+  "crispr-cas9": {
+    "title": "CRISPR-Cas9 genetic scissors",
+    "summary": "Two researchers turn a bacterium's immune system into a tool that can cut DNA with precision.",
+    "story": "Emmanuelle Charpentier, a French microbiologist, studies how bacteria defend themselves against viruses. She discovers a small RNA molecule involved in this mechanism and contacts Jennifer Doudna, a biochemist at Berkeley. The two teams work together remotely, between Europe and California. In 2012, they publish the paper showing that this system can be programmed to cut any DNA sequence. In 2020, they jointly receive the Nobel Prize in Chemistry, a first for two women.",
+    "impact": "Editing a gene has become faster, cheaper and more precise. Treatments for some genetic blood diseases were approved from 2023 onwards.",
+    "place": "Umeå (Sweden) and Berkeley (USA)",
+    "tags": [
+      "genetics",
+      "medicine",
+      "biology",
+      "Nobel Prize"
+    ],
+    "media": {
+      "alt": "A DNA double helix cut by a pair of scissors"
+    },
+    "details": {
+      "field": "Molecular biology",
+      "method": "Repurposing the bacterial immune defence (a Cas9 protein guided by an RNA) into a programmable cutting tool.",
+      "before": "Editing a gene took months of work and expensive tools available to only a few labs.",
+      "after": "Any biology lab can target a gene in a few weeks."
+    }
+  },
+  "pharmacie-de-poche": {
+    "title": "The pocket pharmacy",
+    "summary": "A printer the size of a shoebox makes, right at the health centre, the exact medicine a patient needs.",
+    "story": "It all starts in a rural health centre where a nurse, Awa Diallo, sees patients leave without treatment because of empty shelves. With a community of pharmacists and chemistry students, she imagines a machine that synthesises the most common molecules from basic cartridges. The plans are published openly from the very first prototype. Within a few years, thousands of health centres build their own version.",
+    "impact": "By 2046, shortages of essential medicines have almost disappeared from remote areas.",
+    "people": [
+      "Awa Diallo (fiction)",
+      "OpenPharma collective (fiction)"
+    ],
+    "place": "Kédougou region (Senegal)",
+    "tags": [
+      "medicine",
+      "open source",
+      "access to care"
+    ],
+    "media": {
+      "alt": "A small cube-shaped device releasing a capsule"
+    },
+    "details": {
+      "inventor": "Awa Diallo and the OpenPharma collective",
+      "howItWorks": "Micro-reactors chain the steps of chemical synthesis from standard reagent cartridges; an optical sensor checks purity before filling the capsule.",
+      "materials": [
+        "glass micro-reactors",
+        "reagent cartridges",
+        "spectroscopic sensor",
+        "free software"
+      ]
+    }
+  },
+  "vaccins-arn-messager": {
+    "title": "Messenger RNA vaccines",
+    "summary": "A researcher nobody wanted to fund paves the way for the vaccines that helped the world get through the Covid-19 pandemic.",
+    "story": "For years, Hungarian biochemist Katalin Karikó believes in an idea almost everyone considers hopeless: using messenger RNA to make our own cells produce proteins. Her grant applications are rejected and the University of Pennsylvania demotes her. With immunologist Drew Weissman, whom she met at a photocopier, she finds in 2005 how to modify RNA so that it does not trigger inflammation. Fifteen years later, when Covid-19 strikes, this discovery makes it possible to design vaccines in record time: the first ones are authorised in December 2020. The two researchers receive the Nobel Prize in Medicine in 2023.",
+    "impact": "Hundreds of millions of people vaccinated within months, and a technology now being studied against other diseases.",
+    "place": "Philadelphia (USA)",
+    "tags": [
+      "vaccine",
+      "medicine",
+      "Covid-19",
+      "Nobel Prize",
+      "perseverance"
+    ],
+    "media": {
+      "alt": "A vaccine vial surrounded by strands of RNA"
+    },
+    "details": {
+      "team": "Katalin Karikó, Drew Weissman, then the teams at BioNTech, Pfizer and Moderna",
+      "steps": [
+        "First research on messenger RNA (1990s)",
+        "Demotion and rejected funding",
+        "Discovery of modified RNA with Drew Weissman (2005)",
+        "Covid-19 vaccines authorised (December 2020)",
+        "Nobel Prize in Medicine (2023)"
+      ],
+      "obstacles": [
+        "Lack of funding",
+        "Scepticism from the scientific community",
+        "RNA too fragile and inflammatory at first"
+      ]
+    }
+  },
+  "fin-du-paludisme": {
+    "title": "The last malaria bite",
+    "summary": "After centuries of devastation, malaria is declared eliminated from the planet thanks to an alliance of villages, researchers and youth brigades.",
+    "story": "The final step did not come from a single laboratory. In thousands of villages, youth brigades equipped with phones report every case within minutes. African researchers develop a single-dose vaccine, produced on the continent. Community health workers, often women, go from house to house. In 2039, the World Health Organization announces that no new case has been detected for three years.",
+    "impact": "Every year, hundreds of thousands of children who would have been taken by the disease grow up, go to school and build their countries.",
+    "people": [
+      "Zero Mosquito Brigades (fiction)",
+      "Community health workers"
+    ],
+    "place": "Sub-Saharan Africa and Southeast Asia",
+    "tags": [
+      "global health",
+      "vaccine",
+      "youth",
+      "cooperation"
+    ],
+    "media": {
+      "alt": "A crossed-out mosquito above a celebrating village"
+    },
+    "details": {
+      "team": "Millions of people: villagers, researchers, carers, young volunteers",
+      "steps": [
+        "Phone-based reporting network (2029)",
+        "Single-dose vaccine produced in Africa (2033)",
+        "Door-to-door campaigns",
+        "Three years without a new case (2039)"
+      ],
+      "obstacles": [
+        "Insecticide-resistant mosquitoes",
+        "Hard-to-reach areas",
+        "Fragile funding"
+      ]
+    }
+  },
+  "ignition-fusion-nif": {
+    "title": "The first fusion ignition",
+    "summary": "For the first time, a nuclear fusion reaction produces more energy than the lasers delivered to trigger it.",
+    "story": "For more than ten years, the teams at the National Ignition Facility in California pile up failed shots. Their machine focuses 192 lasers on a capsule smaller than a peppercorn. On 5 December 2022, one shot releases about 3.15 megajoules for 2.05 megajoules of laser light received. Hundreds of physicists, engineers and technicians had worked towards that moment.",
+    "impact": "Proof that recreating the energy of the stars is physically possible. The road to a power plant is still long, but it is now open.",
+    "people": [
+      "National Ignition Facility teams"
+    ],
+    "place": "Lawrence Livermore National Laboratory (California, USA)",
+    "tags": [
+      "fusion",
+      "energy",
+      "physics",
+      "laser"
+    ],
+    "media": {
+      "alt": "A small sphere lit from all sides by laser beams"
+    },
+    "details": {
+      "field": "Plasma physics",
+      "method": "Inertial confinement fusion: 192 lasers compress and heat a capsule of heavy hydrogen until fusion starts.",
+      "before": "Every fusion experiment consumed more energy than it produced.",
+      "after": "Energy gain from the reaction itself is demonstrated: the ignition milestone is reached."
+    }
+  },
+  "beton-puits-carbone": {
+    "title": "The breathing concrete",
+    "summary": "A concrete that absorbs CO₂ from the air throughout its life turns every building into a small carbon sink.",
+    "story": "In a laboratory in Lille, a PhD student, Inès Morel, leaves a sample of mineral-enriched concrete in a poorly ventilated room over the holidays. When she comes back, the sample has gained weight: it has captured the carbon dioxide in the room. Instead of throwing away the failed experiment, the team tries to understand it. Five years later, the recipe is adopted by the first cities for their schools and gyms.",
+    "impact": "By 2046, the construction sector, once one of the biggest emitters, absorbs more CO₂ than it releases.",
+    "people": [
+      "Inès Morel (fiction)"
+    ],
+    "place": "Lille (France)",
+    "tags": [
+      "climate",
+      "construction",
+      "carbon"
+    ],
+    "media": {
+      "alt": "A concrete wall veined with green like a leaf"
+    },
+    "details": {
+      "adoption": "Required in European public buildings from 2038.",
+      "scale": "Several billion square metres of walls and roads.",
+      "users": "Cities, social housing providers, builders."
+    }
+  },
+  "accord-de-paris": {
+    "title": "The Paris Agreement on climate",
+    "summary": "For the first time, almost every country in the world commits together to limiting global warming.",
+    "story": "In December 2015, at Le Bourget near Paris, delegations from 195 countries negotiate for two weeks at COP21. Talks often last all night. On 12 December, the agreement is adopted to applause: hold warming well below 2 °C and pursue efforts to limit it to 1.5 °C. Each country must present its own commitments and strengthen them regularly. Behind this text lie years of mobilisation by scientists, NGOs and young people.",
+    "impact": "A shared framework that has since guided national climate policies and investment towards low-carbon energy.",
+    "people": [
+      "Delegations from 195 countries",
+      "Laurent Fabius, President of COP21"
+    ],
+    "place": "Le Bourget (France)",
+    "tags": [
+      "climate",
+      "diplomacy",
+      "COP21",
+      "international cooperation"
+    ],
+    "media": {
+      "alt": "A planet held by many hands"
+    },
+    "details": {
+      "team": "Negotiators from 195 countries, IPCC scientists, civil society",
+      "steps": [
+        "Failure of the Copenhagen summit (2009)",
+        "Years of diplomatic preparation",
+        "Two weeks of negotiations at COP21",
+        "Agreement adopted (12 December 2015)",
+        "Entry into force (November 2016)"
+      ],
+      "obstacles": [
+        "Diverging economic interests",
+        "Distrust between rich and developing countries",
+        "A text that has to suit everyone"
+      ]
+    }
+  },
+  "premier-kwh-fusion": {
+    "title": "The first kilowatt-hour of fusion on the grid",
+    "summary": "A fusion power plant feeds electricity into the grid for the first time, twenty-two years after the first ignition.",
+    "story": "After the 2022 ignition, the feat still had to become a useful machine. Teams around the world take turns for two decades to build stronger magnets and materials able to withstand the heart of a star. On the big day, in the control room, an engineer presses the button: the grid meters move. The first kilowatt-hour is symbolically offered to a nearby school, which switches on its lights with it.",
+    "impact": "An abundant energy source, with no CO₂ emissions and no long-lived waste, begins to join solar and wind power.",
+    "people": [
+      "International fusion teams (fiction)"
+    ],
+    "place": "Europe",
+    "tags": [
+      "fusion",
+      "energy",
+      "electricity",
+      "cooperation"
+    ],
+    "media": {
+      "alt": "A spark bursting from a small star enclosed in a ring"
+    },
+    "details": {
+      "adoption": "A first demonstration plant, then projects in several countries.",
+      "scale": "A few hundred megawatts at first.",
+      "users": "Electricity grids, and eventually every household."
+    }
+  },
+  "raspberry-pi": {
+    "title": "The Raspberry Pi, the 35-dollar computer",
+    "summary": "A complete computer the size of a credit card, designed to make young people want to program again.",
+    "story": "At the University of Cambridge, Eben Upton notices that computer science applicants know less and less about programming: home computers have become closed boxes. With a few colleagues, he creates a foundation and designs a tiny board, sold for the price of a book. The first units go on sale in February 2012 and demand exceeds all expectations. The little computer ends up in classrooms, hobby robots and even in space.",
+    "impact": "Tens of millions sold; a generation learned to program, tinker and understand hardware thanks to it.",
+    "people": [
+      "Eben Upton",
+      "Raspberry Pi Foundation"
+    ],
+    "place": "Cambridge (United Kingdom)",
+    "tags": [
+      "computer",
+      "education",
+      "programming",
+      "hardware"
+    ],
+    "media": {
+      "alt": "A small green circuit board with its USB ports"
+    },
+    "details": {
+      "inventor": "Eben Upton and the Raspberry Pi Foundation",
+      "howItWorks": "A mobile phone processor, memory and connectors on a single board; the operating system runs from a micro-SD card.",
+      "materials": [
+        "ARM processor",
+        "micro-SD card",
+        "GPIO pins",
+        "Linux system"
+      ]
+    }
+  },
+  "interprete-signes": {
+    "title": "The universal sign language interpreter",
+    "summary": "Glasses translate sign language into speech in real time, and speech into signs shown by an avatar.",
+    "story": "The project is born in an association of deaf people in Toulouse, tired of tools designed without them. They set one simple rule: nothing about us without us. For three years, thousands of signers volunteer to record their gestures to train an open AI model. The system respects regional variations and the humour of each sign language.",
+    "impact": "By 2046, a doctor's appointment, a job interview or a class happen without any language barrier for deaf people.",
+    "people": [
+      "Mains Libres association (fiction)"
+    ],
+    "place": "Toulouse (France)",
+    "tags": [
+      "accessibility",
+      "AI",
+      "sign language",
+      "inclusion"
+    ],
+    "media": {
+      "alt": "A signing hand surrounded by sound waves"
+    },
+    "details": {
+      "adoption": "Covered by national health insurance since 2034.",
+      "scale": "More than 300 sign languages supported.",
+      "users": "Deaf and hard-of-hearing people, their families, public services."
+    }
+  },
+  "alphafold": {
+    "title": "AlphaFold, the AI that unfolds proteins",
+    "summary": "An artificial intelligence predicts the 3D shape of proteins in minutes, a problem that had resisted biologists for fifty years.",
+    "story": "Proteins are the tiny machines of our cells, and their shape determines their role. Working it out in the lab could take years. At the end of 2020, at an international scientific competition, the DeepMind team led by Demis Hassabis and John Jumper presents AlphaFold 2, whose predictions rival experimental measurements. In 2022, more than 200 million structures are made freely available to researchers worldwide. In 2024, Hassabis and Jumper share the Nobel Prize in Chemistry with David Baker.",
+    "impact": "Thousands of laboratories speed up their research on medicines, enzymes and neglected diseases.",
+    "people": [
+      "Demis Hassabis",
+      "John Jumper",
+      "DeepMind team"
+    ],
+    "place": "London (United Kingdom)",
+    "tags": [
+      "AI",
+      "biology",
+      "proteins",
+      "Nobel Prize",
+      "open science"
+    ],
+    "media": {
+      "alt": "A string of beads folding into a complex shape"
+    },
+    "details": {
+      "field": "Structural biology and artificial intelligence",
+      "method": "A neural network trained on known protein structures learns to predict the 3D shape from the amino acid sequence alone.",
+      "before": "Determining a protein's shape took months or years of costly experiments.",
+      "after": "A reliable prediction in minutes, freely available."
+    }
+  },
+  "internet-des-toits": {
+    "title": "The Rooftop Internet",
+    "summary": "After a huge outage, residents link their rooftops with small antennas and create a network that belongs to nobody and serves everybody.",
+    "story": "During a storm, a giant outage cuts the Internet for six days across northern France. Hospitals, schools and families are isolated. An electronics club of high school students in Dunkirk builds antennas from old routers and installs them on neighbouring roofs. From roof to roof, the network grows. It becomes a citizen-run public service, managed by the residents themselves, which keeps working when everything else stops.",
+    "impact": "By 2046, every city has a citizen backup network; no region can ever be completely cut off from the world again.",
+    "people": [
+      "Jean-Bart high school electronics club (fiction)"
+    ],
+    "place": "Dunkirk (France)",
+    "tags": [
+      "network",
+      "resilience",
+      "free software",
+      "high school students"
+    ],
+    "media": {
+      "alt": "Rooftops linked together by waves"
+    },
+    "details": {
+      "adoption": "Started by a high school club, taken up by towns across the Hauts-de-France region, then all over Europe.",
+      "scale": "Millions of rooftop antennas.",
+      "users": "Residents, emergency services, schools, hospitals."
+    }
+  },
+  "philae-comete": {
+    "title": "Philae lands on a comet",
+    "summary": "After ten years of travel, a small European robot lands on the nucleus of a comet for the first time.",
+    "story": "The Rosetta probe leaves Earth in 2004 carrying the Philae lander. It takes ten years to catch up with comet 67P/Churyumov–Gerasimenko. On 12 November 2014, Philae separates: its harpoons fail to fire and it bounces twice before coming to rest in the shadow of a cliff. Deprived of sunlight, it barely has time to send its measurements before its batteries run out. The ground teams in Darmstadt, Toulouse and Cologne live those hours in real time.",
+    "impact": "The first analyses ever made on the surface of a comet, a remnant from the birth of the Solar System.",
+    "people": [
+      "European Space Agency (ESA)",
+      "CNES",
+      "DLR"
+    ],
+    "place": "Comet 67P, about 500 million km from Earth",
+    "tags": [
+      "space",
+      "comet",
+      "ESA",
+      "robotics"
+    ],
+    "media": {
+      "alt": "A small three-legged robot on a dark comet"
+    },
+    "details": {
+      "team": "Hundreds of European engineers and scientists (ESA, CNES, DLR)",
+      "steps": [
+        "Rosetta launch (2004)",
+        "Three Earth flybys and one of Mars to gain speed",
+        "Orbit around the comet (August 2014)",
+        "Philae's eventful landing (12 November 2014)"
+      ],
+      "obstacles": [
+        "Faulty anchoring harpoons",
+        "Uncontrolled bounces",
+        "Landing in the shade, with no solar power"
+      ]
+    }
+  },
+  "base-lunaire-shackleton": {
+    "title": "Shackleton lunar base",
+    "summary": "Twelve countries open the first permanently inhabited base at the Moon's south pole, built with lunar dust.",
+    "story": "Instead of competing, several space agencies decide to build together. Robots arrive first: for two years, they print walls using regolith, the lunar dust. The first residents settle in 2041 on the edge of Shackleton crater, where water ice provides water and oxygen. Every day, a different school class on Earth can talk live with the crew.",
+    "impact": "A laboratory for learning to live with very few resources; many water recycling techniques developed up there are now used on Earth.",
+    "people": [
+      "Shackleton-1 international crew (fiction)"
+    ],
+    "place": "Shackleton crater, lunar south pole",
+    "tags": [
+      "Moon",
+      "international cooperation",
+      "recycling"
+    ],
+    "media": {
+      "alt": "Domes on the edge of a lunar crater, Earth on the horizon"
+    },
+    "details": {
+      "team": "Twelve space agencies and more than 4,000 people on the ground",
+      "steps": [
+        "3D printing robots sent (2038)",
+        "Construction of regolith domes",
+        "Arrival of the first crew (2041)",
+        "Launch of the 'One class, one call' programme"
+      ],
+      "obstacles": [
+        "Abrasive lunar dust",
+        "14-day nights",
+        "Cosmic radiation"
+      ]
+    }
+  },
+  "ingenuity-mars": {
+    "title": "Ingenuity, the first flight on Mars",
+    "summary": "A helicopter weighing less than 2 kg makes the first powered, controlled flight on another planet.",
+    "story": "Flying on Mars seemed impossible: the atmosphere is about a hundred times thinner than on Earth. The team at NASA's Jet Propulsion Laboratory, led by MiMi Aung, designs an ultra-light helicopter whose blades spin at nearly 2,500 revolutions per minute. Arriving on Mars in February 2021 under the Perseverance rover, Ingenuity takes off on 19 April 2021 in Jezero crater. Planned for five test flights, it completes 72 in almost three years.",
+    "impact": "Proof that other planets can be explored from the air; future Martian helicopters are being studied.",
+    "people": [
+      "MiMi Aung",
+      "Jet Propulsion Laboratory team (NASA)"
+    ],
+    "place": "Jezero crater, Mars",
+    "tags": [
+      "Mars",
+      "space",
+      "robotics",
+      "aeronautics"
+    ],
+    "media": {
+      "alt": "A small twin-rotor helicopter above the red Martian ground"
+    },
+    "details": {
+      "inventor": "The Ingenuity team at JPL (NASA), led by MiMi Aung",
+      "howItWorks": "Two 1.2 m counter-rotating rotors spin very fast to push against the thin Martian air; a solar panel charges the batteries, and flights are fully automatic.",
+      "materials": [
+        "carbon fibre",
+        "solar panel",
+        "lithium-ion batteries",
+        "smartphone processor"
+      ]
+    }
+  },
+  "abysses-cartographies": {
+    "title": "The abyss mapped at last",
+    "summary": "Thousands of small underwater drones, many built by secondary school pupils, complete the full map of the ocean floor.",
+    "story": "In 2026, we knew the surface of the Moon better than the bottom of our own oceans. An international programme decides to change that, but ships cost too much. The idea comes from a technology teacher in Brest: have classes around the world build small underwater drones. Each drone explores a small area and sends back its measurements. In 2034, the last blank area, in the middle of the Pacific, is mapped by a drone its young builders named \"Stubborn\".",
+    "impact": "The complete map of the seabed helps protect ecosystems, predict tsunamis, and has revealed thousands of unknown species.",
+    "people": [
+      "Abyss for All programme (fiction)",
+      "Thousands of school classes"
+    ],
+    "place": "Brest (France) and every ocean",
+    "tags": [
+      "ocean",
+      "exploration",
+      "education",
+      "robotics"
+    ],
+    "media": {
+      "alt": "A map of the seabed drawn by small drones"
+    },
+    "details": {
+      "team": "Thousands of classes, oceanographers and volunteer sailors",
+      "steps": [
+        "First drones built in class (2028)",
+        "Launched from volunteer fishing boats",
+        "All data shared openly",
+        "Last area mapped by \"Stubborn\" (2034)"
+      ],
+      "obstacles": [
+        "Crushing pressure of the deep sea",
+        "Drones lost at sea",
+        "Coordinating thousands of teams"
+      ]
+    }
+  },
+  "repair-cafe": {
+    "title": "The Repair Café",
+    "summary": "One Saturday a month, neighbours meet to repair toasters, bikes and clothes together instead of throwing them away.",
+    "story": "In October 2009, in Amsterdam, journalist Martine Postma organises a first workshop: volunteer fixers, tools, coffee, and residents bringing their broken objects. The idea is so simple that it spreads everywhere. People do not come only to repair: they learn, talk and meet their neighbours. Thousands of Repair Cafés now exist around the world.",
+    "impact": "Tonnes of objects saved from the bin, and the idea that repairing is a right, later taken up in European right-to-repair laws.",
+    "people": [
+      "Martine Postma",
+      "Volunteers around the world"
+    ],
+    "place": "Amsterdam (Netherlands)",
+    "tags": [
+      "repair",
+      "circular economy",
+      "mutual aid"
+    ],
+    "media": {
+      "alt": "An adjustable spanner resting on a cup of coffee"
+    },
+    "details": {
+      "adoption": "Started in one neighbourhood, copied in dozens of countries.",
+      "scale": "Several thousand workshops worldwide.",
+      "users": "Residents, volunteer fixers, schools, town halls."
+    }
+  },
+  "greniers-communs": {
+    "title": "The shared attics",
+    "summary": "Every neighbourhood has its shared attic where you borrow drills, tents, buggies or musical instruments.",
+    "story": "During a long heatwave, the residents of a Calais neighbourhood realise they own fifteen drills but no shared air conditioner for the elderly. They turn an empty room into a shared attic: everyone drops off an object, everyone can borrow. A free app handles bookings, and young people deliver by bike. The model is copied city after city.",
+    "impact": "By 2046, the average household owns three times fewer objects than in 2026, without missing anything.",
+    "people": [
+      "Residents of the Beau-Marais neighbourhood (fiction)"
+    ],
+    "place": "Calais (France)",
+    "tags": [
+      "sharing",
+      "sufficiency",
+      "neighbourhood",
+      "Calais"
+    ],
+    "media": {
+      "alt": "Shelves full of labelled shared objects"
+    },
+    "details": {
+      "adoption": "One attic for every 2,000 residents in most French cities.",
+      "scale": "More than 40,000 attics in Europe.",
+      "users": "All residents, especially families and the elderly."
+    }
+  },
+  "cartographie-haiti": {
+    "title": "The map of Haiti drawn by volunteers",
+    "summary": "After the earthquake, hundreds of volunteers connected from all over the world draw, in a few days, the map that guides the rescue teams.",
+    "story": "On 12 January 2010, an earthquake devastates Port-au-Prince. Rescue teams arrive, but the city maps are old or missing. On OpenStreetMap, the free map of the world, volunteers from many countries start tracing streets, collapsed buildings and refugee camps from satellite images. Within days, the Haitian capital becomes one of the best-mapped cities. Rescue teams use these maps on their GPS devices. The Humanitarian OpenStreetMap Team is born from this experience.",
+    "impact": "Volunteer humanitarian mapping has become a reflex after every disaster; anyone can take part from their computer.",
+    "people": [
+      "OpenStreetMap volunteers",
+      "Humanitarian OpenStreetMap Team"
+    ],
+    "place": "Port-au-Prince (Haiti) and the whole world",
+    "tags": [
+      "solidarity",
+      "map",
+      "free software",
+      "disaster"
+    ],
+    "media": {
+      "alt": "A city map being drawn street by street"
+    },
+    "details": {
+      "team": "Hundreds of volunteer mappers who had never met",
+      "steps": [
+        "Earthquake in Haiti (12 January 2010)",
+        "Satellite images made available",
+        "Collaborative tracing of streets and buildings",
+        "Maps used in the field by rescue teams"
+      ],
+      "obstacles": [
+        "Absolute urgency",
+        "Images interpreted from afar",
+        "Coordinating volunteers who did not know each other"
+      ]
+    }
+  },
+  "universite-grands-parents": {
+    "title": "The Grandparents' University",
+    "summary": "In every neighbourhood, elders share their know-how for free: repairing, sewing, gardening, cooking without waste.",
+    "story": "It all begins with a viral video: a grandmother from Roubaix teaches her grandson to mend his jeans, with plenty of humour. Thousands of comments ask: \"Does she give lessons?\" An association turns the idea into a network: retired volunteers welcome anyone who wants to learn, once a week, in community centres. In return, young people teach them how to use digital tools.",
+    "impact": "Loneliness among older people declines, and know-how that was about to disappear is passed on to a new generation.",
+    "people": [
+      "Granny Jeanine (fiction)",
+      "Fil d'Argent association (fiction)"
+    ],
+    "place": "Roubaix (France)",
+    "tags": [
+      "transmission",
+      "generations",
+      "know-how",
+      "mutual aid"
+    ],
+    "media": {
+      "alt": "An elderly hand and a young hand holding a needle together"
+    },
+    "details": {
+      "adoption": "A 'university' in most French neighbourhoods by 2040.",
+      "scale": "More than a million elder teachers.",
+      "users": "Young people, families, older people."
+    }
+  },
+  "enzyme-mange-plastique": {
+    "title": "The plastic-eating enzyme, accidentally improved",
+    "summary": "While only trying to understand an enzyme that digests plastic, researchers accidentally create a more efficient version.",
+    "story": "In 2016, Japanese researchers discover, at a recycling centre, a bacterium able to feed on PET, the plastic used for bottles. Two years later, a British and American team simply wants to observe the structure of its enzyme. By slightly modifying the molecule to understand how it works, they obtain an enzyme that breaks down plastic better than the original. A complete surprise, which has become a serious lead for recycling.",
+    "impact": "Proof that nature's work can be sped up to break down plastic; enzymatic recycling processes have since been developed, notably in France.",
+    "people": [
+      "John McGeehan",
+      "Gregg Beckham",
+      "Teams at the University of Portsmouth and NREL"
+    ],
+    "place": "Portsmouth (United Kingdom) and Golden (USA)",
+    "tags": [
+      "plastic",
+      "recycling",
+      "biology",
+      "happy accident"
+    ],
+    "media": {
+      "alt": "A plastic bottle breaking apart into small pieces"
+    },
+    "details": {
+      "field": "Biochemistry",
+      "method": "Studying the 3D structure of the PETase enzyme with X-rays, then introducing mutations to test hypotheses.",
+      "before": "PET took centuries to break down in nature.",
+      "after": "A modified enzyme starts breaking it down in a few days."
+    }
+  },
+  "parapluie-eolienne": {
+    "title": "The wind-turbine umbrella",
+    "summary": "Gold medal at the Lépine contest: an umbrella that charges your phone when the wind blows.",
+    "story": "Gérard Lambert, a retired technology teacher in Boulogne-sur-Mer, is fed up with his umbrella turning inside out at every gust. He decides it would be better to make use of it. In his garage, he fits tiny turbines into the ribs and a battery into the handle. The prototype makes the Lépine contest jury laugh… until it charges a phone during a live demonstration in the wind tunnel.",
+    "impact": "A cult object on the Opal Coast, and the start of the trend for micro wind turbines built into everyday objects.",
+    "people": [
+      "Gérard Lambert (fiction)"
+    ],
+    "place": "Boulogne-sur-Mer (France)",
+    "tags": [
+      "Lépine contest",
+      "energy",
+      "everyday object",
+      "humour"
+    ],
+    "media": {
+      "alt": "An open umbrella with small propellers on its ribs"
+    },
+    "details": {
+      "inventor": "Gérard Lambert",
+      "howItWorks": "Six micro-turbines housed in the ribs spin in the wind and power a battery in the handle, fitted with a USB-C port.",
+      "materials": [
+        "micro-turbines",
+        "recycled water-repellent fabric",
+        "sodium-ion battery",
+        "bamboo handle"
+      ]
+    }
+  },
+  "graphene-ruban-adhesif": {
+    "title": "Graphene, discovered with sticky tape",
+    "summary": "Two physicists isolate the thinnest material in the world… with a roll of sticky tape, and win the Nobel Prize.",
+    "story": "At the University of Manchester, Andre Geim runs \"Friday night experiments\": slightly crazy research unrelated to his usual work. He had already levitated a frog with a magnet, which earned him an Ig Nobel Prize. With Konstantin Novoselov, he peels layers of graphite with sticky tape, again and again, until he obtains a layer just one atom thick: graphene. The material is incredibly strong, flexible and conductive all at once. In 2010, the two researchers receive the Nobel Prize in Physics.",
+    "impact": "A new world of ultra-thin materials has opened up, studied for electronics, batteries and water filtration.",
+    "place": "Manchester (United Kingdom)",
+    "tags": [
+      "physics",
+      "materials",
+      "Nobel Prize",
+      "curiosity",
+      "humour"
+    ],
+    "media": {
+      "alt": "A roll of sticky tape releasing a honeycomb sheet"
+    },
+    "details": {
+      "field": "Condensed matter physics",
+      "method": "Mechanical exfoliation: peeling graphite layers with sticky tape until only one is left, then spotting it under a microscope.",
+      "before": "A material only one atom thick was thought unable to exist in a stable form.",
+      "after": "Graphene exists, can be handled, and opens up the family of 2D materials."
+    }
+  },
+  "pain-qui-ne-rassit-pas": {
+    "title": "The bread that never goes stale",
+    "summary": "An absent-minded baker leaves his dough overnight next to an old sourdough starter: his bread stays fresh for three weeks.",
+    "story": "Karim Benali, a baker in Calais, comes home exhausted one delivery night and forgets a tray of dough next to a sourdough starter inherited from his grandfather. The next day, short of time, he bakes it anyway. Three weeks later, a loaf forgotten on a shelf is still soft. Researchers discover in this starter a rare bacterium that slows down staling. Karim refuses to patent the strain: he gives it away for free to every baker who asks.",
+    "impact": "Bread waste, once considerable, is divided by five; the recipe travels to bakeries all over the world.",
+    "people": [
+      "Karim Benali (fiction)"
+    ],
+    "place": "Calais (France)",
+    "tags": [
+      "anti-waste",
+      "food",
+      "happy accident",
+      "Calais"
+    ],
+    "media": {
+      "alt": "A golden baguette next to a three-week calendar"
+    },
+    "details": {
+      "inventor": "Karim Benali, baker",
+      "howItWorks": "A bacterial strain in the starter produces enzymes that stop the starch from recrystallising, which is what makes bread stale.",
+      "materials": [
+        "flour",
+        "water",
+        "salt",
+        "old Benali sourdough starter"
+      ]
+    }
+  }
+}

@@ -1,6 +1,6 @@
 // Validation du contenu JSON. Lancement : npm run check:data
 // Aussi appelée au démarrage du serveur (avertissements seulement).
-import { halls, exhibits, tours, exhibitions } from '../../data/index.js';
+import { halls, exhibits, tours, exhibitions, en } from '../../data/index.js';
 import { ENUMS } from './museum.js';
 
 const DETAILS = {
@@ -35,6 +35,11 @@ export function validateData() {
   }
   for (const t of tours) for (const s of t.steps) if (!ids.has(s.exhibitId)) errors.push(`visite "${t.id}" : pièce inconnue "${s.exhibitId}"`);
   for (const x of exhibitions) for (const id of x.exhibitIds) if (!ids.has(id)) errors.push(`expo "${x.id}" : pièce inconnue "${id}"`);
+  // Version anglaise : chaque élément doit avoir sa traduction
+  for (const e of exhibits) if (!en.exhibits[e.id]) errors.push(`EN : traduction manquante pour la pièce "${e.id}" (data/en/exhibits.json)`);
+  for (const h of halls) if (!en.halls[h.id]) errors.push(`EN : traduction manquante pour la salle "${h.id}"`);
+  for (const t of tours) if ((en.tours[t.id]?.steps?.length || 0) !== t.steps.length) errors.push(`EN : visite "${t.id}" non traduite ou nombre d'étapes différent`);
+  for (const x of exhibitions) if (!en.exhibitions[x.id]) errors.push(`EN : traduction manquante pour l'expo "${x.id}"`);
   return errors;
 }
 

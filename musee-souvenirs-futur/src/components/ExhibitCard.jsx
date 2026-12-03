@@ -3,10 +3,11 @@ import { Link } from 'react-router-dom';
 import Icon from './Icon.jsx';
 import FadedText from './FadedText.jsx';
 import { useVisitor } from '../hooks/useVisitor.jsx';
-import { TYPE_LABELS, ORIGIN_LABELS, ERA_LABELS } from '../lib/labels.js';
+import { useI18n } from '../i18n/index.jsx';
 
 export default function ExhibitCard({ exhibit, headingLevel = 3 }) {
   const { restored } = useVisitor();
+  const { t } = useI18n();
   const isRestored = restored.has(exhibit.id);
   const H = `h${headingLevel}`;
   return (
@@ -17,9 +18,9 @@ export default function ExhibitCard({ exhibit, headingLevel = 3 }) {
       </div>
       <div className="ecard__body">
         <div className="ecard__meta">
-          <span className={`badge badge--${exhibit.era}`}>{ERA_LABELS[exhibit.era]}</span>
-          <span className="ecard__kind">{TYPE_LABELS[exhibit.type]}</span>
-          <span className="ecard__kind">{ORIGIN_LABELS[exhibit.origin]}</span>
+          <span className={`badge badge--${exhibit.era}`}>{t(`era.${exhibit.era}`)}</span>
+          <span className="ecard__kind">{t(`type.${exhibit.type}`)}</span>
+          <span className="ecard__kind">{t(`origin.${exhibit.origin}`)}</span>
         </div>
         <H className="ecard__title">
           <Link to={`/pieces/${exhibit.id}`} className="ecard__link">
@@ -28,7 +29,7 @@ export default function ExhibitCard({ exhibit, headingLevel = 3 }) {
         </H>
         <FadedText as="p" className="ecard__summary" text={exhibit.summary} faded={!isRestored} strength={0.45} />
         <p className="ecard__status">
-          {isRestored ? <><Icon name="eye" size={16} /> Souvenir restauré</> : <><Icon name="clock" size={16} /> Souvenir en train de s'effacer</>}
+          {isRestored ? <><Icon name="eye" size={16} /> {t('card.restored')}</> : <><Icon name="clock" size={16} /> {t('card.fading')}</>}
         </p>
       </div>
     </article>

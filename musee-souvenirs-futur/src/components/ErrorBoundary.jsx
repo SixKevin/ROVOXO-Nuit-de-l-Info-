@@ -1,5 +1,7 @@
 // Empêche un composant en erreur (ex. un défi) de casser toute la page.
 import { Component } from 'react';
+import { translate } from '../i18n/index.jsx';
+import { getApiLang } from '../api/client.js';
 
 export default class ErrorBoundary extends Component {
   state = { error: null };
@@ -12,11 +14,12 @@ export default class ErrorBoundary extends Component {
   render() {
     if (this.state.error) {
       if (this.props.silent) return null;
+      const t = (k) => translate(getApiLang(), k);
       return (
         <div className="state state--error container" role="alert">
-          <h2>Cette salle est momentanément fermée</h2>
-          <p>Un problème d'affichage est survenu. Rechargez la page pour réessayer.</p>
-          <button className="btn" onClick={() => window.location.reload()}>Recharger la page</button>
+          <h2>{t('boundary.title')}</h2>
+          <p>{t('boundary.text')}</p>
+          <button className="btn" onClick={() => window.location.reload()}>{t('boundary.reload')}</button>
         </div>
       );
     }

@@ -96,21 +96,27 @@ Règles :
 - Si la question n'a aucun rapport avec le musée, ramène gentiment la conversation vers les collections.
 - Refuse poliment tout contenu dangereux, haineux ou inapproprié.`;
 
-function museumDigest() {
-  const halls = listHalls().map((h) => `${h.id} = ${h.name}`).join(' ; ');
-  const items = allExhibits().map((e) => `${e.id} (${e.year}, ${e.era}) ${e.title}`).join('\n');
+const LANG_RULE = {
+  fr: 'Réponds en français.',
+  en: 'IMPORTANT : réponds uniquement en ANGLAIS (English), même si le reste de ces consignes est en français.'
+};
+const isEn = (lang) => String(lang || '').startsWith('en');
+
+function museumDigest(lang) {
+  const halls = listHalls(lang).map((h) => `${h.id} = ${h.name}`).join(' ; ');
+  const items = allExhibits(lang).map((e) => `${e.id} (${e.year}, ${e.era}) ${e.title}`).join('\n');
   return `Salles : ${halls}\nPièces :\n${items}`;
 }
 
-export async function askGuide({ message, exhibitId, level = 'adulte', history = [] }) {
+export async function askGuide({ message, exhibitId, level = 'adulte', history = [], lang = 'fr' }) {
   const msg = String(message || '').trim().slice(0, 1000);
-  if (!msg) return { reply: 'Posez-moi une question sur le musée, je fouille dans mes souvenirs !', fallback: true };
-  const exhibit = exhibitId ? getExhibit(exhibitId) : null;
+  if (!msg) return { reply: isEn(lang) ? 'Ask me a question about the museum, I will search my memories!' : 'Posez-moi une question sur le musée, je fouille dans mes souvenirs !', fallback: true };
+  const exhibit = exhibitId ? getExhibit(exhibitId, lang) : null;
   const lvl = LEVELS[level] ? level : 'adulte';
   const context = exhibit
     ? `Le visiteur regarde la pièce suivante :\n${JSON.stringify({ ...exhibit, hallInfo: undefined }, null, 0)}`
     : 'Le visiteur se promène dans le musée sans pièce précise.';
-  const system = `${GUIDE_SYSTEM}\nNiveau : ${LEVELS[lvl]}\n\n${museumDigest()}\n\n${context}`;
+  const system = `${GUIDE_SYSTEM}\nNiveau : ${LEVELS[lvl]}\n${LANG_RULE[isEn(lang) ? 'en' : 'fr']}\n\n${museumDigest(lang)}\n\n${context}`;
   const hist = (Array.isArray(history) ? history : [])
     .slice(-8)
     .filter((h) => h && typeof h.text === 'string')
@@ -120,11 +126,16 @@ export async function askGuide({ message, exhibitId, level = 'adulte', history =
     return { reply, fallback: false };
   } catch (err) {
     console.warn('[ai] guide en repli :', err.message);
-    return { reply: guideFallback(exhibit), fallback: true };
+    return { reply: guideFallback(exhibit, lang), fallback: true };
   }
 }
 
-function guideFallback(exhibit) {
+function guideFallback(exhibit, lang) {
+  if (isEn(lang)) {
+    if (exhibit) return `My circuits are crackling, but this memory is still clear: ${exhibit.summary} ${exhibit.impact} And you, what would you have done in their place?`;
+    const p = allExhibits(lang)[Math.floor(Math.random() * allExhibits(lang).length)];
+    return `My memory is getting blurry… I can't answer precisely right now. Go and see "${p.title}" (${p.year}): it's one of my favourite memories.`;
+  }
   if (exhibit) {
     return `Mes circuits grésillent, mais ce souvenir-là est encore net : ${exhibit.summary} ${exhibit.impact} Et vous, qu'auriez-vous fait à leur place ?`;
   }
@@ -176,12 +187,12 @@ export async function runTask(name, input = {}) {
 // Tâche native utile à tous : résumé d'une pièce à un niveau donné.
 registerTask('musee.adapter', {
   system: GUIDE_SYSTEM,
-  prompt: ({ exhibitId, level = 'adulte' }) => {
-    const e = getExhibit(exhibitId);
-    return `${LEVELS[level] || LEVELS.adulte}\nRéécris la présentation de cette pièce en 80 mots maximum :\n${JSON.stringify(e)}`;
+  prompt: ({ exhibitId, level = 'adulte', lang }) => {
+    const e = getExhibit(exhibitId, lang);
+    return `${LEVELS[level] || LEVELS.adulte}\n${LANG_RULE[isEn(lang) ? 'en' : 'fr']}\nRéécris la présentation de cette pièce en 80 mots maximum :\n${JSON.stringify(e)}`;
   },
   maxTokens: 300,
-  fallback: ({ exhibitId }) => getExhibit(exhibitId)?.summary || null
+  fallback: ({ exhibitId, lang }) => getExhibit(exhibitId, lang)?.summary || null
 });
 
 
@@ -191,10 +202,11 @@ registerTask('musee.visite-sur-mesure', {
   json: true,
   temperature: 0.9,
   maxTokens: 900,
-  prompt: ({ interests = '', duration = 10, level = 'adulte' }) => {
+  prompt: ({ interests = '', duration = 10, level = 'adulte', lang }) => {
     const n = duration <= 5 ? 3 : duration <= 10 ? 4 : 6;
-    const catalogue = allExhibits().map((e) => `${e.id} | ${e.year} | ${e.era} | ${e.title} | ${e.tags.join(', ')}`).join('\n');
+    const catalogue = allExhibits(lang).map((e) => `${e.id} | ${e.year} | ${e.era} | ${e.title} | ${e.tags.join(', ')}`).join('\n');
     return `${LEVELS[level] || LEVELS.adulte}
+${LANG_RULE[isEn(lang) ? 'en' : 'fr']} (titre, intro et narrations dans cette langue)
 Compose une visite guidée personnalisée de ${n} étapes pour un visiteur intéressé par : « ${String(interests).slice(0, 200)} ».
 Choisis UNIQUEMENT des identifiants de la liste ci-dessous, dans un ordre qui raconte une histoire, en mêlant si possible passé et futur.
 Catalogue (id | année | époque | titre | thèmes) :
@@ -209,12 +221,13 @@ Réponds en JSON strict : {"title": "titre court et évocateur", "intro": "2 phr
   },
   fallback: (input) => {
     // Repli sans IA : les pièces les plus proches des centres d'intérêt
-    let picks = search(input?.interests || '', 6);
-    if (picks.length < 3) picks = [...picks, ...allExhibits().filter((e) => !picks.some((p) => p.id === e.id)).sort(() => Math.random() - 0.5)].slice(0, 4);
+    const lang = input?.lang;
+    let picks = search(input?.interests || '', 6, lang);
+    if (picks.length < 3) picks = [...picks, ...allExhibits(lang).filter((e) => !picks.some((p) => p.id === e.id)).sort(() => Math.random() - 0.5)].slice(0, 4);
     return buildTour(
-      'Une visite composée pour vous',
-      "Mes circuits sont un peu brouillés, alors j'ai fouillé dans mes souvenirs à la main. Voici ceux qui vous ressemblent.",
-      picks.slice(0, 4).map((p) => ({ exhibitId: p.id, narration: getExhibit(p.id).summary })),
+      isEn(lang) ? 'A tour made for you' : 'Une visite composée pour vous',
+      isEn(lang) ? 'My circuits are a little scrambled, so I searched my memories by hand. Here are the ones that suit you.' : "Mes circuits sont un peu brouillés, alors j'ai fouillé dans mes souvenirs à la main. Voici ceux qui vous ressemblent.",
+      picks.slice(0, 4).map((p) => ({ exhibitId: p.id, narration: getExhibit(p.id, lang).summary })),
       input
     );
   }
@@ -223,10 +236,10 @@ Réponds en JSON strict : {"title": "titre court et évocateur", "intro": "2 phr
 function buildTour(title, intro, steps, input) {
   return {
     id: 'sur-mesure',
-    title: String(title || 'Votre visite sur mesure').slice(0, 90),
+    title: String(title || (isEn(input?.lang) ? 'Your custom tour' : 'Votre visite sur mesure')).slice(0, 90),
     intro: String(intro || '').slice(0, 400),
     duration: Number(input?.duration) || 10,
     audience: input?.level || 'adulte',
-    steps: steps.slice(0, 8).map((s) => ({ exhibitId: s.exhibitId, narration: String(s.narration).slice(0, 600), exhibit: summarize(getExhibit(s.exhibitId)) }))
+    steps: steps.slice(0, 8).map((s) => ({ exhibitId: s.exhibitId, narration: String(s.narration).slice(0, 600), exhibit: summarize(getExhibit(s.exhibitId, input?.lang)) }))
   };
 }

@@ -8,13 +8,13 @@ const limiter = rateLimit({ windowMs: 60_000, max: 15 });
 
 r.post('/ai/guide', limiter, wrap(async (req, res) => {
   const { message, exhibitId, level, history } = req.body || {};
-  res.json(await askGuide({ message, exhibitId, level, history }));
+  res.json(await askGuide({ message, exhibitId, level, history, lang: req.lang }));
 }));
 
 r.get('/ai/tasks', (req, res) => res.json(listTasks()));
 
 r.post('/ai/tasks/:task', limiter, wrap(async (req, res) => {
-  res.json(await runTask(req.params.task, req.body?.input ?? {}));
+  res.json(await runTask(req.params.task, { lang: req.lang, ...(req.body?.input ?? {}) }));
 }));
 
 export default r;

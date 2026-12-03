@@ -1,11 +1,12 @@
 // Lecture audio via la synthèse vocale du navigateur (aucune dépendance, aucun appel serveur).
 import { useEffect, useState } from 'react';
+import { getApiLang } from '../api/client.js';
 
 export const speechSupported = () => typeof window !== 'undefined' && 'speechSynthesis' in window;
 
-function frenchVoice() {
+function voiceFor(lang) {
   const voices = window.speechSynthesis.getVoices();
-  return voices.find((v) => v.lang?.toLowerCase().startsWith('fr') && /google|natural|online/i.test(v.name)) || voices.find((v) => v.lang?.toLowerCase().startsWith('fr')) || null;
+  return voices.find((v) => v.lang?.toLowerCase().startsWith(lang) && /google|natural|online/i.test(v.name)) || voices.find((v) => v.lang?.toLowerCase().startsWith(lang)) || null;
 }
 
 /** Hook : { speaking, speak(text), stop(), supported } */
@@ -17,9 +18,10 @@ export function useSpeech() {
     if (!speechSupported()) return;
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'fr-FR';
+    const lang = getApiLang();
+    u.lang = lang === 'en' ? 'en-GB' : 'fr-FR';
     u.rate = 0.98;
-    const v = frenchVoice();
+    const v = voiceFor(lang);
     if (v) u.voice = v;
     u.onend = () => setSpeaking(false);
     u.onerror = () => setSpeaking(false);

@@ -14,14 +14,8 @@ import ErrorBoundary from '../components/ErrorBoundary.jsx';
 import { emit } from '../api/client.js';
 import { useSpeech } from '../lib/speech.js';
 import { detailViewFor } from '../lib/extensions.js';
-import { TYPE_LABELS, ORIGIN_LABELS, ERA_LABELS } from '../lib/labels.js';
+import { useI18n } from '../i18n/index.jsx';
 
-const DETAIL_LABELS = {
-  inventor: 'Inventeur ou inventrice', howItWorks: 'Comment ça marche', materials: 'Ce qu\'il y a dedans',
-  field: 'Domaine', method: 'La méthode', before: 'Avant', after: 'Après',
-  adoption: 'Adoption', scale: 'Ampleur', users: 'Qui s\'en sert',
-  team: 'L\'équipe', steps: 'Les étapes', obstacles: 'Les obstacles'
-};
 
 export default function Exhibit() {
   const { id } = useParams();
@@ -29,6 +23,7 @@ export default function Exhibit() {
   const related = useFetch(exhibit ? `/exhibits/${id}/related` : null);
   const { restored, restore, visitor } = useVisitor();
   const { prefs, setPref } = usePrefs();
+  const { t } = useI18n();
   usePageTitle(exhibit?.title);
   useGuideContext(exhibit);
 
@@ -48,7 +43,7 @@ export default function Exhibit() {
     return () => clearTimeout(t);
   }, [exhibit?.id, visitor?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (loading && !exhibit) return <div className="page container"><Loading label="Le souvenir remonte à la surface…" /></div>;
+  if (loading && !exhibit) return <div className="page container"><Loading label={t('exhibit.loading')} /></div>;
   if (error) return <div className="page container"><ErrorState error={error} onRetry={reload} /></div>;
   if (!exhibit) return null;
 
@@ -69,7 +64,7 @@ export default function Exhibit() {
         <Slot name="exhibit.after" {...viewProps} />
         {related.data?.length > 0 && (
           <section className="section" aria-labelledby="related-title">
-            <h2 id="related-title" className="section__title">Ces souvenirs sont liés</h2>
+            <h2 id="related-title" className="section__title">{t('exhibit.related')}</h2>
             <ul role="list" className="grid-cards">
               {related.data.map((e) => <li key={e.id}><ExhibitCard exhibit={e} /></li>)}
             </ul>
@@ -82,6 +77,7 @@ export default function Exhibit() {
 
 function DefaultView({ exhibit, faded, developing }) {
   const { setOpen, setPending } = useGuide();
+  const { t } = useI18n();
   const speech = useSpeech();
   const hall = exhibit.hallInfo;
   const readAloud = `${exhibit.title}. ${exhibit.year}. ${exhibit.summary} ${exhibit.story} ${exhibit.impact}`;
@@ -90,8 +86,8 @@ function DefaultView({ exhibit, faded, developing }) {
     <article className={`exhibit exhibit--${exhibit.era} ${developing ? 'is-developing' : ''}`}>
       <header className="exhibit__head">
         <div className="container exhibit__head-inner">
-          <nav aria-label="Fil d'Ariane" className="crumbs">
-            <Link to="/salles">Les salles</Link> <span aria-hidden="true">/</span>{' '}
+          <nav aria-label={t('crumbs')} className="crumbs">
+            <Link to="/salles">{t('nav.halls')}</Link> <span aria-hidden="true">/</span>{' '}
             {hall && <><Link to={`/salles/${hall.id}`}>{hall.name}</Link> <span aria-hidden="true">/</span>{' '}</>}
             <span aria-current="page">{exhibit.title}</span>
           </nav>
@@ -101,22 +97,22 @@ function DefaultView({ exhibit, faded, developing }) {
           </div>
           <div className="exhibit__intro stack">
             <div className="cluster">
-              <span className={`badge badge--${exhibit.era}`}>{ERA_LABELS[exhibit.era]}</span>
-              <span className="badge">{TYPE_LABELS[exhibit.type]}</span>
-              <span className="badge">{ORIGIN_LABELS[exhibit.origin]}</span>
+              <span className={`badge badge--${exhibit.era}`}>{t(`era.${exhibit.era}`)}</span>
+              <span className="badge">{t(`type.${exhibit.type}`)}</span>
+              <span className="badge">{t(`origin.${exhibit.origin}`)}</span>
             </div>
             <h1 className="exhibit__title"><FadedText text={exhibit.title} faded={faded} strength={0.35} /></h1>
             <p className="lead"><FadedText text={exhibit.summary} faded={faded} strength={0.45} /></p>
             <p className="exhibit__status" aria-live="polite">
-              {developing ? <><span className="dot-pulse" aria-hidden="true" /> Restauration du souvenir…</> : <><Icon name="eye" size={18} /> Souvenir restauré. Merci, Écho s'en souviendra.</>}
+              {developing ? <><span className="dot-pulse" aria-hidden="true" /> {t('exhibit.restoring')}</> : <><Icon name="eye" size={18} /> {t('exhibit.restored')}</>}
             </p>
             <div className="cluster">
-              <button className="btn" onClick={() => { setOpen(true); setPending(`Raconte-moi « ${exhibit.title} »`); }}>
-                <Icon name="chat" size={20} /> Demander à Écho
+              <button className="btn" onClick={() => { setOpen(true); setPending(t('exhibit.askPrompt', { title: exhibit.title })); }}>
+                <Icon name="chat" size={20} /> {t('exhibit.ask')}
               </button>
               {speech.supported && (
                 <button className="btn btn--ghost" onClick={() => (speech.speaking ? speech.stop() : speech.speak(readAloud))} aria-pressed={speech.speaking}>
-                  <Icon name={speech.speaking ? 'pause' : 'volume'} size={20} /> {speech.speaking ? 'Arrêter la lecture' : 'Écouter la fiche'}
+                  <Icon name={speech.speaking ? 'pause' : 'volume'} size={20} /> {speech.speaking ? t('exhibit.stop') : t('exhibit.listen')}
                 </button>
               )}
             </div>
@@ -127,22 +123,22 @@ function DefaultView({ exhibit, faded, developing }) {
       <div className="container exhibit__body">
         <div className="exhibit__main stack" style={{ '--stack': 'var(--sp-6)' }}>
           {exhibit.era === 'futur' && (
-            <p className="notice notice--future"><Icon name="spark" size={20} /> Ce souvenir vient de 2046 : il est imaginé. Personne ne sait encore s'il se réalisera. Peut-être grâce à vous ?</p>
+            <p className="notice notice--future"><Icon name="spark" size={20} /> {t('exhibit.future')}</p>
           )}
           <section className="stack">
-            <h2>L'aventure humaine</h2>
+            <h2>{t('exhibit.story')}</h2>
             <p className="prose">{exhibit.story}</p>
           </section>
           <section className="stack">
-            <h2>Ce que ça a changé</h2>
+            <h2>{t('exhibit.impact')}</h2>
             <p className="prose">{exhibit.impact}</p>
           </section>
           <section className="stack">
-            <h2>Dans le détail</h2>
+            <h2>{t('exhibit.details')}</h2>
             <dl className="details">
               {Object.entries(exhibit.details || {}).map(([k, v]) => (
                 <div key={k} className="details__row">
-                  <dt>{DETAIL_LABELS[k] || k}</dt>
+                  <dt>{t(`detail.${k}`)}</dt>
                   <dd>{Array.isArray(v) ? <ul>{v.map((x) => <li key={x}>{x}</li>)}</ul> : v}</dd>
                 </div>
               ))}
@@ -150,27 +146,27 @@ function DefaultView({ exhibit, faded, developing }) {
           </section>
         </div>
 
-        <aside className="exhibit__side stack" aria-label="Informations">
+        <aside className="exhibit__side stack" aria-label={t('exhibit.info')}>
           <dl className="facts">
-            <div><dt>Année</dt><dd>{exhibit.year}</dd></div>
-            <div><dt>Lieu</dt><dd>{exhibit.place}</dd></div>
-            <div><dt>Personnes</dt><dd>{exhibit.people.join(', ')}</dd></div>
-            {hall && <div><dt>Salle</dt><dd><Link to={`/salles/${hall.id}`}>{hall.name}</Link></dd></div>}
+            <div><dt>{t('exhibit.year')}</dt><dd>{exhibit.year}</dd></div>
+            <div><dt>{t('exhibit.place')}</dt><dd>{exhibit.place}</dd></div>
+            <div><dt>{t('exhibit.people')}</dt><dd>{exhibit.people.join(', ')}</dd></div>
+            {hall && <div><dt>{t('exhibit.hall')}</dt><dd><Link to={`/salles/${hall.id}`}>{hall.name}</Link></dd></div>}
           </dl>
           {exhibit.tags?.length > 0 && (
-            <ul role="list" className="tags" aria-label="Thèmes">
+            <ul role="list" className="tags" aria-label={t('exhibit.themes')}>
               {exhibit.tags.map((t) => <li key={t}><Link to={`/recherche?q=${encodeURIComponent(t)}`}>{t}</Link></li>)}
             </ul>
           )}
           {exhibit.sources?.length > 0 ? (
             <div className="sources stack" style={{ '--stack': 'var(--sp-2)' }}>
-              <h2 className="sources__title">Sources</h2>
+              <h2 className="sources__title">{t('exhibit.sources')}</h2>
               <ul>
-                {exhibit.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.label}<span className="sr-only"> (nouvel onglet)</span></a></li>)}
+                {exhibit.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.label}<span className="sr-only">{t('exhibit.newTab')}</span></a></li>)}
               </ul>
             </div>
           ) : (
-            <p className="sources__fiction">Aucune source : ce souvenir n'a pas encore eu lieu.</p>
+            <p className="sources__fiction">{t('exhibit.noSource')}</p>
           )}
         </aside>
       </div>

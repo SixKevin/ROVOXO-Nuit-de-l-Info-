@@ -1,12 +1,18 @@
 // Logique métier du musée : lecture, filtres, recherche, frise, visites.
 // AUCUNE dépendance HTTP → réutilisable par l'API REST, le serveur MCP et les défis.
-import { halls as rawHalls, exhibits as rawExhibits, tours as rawTours, exhibitions as rawExhibitions } from '../../data/index.js';
+// Multilingue : chaque fonction accepte un paramètre `lang` ('fr' par défaut, ou 'en').
+// Le français est la source ; l'anglais est une surcouche (data/en/*.json) fusionnée à la lecture.
+import { halls as rawHalls, exhibits as rawExhibits, tours as rawTours, exhibitions as rawExhibitions, secret as rawSecret, en } from '../../data/index.js';
+
+export const LANGS = ['fr', 'en'];
+export const normLang = (l) => (String(l || '').toLowerCase().startsWith('en') ? 'en' : 'fr');
 
 export const ENUMS = {
   types: ['invention', 'decouverte', 'innovation', 'aventure'],
   origins: ['savant', 'inventeur', 'collectif', 'equipe', 'hasard'],
   eras: ['passe', 'futur'],
-  levels: ['enfant', 'ado', 'adulte', 'expert', 'facile']
+  levels: ['enfant', 'ado', 'adulte', 'expert', 'facile'],
+  langs: LANGS
 };
 
 export const LABELS = {
@@ -15,22 +21,57 @@ export const LABELS = {
   eras: { passe: 'Réel (2006-2026)', futur: 'Souvenir du futur (2026-2046)' }
 };
 
-const halls = [...rawHalls].sort((a, b) => a.order - b.order);
-const exhibits = [...rawExhibits].sort((a, b) => a.year - b.year || a.title.localeCompare(b.title));
-const byId = new Map(exhibits.map((e) => [e.id, e]));
-const hallById = new Map(halls.map((h) => [h.id, h]));
+/** Fusion profonde simple : les objets sont fusionnés, le reste (texte, tableaux) est remplacé. */
+function merge(base, over) {
+  if (!over) return base;
+  const out = { ...base };
+  for (const [k, v] of Object.entries(over)) {
+    out[k] = v && typeof v === 'object' && !Array.isArray(v) && base[k] && typeof base[k] === 'object' && !Array.isArray(base[k]) ? merge(base[k], v) : v;
+  }
+  return out;
+}
+
+const sortedHalls = [...rawHalls].sort((a, b) => a.order - b.order);
+const sortedExhibits = [...rawExhibits].sort((a, b) => a.year - b.year || a.title.localeCompare(b.title));
+
+// Données précalculées par langue
+const DB = {};
+for (const lang of LANGS) {
+  const ov = lang === 'en' ? en : {};
+  const halls = sortedHalls.map((h) => merge(h, ov.halls?.[h.id]));
+  const exhibits = sortedExhibits.map((e) => merge(e, ov.exhibits?.[e.id]));
+  const tours = rawTours.map((t) => {
+    const o = ov.tours?.[t.id];
+    if (!o) return t;
+    return { ...t, ...(o.title ? { title: o.title } : {}), ...(o.intro ? { intro: o.intro } : {}), steps: t.steps.map((s, i) => ({ ...s, narration: o.steps?.[i] || s.narration })) };
+  });
+  const exhibitions = rawExhibitions.map((x) => merge(x, ov.exhibitions?.[x.id]));
+  const secret = ov.secret
+    ? { ...rawSecret, title: ov.secret.title || rawSecret.title, intro: ov.secret.intro || rawSecret.intro, items: rawSecret.items.map((it) => merge(it, ov.secret.items?.[it.id])) }
+    : rawSecret;
+  DB[lang] = {
+    halls,
+    exhibits,
+    tours,
+    exhibitions,
+    secret,
+    byId: new Map(exhibits.map((e) => [e.id, e])),
+    hallById: new Map(halls.map((h) => [h.id, h])),
+    searchIndex: exhibits.map((e) => ({
+      id: e.id,
+      title: norm(e.title),
+      tags: norm(e.tags.join(' ')),
+      summary: norm(`${e.summary} ${e.impact}`),
+      body: norm(`${e.story} ${e.people.join(' ')} ${e.place} ${e.year}`)
+    }))
+  };
+}
+const db = (lang) => DB[normLang(lang)];
 
 /** Normalise un texte pour la recherche (minuscules, sans accents). */
-export const norm = (s = '') => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-
-// Index de recherche précalculé
-const searchIndex = exhibits.map((e) => ({
-  id: e.id,
-  title: norm(e.title),
-  tags: norm(e.tags.join(' ')),
-  summary: norm(`${e.summary} ${e.impact}`),
-  body: norm(`${e.story} ${e.people.join(' ')} ${e.place} ${e.year}`)
-}));
+export function norm(s = '') {
+  return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+}
 
 /** Version courte d'une pièce (listes, cartes, MCP). */
 export function summarize(e) {
@@ -39,18 +80,20 @@ export function summarize(e) {
   return { id, title, year, era, type, hall, origin, summary, media, tags };
 }
 
-export function listHalls() {
-  return halls.map((h) => ({ ...h, count: exhibits.filter((e) => e.hall === h.id).length }));
+export function listHalls(lang) {
+  const d = db(lang);
+  return d.halls.map((h) => ({ ...h, count: d.exhibits.filter((e) => e.hall === h.id).length }));
 }
 
-export function getHall(id) {
-  const h = hallById.get(id);
+export function getHall(id, lang) {
+  const d = db(lang);
+  const h = d.hallById.get(id);
   if (!h) return null;
-  return { ...h, exhibits: exhibits.filter((e) => e.hall === id).map(summarize) };
+  return { ...h, exhibits: d.exhibits.filter((e) => e.hall === id).map(summarize) };
 }
 
-export function listExhibits({ hall, type, origin, era, from, to, q, limit = 50, offset = 0 } = {}) {
-  let items = exhibits;
+export function listExhibits({ hall, type, origin, era, from, to, q, limit = 50, offset = 0, lang } = {}) {
+  let items = db(lang).exhibits;
   if (hall) items = items.filter((e) => e.hall === hall);
   if (type) items = items.filter((e) => e.type === type);
   if (origin) items = items.filter((e) => e.origin === origin);
@@ -58,7 +101,7 @@ export function listExhibits({ hall, type, origin, era, from, to, q, limit = 50,
   if (from) items = items.filter((e) => e.year >= Number(from));
   if (to) items = items.filter((e) => e.year <= Number(to));
   if (q && String(q).trim().length >= 2) {
-    const ids = new Set(search(q, 1000).map((r) => r.id));
+    const ids = new Set(search(q, 1000, lang).map((r) => r.id));
     items = items.filter((e) => ids.has(e.id));
   }
   const lim = clamp(Number(limit) || 50, 1, 200);
@@ -66,25 +109,29 @@ export function listExhibits({ hall, type, origin, era, from, to, q, limit = 50,
   return { items: items.slice(off, off + lim).map(summarize), total: items.length, limit: lim, offset: off };
 }
 
-export function getExhibit(id) {
-  const e = byId.get(id);
+export function getExhibit(id, lang) {
+  const d = db(lang);
+  const e = d.byId.get(id);
   if (!e) return null;
-  return { ...e, hallInfo: hallById.get(e.hall) || null };
+  return { ...e, hallInfo: d.hallById.get(e.hall) || null };
 }
 
 /** Pièces liées : même salle, tags communs, origine commune, années proches. */
-export function getRelated(id, limit = 4) {
-  const e = byId.get(id);
+export function getRelated(id, limit = 4, lang) {
+  const d = db(lang);
+  const e = d.byId.get(id);
   if (!e) return [];
-  const tags = new Set(e.tags.map(norm));
-  return exhibits
+  const base = DB.fr.byId.get(id); // tags français comme référence commune
+  const tags = new Set(base.tags.map(norm));
+  return d.exhibits
     .filter((o) => o.id !== id)
     .map((o) => {
+      const ob = DB.fr.byId.get(o.id);
       let s = 0;
       if (o.hall === e.hall) s += 3;
       if (o.origin === e.origin) s += 2;
       if (o.type === e.type) s += 1;
-      s += o.tags.filter((t) => tags.has(norm(t))).length * 2;
+      s += ob.tags.filter((t) => tags.has(norm(t))).length * 2;
       s += Math.max(0, 2 - Math.abs(o.year - e.year) / 5);
       return { o, s };
     })
@@ -93,11 +140,12 @@ export function getRelated(id, limit = 4) {
     .map(({ o }) => summarize(o));
 }
 
-export function search(q, limit = 10) {
+export function search(q, limit = 10, lang) {
+  const d = db(lang);
   const terms = norm(q).split(/[^a-z0-9]+/).filter((t) => t.length >= 2);
   if (!terms.length) return [];
   const results = [];
-  for (const idx of searchIndex) {
+  for (const idx of d.searchIndex) {
     let score = 0;
     let matched = 0;
     for (const t of terms) {
@@ -114,12 +162,12 @@ export function search(q, limit = 10) {
   return results
     .sort((a, b) => b.score - a.score)
     .slice(0, clamp(Number(limit) || 10, 1, 1000))
-    .map((r) => ({ ...summarize(byId.get(r.id)), score: Math.round(r.score * 10) / 10 }));
+    .map((r) => ({ ...summarize(d.byId.get(r.id)), score: Math.round(r.score * 10) / 10 }));
 }
 
-export function getTimeline() {
+export function getTimeline(lang) {
   const map = new Map();
-  for (const e of exhibits) {
+  for (const e of db(lang).exhibits) {
     if (!map.has(e.year)) map.set(e.year, []);
     map.get(e.year).push(summarize(e));
   }
@@ -128,36 +176,43 @@ export function getTimeline() {
     .map(([year, items]) => ({ year, era: year <= 2026 ? 'passe' : 'futur', items }));
 }
 
-export function listTours() {
-  return rawTours.map(({ steps, ...t }) => ({ ...t, stepCount: steps.length }));
+export function listTours(lang) {
+  return db(lang).tours.map(({ steps, ...t }) => ({ ...t, stepCount: steps.length }));
 }
 
-export function getTour(id) {
-  const t = rawTours.find((x) => x.id === id);
+export function getTour(id, lang) {
+  const d = db(lang);
+  const t = d.tours.find((x) => x.id === id);
   if (!t) return null;
-  return { ...t, steps: t.steps.map((s) => ({ ...s, exhibit: summarize(byId.get(s.exhibitId)) })).filter((s) => s.exhibit) };
+  return { ...t, steps: t.steps.map((s) => ({ ...s, exhibit: summarize(d.byId.get(s.exhibitId)) })).filter((s) => s.exhibit) };
 }
 
 /** Expo éphémère : change chaque jour (rotation déterministe sur la date). */
-export function getCurrentExhibition(date = new Date()) {
-  if (!rawExhibitions.length) return null;
+export function getCurrentExhibition(date = new Date(), lang) {
+  const d = db(lang);
+  if (!d.exhibitions.length) return null;
   const day = Math.floor(date.getTime() / 86400000);
-  const x = rawExhibitions[day % rawExhibitions.length];
+  const x = d.exhibitions[day % d.exhibitions.length];
   const tomorrow = new Date((day + 1) * 86400000);
-  return { ...x, endsAt: tomorrow.toISOString(), exhibits: x.exhibitIds.map((id) => summarize(byId.get(id))).filter(Boolean) };
+  return { ...x, endsAt: tomorrow.toISOString(), exhibits: x.exhibitIds.map((id) => summarize(d.byId.get(id))).filter(Boolean) };
+}
+
+/** Salle secrète « 20 ans de Nuit de l'Info » (débloquée côté front, en jouant). */
+export function getSecretRoom(lang) {
+  return db(lang).secret;
 }
 
 export function exhibitExists(id) {
-  return byId.has(id);
+  return DB.fr.byId.has(id);
 }
 
 export function countExhibits() {
-  return exhibits.length;
+  return DB.fr.exhibits.length;
 }
 
-/** Données brutes (lecture seule) pour les défis qui en ont besoin. */
-export function allExhibits() {
-  return exhibits;
+/** Données (lecture seule) pour les défis qui en ont besoin. */
+export function allExhibits(lang) {
+  return db(lang).exhibits;
 }
 
 function clamp(n, min, max) {

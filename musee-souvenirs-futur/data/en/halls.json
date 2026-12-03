@@ -1,0 +1,8 @@
+{
+  "sante": { "name": "Health & Life", "tagline": "Repairing bodies, understanding life.", "description": "From genetic scissors to treatments made at the patient's bedside: twenty years in which medicine learned to read, correct and care for life." },
+  "energie": { "name": "Energy & Climate", "tagline": "Lighting suns, cooling the planet.", "description": "The room of cold sweats and great relief: how Humanity learned to produce its energy without burning its future." },
+  "numerique": { "name": "Digital & AI", "tagline": "Machines that understand, humans who decide.", "description": "35-dollar computers, artificial intelligence, shared networks: digital technology that stopped being reserved for the few." },
+  "espace": { "name": "Space & Oceans", "tagline": "Exploring far away to see home more clearly.", "description": "Landing on a comet, mapping the abyss, living on the Moon: the great expeditions that changed the way we look at Earth." },
+  "collectifs": { "name": "Communities & Solidarity", "tagline": "Nobody invents alone.", "description": "Repairing together, sharing knowledge, organising between neighbours: successes born from a group rather than a lone genius." },
+  "insolite": { "name": "Oddities & Happy Accidents", "tagline": "The most useful mistakes in History.", "description": "Inventors from the Lépine contest, lab accidents, ideas scribbled on a napkin: the room where chance shows its genius." }
+}
