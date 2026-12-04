@@ -217,6 +217,8 @@ export default {
     'The site is available in French and English.',
     'No account required: the museum is open without signing up.'
   ],
+  'a11y.coffee': 'The coffee machine shown while pages load can be adjusted too: drink, colours, sound, or a discreet bar instead.',
+  'a11y.coffeeLink': 'Adjust the coffee machine',
   'a11y.report': 'Found an obstacle during your visit? Tell Écho, or report it on the project repository.',
 
   'build.title': 'Build 2046',

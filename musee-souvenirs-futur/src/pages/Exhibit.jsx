@@ -36,6 +36,7 @@ export default function Exhibit() {
     emit('visit', { exhibitId: exhibit.id });
     if (restored.has(exhibit.id)) return;
     setDeveloping(true);
+    emit('restoring', { exhibitId: exhibit.id, duration: reduce ? 0 : 1400 });
     const t = setTimeout(async () => {
       await restore(exhibit.id);
       setDeveloping(false);

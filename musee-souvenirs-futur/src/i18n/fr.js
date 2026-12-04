@@ -229,6 +229,8 @@ export default {
     'Le site existe en français et en anglais.',
     'Aucun compte n\'est demandé : le musée est ouvert sans inscription.'
   ],
+  'a11y.coffee': 'La machine à café qui s\'affiche pendant les chargements se règle aussi : boisson, couleurs, son, ou simple barre discrète à la place.',
+  'a11y.coffeeLink': 'Régler la machine à café',
   'a11y.report': 'Un obstacle pendant votre visite ? Dites-le à Écho, ou signalez-le sur le dépôt du projet.',
 
   // Construire 2046

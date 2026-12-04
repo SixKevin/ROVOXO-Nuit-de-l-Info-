@@ -1,5 +1,5 @@
 // Coque du site : lien d'évitement, en-tête, contenu, pied de page, guide.
-import { useEffect, useRef, useState } from 'react';
+import { isValidElement, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import Icon from './Icon.jsx';
 import MemoryGauge from './MemoryGauge.jsx';
@@ -19,7 +19,7 @@ const NAV = [
 ];
 
 export default function Layout() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const location = useLocation();
   const mainRef = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -55,7 +55,7 @@ export default function Layout() {
 
           <nav id="site-nav" className={`site-nav ${menuOpen ? 'is-open' : ''}`} aria-label={t('nav.label')}>
             <ul role="list">
-              {[...NAV.map((n) => ({ ...n, label: t(n.key) })), ...challengeNav].map((n) => (
+              {[...NAV.map((n) => ({ ...n, label: t(n.key) })), ...challengeNav.map((n) => ({ ...n, label: isValidElement(n.label) || typeof n.label !== 'object' ? n.label : n.label[lang] || n.label.fr }))].map((n) => (
                 <li key={n.to}><NavLink to={n.to}>{n.label}</NavLink></li>
               ))}
               <li>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Litha Coffee Loader — Vanilla JS</title></head>
+<body>
+  <button id="go">Charger des données</button>
+  <!-- Via CDN (après publication npm) : https://unpkg.com/@rovoxo/litha-coffee-loader -->
+  <script src="../dist/litha-coffee-loader.umd.js"></script>
+  <script>
+    const loader = createLithaLoader({ drink: 'espresso', humor: true, delay: 200 });
+
+    document.getElementById('go').addEventListener('click', async () => {
+      // 1) Progression réelle
+      loader.start({ progress: 0 });
+      for (let p = 0; p <= 100; p += 10) {
+        loader.setProgress(p);
+        await new Promise((r) => setTimeout(r, 250));
+      }
+      loader.stop();               // café prêt → fermeture automatique
+
+      // 2) Durée indéterminée autour d'une promesse
+      // await loader.track(fetch('/api/data').then((r) => r.json()));
+    });
+  </script>
+</body>
+</html>
