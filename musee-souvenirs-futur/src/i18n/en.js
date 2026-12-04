@@ -40,8 +40,9 @@ export default {
   'level.expert': 'Expert',
   'level.facile': 'Easy read',
 
-  'gauge.label': 'Humanity remembers',
-  'gauge.aria': 'Collective memory restored',
+  'gauge.label': 'Your museum remembers',
+  'gauge.aria': 'Share of the museum you have restored',
+  'gauge.collective': ({ n }) => ` Across all visitors, Humanity remembers ${n}%.`,
   'gauge.mine': ({ n, total }) => `You have restored ${n} memor${n > 1 ? 'ies' : 'y'}${total ? ` out of ${total}` : ''}.`,
   'gauge.visitors': ({ n }) => ` ${n} visitor${n > 1 ? 's have' : ' has'} already taken part.`,
 

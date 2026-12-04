@@ -43,8 +43,9 @@ export default {
   'level.facile': 'Lecture facile',
 
   // Jauge
-  'gauge.label': 'L\'Humanité se souvient à',
-  'gauge.aria': 'Mémoire collective restaurée',
+  'gauge.label': 'Votre musée se souvient à',
+  'gauge.aria': 'Part du musée que vous avez restaurée',
+  'gauge.collective': ({ n }) => ` Tous visiteurs confondus, l'Humanité se souvient à ${n} %.`,
   'gauge.mine': ({ n, total }) => `Vous avez restauré ${n} souvenir${s(n)}${total ? ` sur ${total}` : ''}.`,
   'gauge.visitors': ({ n }) => ` ${n} visiteur${n > 1 ? 's ont' : ' a'} déjà participé.`,
 
