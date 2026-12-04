@@ -18,6 +18,7 @@ import Build from './pages/Build.jsx';
 import About from './pages/About.jsx';
 import SecretRoom from './pages/SecretRoom.jsx';
 import NotFound from './pages/NotFound.jsx';
+import { LegalNotice, Privacy } from './pages/Legal.jsx';
 
 export default function App() {
   return (
@@ -40,6 +41,8 @@ export default function App() {
                 <Route path="construire" element={<Build />} />
                 <Route path="a-propos" element={<About />} />
                 <Route path="salle-secrete" element={<SecretRoom />} />
+                <Route path="mentions-legales" element={<LegalNotice />} />
+                <Route path="confidentialite" element={<Privacy />} />
                 {challengeRoutes.map((r) => (
                   <Route key={r.path} path={r.path.replace(/^\//, '')} element={r.element} />
                 ))}

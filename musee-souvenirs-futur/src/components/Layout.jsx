@@ -88,6 +88,8 @@ export default function Layout() {
             <li><Link to="/a-propos">{t('footer.about')}</Link></li>
             <li><Link to="/accessibilite">{t('nav.a11y')}</Link></li>
             <li><Link to="/construire">{t('footer.build')}</Link></li>
+            <li><Link to="/mentions-legales">{t('footer.legal')}</Link></li>
+            <li><Link to="/confidentialite">{t('footer.privacy')}</Link></li>
           </ul>
         </div>
       </footer>

@@ -21,6 +21,8 @@ export default {
   'footer.note': 'Exhibits marked "Memory of the future" are imagined. Exhibits marked "Real" are sourced.',
   'footer.about': 'About and credits',
   'footer.build': 'Build 2046',
+  'footer.legal': 'Legal notice',
+  'footer.privacy': 'Privacy and data',
   'title.suffix': 'Museum of Memories from the Future',
 
   'type.invention': 'Invention',

@@ -22,6 +22,8 @@ export default {
   'footer.note': 'Les pièces marquées « Souvenir du futur » sont imaginées. Les pièces « Réel » sont sourcées.',
   'footer.about': 'À propos et crédits',
   'footer.build': 'Construire 2046',
+  'footer.legal': 'Mentions légales',
+  'footer.privacy': 'Confidentialité et données',
   'title.suffix': 'Musée des Souvenirs du Futur',
 
   // Libellés
