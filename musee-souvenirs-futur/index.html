@@ -10,6 +10,80 @@
   </head>
   <body>
     <noscript>Le musée a besoin de JavaScript pour s'afficher.</noscript>
+
+    <!-- Intro 3D (desktop uniquement) : chargée APRÈS le premier affichage du site, retirée à l'ouverture des portes -->
+    <div id="rovoxo-cover" hidden style="position:fixed;inset:0;background:#132033;z-index:2147482999;"></div>
+    <iframe
+      id="rovoxo-intro"
+      hidden
+      title="Introduction 3D du Musée des Souvenirs du Futur"
+      style="position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483000;background:transparent;transition:opacity .6s ease;"
+    ></iframe>
+    <script>
+      (function () {
+        var frame = document.getElementById('rovoxo-intro');
+        var cover = document.getElementById('rovoxo-cover');
+        var KEY = 'rovoxo-intro-seen';
+        var root = document.documentElement;
+
+        function drop(el) { if (el && el.parentNode) el.parentNode.removeChild(el); }
+
+        var forced = /[?&]intro(=|&|$)/.test(location.search);
+        var seen = false;
+        try {
+          if (forced) sessionStorage.removeItem(KEY);
+          seen = sessionStorage.getItem(KEY) === '1';
+        } catch (e) {}
+
+        // Appareils où l'intro serait trop lourde : on affiche directement le site (?intro force l'intro)
+        var ua = navigator.userAgent || '';
+        var small = Math.min(screen.width, screen.height) < 600 || /Android|iPhone|iPad|iPod/i.test(ua);
+        var conn = navigator.connection || {};
+        var slowNet = !!conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
+        var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        var weak = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
+
+        if (seen || (!forced && (small || slowNet || reduced || weak))) {
+          drop(frame); drop(cover);
+          return;
+        }
+
+        function closeIntro() {
+          try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+          root.style.overflow = '';
+          drop(cover);
+          if (!frame) return;
+          var f = frame;
+          frame = null;
+          f.style.opacity = '0';
+          f.style.pointerEvents = 'none';
+          setTimeout(function () { drop(f); }, 700);
+        }
+
+        cover.hidden = false;
+        frame.hidden = false;
+        root.style.overflow = 'hidden';
+
+        window.addEventListener('message', function (e) {
+          if (e.origin !== location.origin || !e.data) return;
+          if (e.data.type === 'rovoxo-intro-ready') { drop(cover); try { frame && frame.contentWindow.focus(); } catch (err) {} }
+          if (e.data.type === 'rovoxo-intro-done') closeIntro();
+        });
+
+        // Sécurité : si l'intro ne répond pas, on libère le site
+        setTimeout(function () { drop(cover); }, 9000);
+
+        // On laisse React s'afficher d'abord, puis on charge l'intro au repos du navigateur
+        function start() { if (frame) frame.src = '/intro.html'; }
+        function schedule() {
+          if (window.requestIdleCallback) window.requestIdleCallback(start, { timeout: 600 });
+          else setTimeout(start, 150);
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule);
+        else schedule();
+      })();
+    </script>
+
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
