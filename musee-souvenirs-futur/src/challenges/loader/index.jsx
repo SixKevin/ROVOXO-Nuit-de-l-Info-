@@ -20,10 +20,17 @@ export default {
   nav: [{ to: '/machine-a-cafe', label: { fr: 'Machine à café', en: 'Coffee machine' } }],
   init() {
     // 1. Chargement initial + navigation + appels API (via le bridge du musée)
+    // Pas de machine à l'arrivée sur le site : l'accueil a déjà sa propre animation d'ouverture.
+    // Le loader ne s'active qu'une fois le visiteur installé (2,5 s après le lancement).
+    const ARM_DELAY = 2500;
+    const startedAt = Date.now();
+    const armed = () => Date.now() - startedAt > ARM_DELAY;
+
     // Le visiteur choisit sur la page « Machine à café » quand la machine apparaît.
     let usingBar = false;
     registerLoader({
       show: () => {
+        if (!armed()) return;
         usingBar = loadPrefs().when !== 'always';
         if (usingBar) showBar();
         else getLoader().start();
@@ -38,6 +45,7 @@ export default {
     window.addEventListener('msf:restoring', (e) => {
       const duration = e.detail?.duration || 0;
       if (duration < 300) return; // mouvement réduit ou restauration instantanée : pas de modale
+      if (!armed()) return;       // arrivée directe sur une fiche : pas de modale au lancement
       if (loadPrefs().when === 'never') return;
       const l = getLoader();
       l.start({ progress: 0, message: EXTRACT[getApiLang()] });
