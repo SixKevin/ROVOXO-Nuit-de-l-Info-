@@ -7,6 +7,7 @@
 |---|---|
 | 🌐 Site en ligne | **https://rovoxo-musee-souvenirs.netlify.app/** |
 | 💻 Code source | **https://github.com/SixKevin/ROVOXO-Nuit-de-l-Info-** |
+| 📦 Paquet du loader Litha | **https://github.com/SixKevin/ROVOXO-Nuit-de-l-Info-/releases/tag/litha-v1.0.0** |
 | 🔌 Serveur MCP | **https://rovoxo-musee-souvenirs.netlify.app/mcp** |
 
 ---
