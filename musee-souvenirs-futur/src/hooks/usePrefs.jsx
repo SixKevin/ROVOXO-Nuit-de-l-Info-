@@ -2,7 +2,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 
 const KEY = 'msf.prefs';
-const DEFAULTS = { text: 'm', contrast: 'normal', motion: 'auto', fade: 'on', level: 'adulte' };
+const DEFAULTS = { text: 'm', contrast: 'normal', motion: 'auto', fade: 'on', level: 'adulte', voice: 'auto', voiceRate: 'normal' };
 const PrefsContext = createContext(null);
 
 function load() {

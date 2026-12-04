@@ -145,35 +145,78 @@ export function HallGrid({ halls }) {
   );
 }
 
-/** Arc 2006 → 2046 avec le repère « aujourd'hui ». Purement décoratif. */
+/**
+ * Compteur 2006 → 2046, façon compteur de vitesse : l'aiguille indique « aujourd'hui » (2026).
+ * À gauche ce qui est arrivé, à droite ce que le visiteur a vu du futur. Purement décoratif.
+ */
+const SPEEDO = { cx: 200, cy: 214, from: 2006, to: 2046, now: 2026 };
+function yearAngle(year) { // 2006 = à gauche (180°), 2046 = à droite (0°)
+  return Math.PI * (1 - (year - SPEEDO.from) / (SPEEDO.to - SPEEDO.from));
+}
+function polar(r, a) { return [SPEEDO.cx + Math.cos(a) * r, SPEEDO.cy - Math.sin(a) * r]; }
+function arcPath(r, y1, y2) {
+  const [x1, yy1] = polar(r, yearAngle(y1)), [x2, yy2] = polar(r, yearAngle(y2));
+  return `M ${x1} ${yy1} A ${r} ${r} 0 0 1 ${x2} ${yy2}`;
+}
+
 function TimeArc() {
   const { t } = useI18n();
-  const ticks = Array.from({ length: 41 }, (_, i) => i);
+  const { cx, cy, from, to, now } = SPEEDO;
+  const years = Array.from({ length: to - from + 1 }, (_, i) => from + i);
+  const needleAngle = ((now - from) / (to - from)) * 180 - 90; // 0° = verticale
   return (
-    <figure className="time-arc" aria-hidden="true">
-      <svg viewBox="0 0 400 400">
+    <figure className="speedo" aria-hidden="true">
+      <svg viewBox="0 0 400 290">
         <defs>
-          <linearGradient id="arcGrad" x1="0" y1="0" x2="1" y2="0">
+          <linearGradient id="speedoBand" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0" stopColor="var(--c-past-bg)" />
             <stop offset="0.5" stopColor="var(--c-memory)" />
             <stop offset="1" stopColor="var(--c-future)" />
           </linearGradient>
+          <radialGradient id="speedoFace" cx="0.5" cy="1" r="1">
+            <stop offset="0" stopColor="rgba(255,255,255,.10)" />
+            <stop offset="1" stopColor="rgba(255,255,255,.03)" />
+          </radialGradient>
         </defs>
-        <circle cx="200" cy="200" r="150" fill="none" stroke="rgba(255,255,255,.08)" strokeWidth="60" />
-        {ticks.map((i) => {
-          const a = Math.PI * (1 - i / 40);
-          const r1 = i % 10 === 0 ? 118 : 128;
-          const x1 = 200 + Math.cos(a) * r1, y1 = 230 - Math.sin(a) * r1;
-          const x2 = 200 + Math.cos(a) * 140, y2 = 230 - Math.sin(a) * 140;
-          return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={i === 20 ? 'var(--c-memory)' : 'rgba(255,255,255,.45)'} strokeWidth={i === 20 ? 3 : i % 10 === 0 ? 2 : 1} />;
+
+        {/* Cadran : demi-disque et lunette */}
+        <path d={`M ${cx - 192} ${cy} A 192 192 0 0 1 ${cx + 192} ${cy} Z`} fill="url(#speedoFace)" />
+        <path d={arcPath(192, from, to)} className="speedo__bezel" />
+        <line x1={cx - 192} y1={cy} x2={cx + 192} y2={cy} className="speedo__base" />
+
+        {/* Bande colorée passé → présent → futur */}
+        <path d={arcPath(158, from, to)} fill="none" stroke="url(#speedoBand)" strokeWidth="7" strokeLinecap="round" />
+
+        {/* Graduations : une par année, plus longues tous les 5 et 10 ans */}
+        {years.map((y) => {
+          const major = (y - from) % 10 === 0, mid = (y - from) % 5 === 0;
+          const a = yearAngle(y);
+          const [x1, y1] = polar(major ? 124 : mid ? 132 : 138, a);
+          const [x2, y2] = polar(150, a);
+          return <line key={y} x1={x1} y1={y1} x2={x2} y2={y2} className={`speedo__tick ${major ? 'is-major' : mid ? 'is-mid' : ''}`} />;
         })}
-        <path d="M 50 230 A 150 150 0 0 1 350 230" fill="none" stroke="url(#arcGrad)" strokeWidth="6" strokeLinecap="round" className="time-arc__path" />
-        <circle cx="200" cy="80" r="9" fill="var(--c-memory)" className="time-arc__now" />
-        <text x="200" y="58" textAnchor="middle" className="time-arc__label time-arc__label--now">2026</text>
-        <text x="50" y="262" textAnchor="middle" className="time-arc__label">2006</text>
-        <text x="350" y="262" textAnchor="middle" className="time-arc__label">2046</text>
-        <text x="120" y="300" textAnchor="middle" className="time-arc__small">{t('arc.past')}</text>
-        <text x="280" y="300" textAnchor="middle" className="time-arc__small">{t('arc.future')}</text>
+
+        {/* Années principales, à l'extérieur de la bande */}
+        {years.filter((y) => (y - from) % 10 === 0).map((y) => {
+          const end = y === from || y === to; // 2006 et 2046 passent sous la ligne de base, sous le bout de la bande
+          const [x, yy] = end ? polar(158, yearAngle(y)) : polar(176, yearAngle(y));
+          return <text key={y} x={x} y={end ? yy + 24 : yy + 6} textAnchor="middle" className={`speedo__year ${y === now ? 'is-now' : ''}`}>{y}</text>;
+        })}
+
+        {/* Aiguille : balaie depuis 2006 au chargement, puis frémit légèrement */}
+        <g className="speedo__needle" style={{ transform: `rotate(${needleAngle}deg)`, transformOrigin: `${cx}px ${cy}px` }}>
+          <g className="speedo__needle-idle" style={{ transformOrigin: `${cx}px ${cy}px` }}>
+            <path d={`M ${cx - 5} ${cy} L ${cx - 1.2} ${cy - 146} L ${cx + 1.2} ${cy - 146} L ${cx + 5} ${cy} L ${cx + 3} ${cy + 22} L ${cx - 3} ${cy + 22} Z`} className="speedo__needle-body" />
+          </g>
+        </g>
+        <circle cx={cx} cy={cy} r="15" className="speedo__hub" />
+        <circle cx={cx} cy={cy} r="5" className="speedo__hub-dot" />
+
+        {/* Sens de lecture, sous le cadran */}
+        <text x={cx - 112} y={cy + 62} textAnchor="middle" className="speedo__small">← {t('arc.past')}</text>
+        <text x={cx + 112} y={cy + 62} textAnchor="middle" className="speedo__small">{t('arc.future')} →</text>
+        <rect x={cx - 38} y={cy + 41} width="76" height="30" rx="4" className="speedo__readout" />
+        <text x={cx} y={cy + 63} textAnchor="middle" className="speedo__readout-text">{now}</text>
       </svg>
     </figure>
   );
