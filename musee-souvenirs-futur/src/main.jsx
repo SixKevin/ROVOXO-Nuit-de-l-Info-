@@ -13,6 +13,9 @@ import '@fontsource/libre-caslon-text/700.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/app.css';
+import '@fontsource/orbitron/500.css';
+import '@fontsource/orbitron/700.css';
+import './styles/future.css';
 
 // Les défis s'initialisent d'abord (ex. le loader s'enregistre), puis l'écran de démarrage s'affiche.
 initChallenges();

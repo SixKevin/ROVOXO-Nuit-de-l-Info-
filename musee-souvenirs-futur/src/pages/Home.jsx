@@ -8,6 +8,7 @@ import Slot from '../components/Slot.jsx';
 import { Loading, ErrorState } from '../components/States.jsx';
 import { useVisitor } from '../hooks/useVisitor.jsx';
 import { useSecretUnlocked, SECRET_UNLOCK_AT } from '../lib/secret.js';
+import { useFuture } from '../lib/future.js';
 import { useI18n } from '../i18n/index.jsx';
 
 export default function Home() {
@@ -149,7 +150,7 @@ export function HallGrid({ halls }) {
  * Compteur 2006 → 2046, façon compteur de vitesse : l'aiguille indique « aujourd'hui » (2026).
  * À gauche ce qui est arrivé, à droite ce que le visiteur a vu du futur. Purement décoratif.
  */
-const SPEEDO = { cx: 200, cy: 214, from: 2006, to: 2046, now: 2026 };
+const SPEEDO = { cx: 200, cy: 214, from: 2006, to: 2046 };
 function yearAngle(year) { // 2006 = à gauche (180°), 2046 = à droite (0°)
   return Math.PI * (1 - (year - SPEEDO.from) / (SPEEDO.to - SPEEDO.from));
 }
@@ -161,7 +162,8 @@ function arcPath(r, y1, y2) {
 
 function TimeArc() {
   const { t } = useI18n();
-  const { cx, cy, from, to, now } = SPEEDO;
+  const { cx, cy, from, to } = SPEEDO;
+  const now = useFuture() ? 2046 : 2026; // en mode 2046, l'aiguille part à fond vers la droite
   const years = Array.from({ length: to - from + 1 }, (_, i) => from + i);
   const needleAngle = ((now - from) / (to - from)) * 180 - 90; // 0° = verticale
   return (

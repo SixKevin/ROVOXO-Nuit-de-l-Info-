@@ -1,7 +1,8 @@
+import mcp from './mcp/index.js';
 import decathlon from './decathlon/index.js';
 
 export default [
-  // mcp,
+  mcp,
   // casino,
   decathlon,
 ];

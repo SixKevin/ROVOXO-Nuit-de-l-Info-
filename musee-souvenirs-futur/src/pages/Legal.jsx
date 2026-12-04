@@ -80,8 +80,8 @@ export function LegalNotice() {
         </p>
         <p>
           {en
-            ? 'The Litha Espresso and Decathlon names and logos belong to their owners and are used only for the partner challenges of the Nuit de l\'Info. Fonts: Atkinson Hyperlegible, Libre Caslon Display and Libre Caslon Text, under the SIL Open Font License.'
-            : 'Les noms et logos Litha Espresso et Decathlon appartiennent à leurs propriétaires et sont utilisés uniquement dans le cadre des défis partenaires de la Nuit de l\'Info. Polices : Atkinson Hyperlegible, Libre Caslon Display et Libre Caslon Text, sous licence SIL Open Font License.'}
+            ? 'The Litha Espresso and Decathlon names and logos belong to their owners and are used only for the partner challenges of the Nuit de l\'Info. Fonts: Atkinson Hyperlegible, Libre Caslon Display, Libre Caslon Text and Orbitron, under the SIL Open Font License.'
+            : 'Les noms et logos Litha Espresso et Decathlon appartiennent à leurs propriétaires et sont utilisés uniquement dans le cadre des défis partenaires de la Nuit de l\'Info. Polices : Atkinson Hyperlegible, Libre Caslon Display, Libre Caslon Text et Orbitron, sous licence SIL Open Font License.'}
         </p>
         <p>{en ? 'Source code' : 'Code source'} : <Ext href={LEGAL.repo}>GitHub</Ext></p>
       </section>

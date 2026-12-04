@@ -8,6 +8,8 @@ import { emit } from '../api/client.js';
 import { useVisitor } from '../hooks/useVisitor.jsx';
 import { unlockSecret, isSecretUnlocked, SECRET_UNLOCK_AT, toast as showToast } from '../lib/secret.js';
 import { useI18n } from '../i18n/index.jsx';
+import Future2046 from './Future2046.jsx';
+import { requestFuture, isFuture } from '../lib/future.js';
 
 const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
 
@@ -84,11 +86,8 @@ export default function EasterEggs() {
       pos = key === KONAMI[pos] ? pos + 1 : key === KONAMI[0] ? 1 : 0;
       if (pos === KONAMI.length) {
         pos = 0;
-        const root = document.documentElement;
-        const on = root.getAttribute('data-theme') !== '2046';
-        if (on) root.setAttribute('data-theme', '2046');
-        else root.removeAttribute('data-theme');
-        setToast(on ? tRef.current('egg.theme2046') : tRef.current('egg.theme2026'));
+        const on = !isFuture();
+        requestFuture(on); // séquence de saut jouée par <Future2046 />
         emit('easter-egg', { name: 'konami', on });
       }
     };
@@ -104,6 +103,7 @@ export default function EasterEggs() {
 
   return (
     <>
+      <Future2046 />
       <div className="toast-region" aria-live="polite">{toast && <p className="toast">{toast}</p>}</div>
       {jump && (
         <div className="timejump" role="dialog" aria-modal="true" aria-labelledby="tj-title">
