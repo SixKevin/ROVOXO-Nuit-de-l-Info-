@@ -23,7 +23,11 @@
     ],
     "media": {
       "icon": "chip",
-      "alt": "Une petite carte électronique verte avec ses ports USB"
+      "alt": "Une petite carte électronique verte avec ses ports USB",
+      "image": {
+        "file": "Raspberry_Pi_4_Model_B_-_Top.jpg",
+        "author": "Laserlicht"
+      }
     },
     "sources": [
       {
@@ -65,7 +69,12 @@
     ],
     "media": {
       "icon": "hand",
-      "alt": "Une main qui signe, entourée d'ondes sonores"
+      "alt": "Une main qui signe, entourée d'ondes sonores",
+      "image": {
+        "file": "Sign_language_interpreter,_2012_(01).jpg",
+        "author": "Stephan Röhl / Heinrich-Böll-Stiftung",
+        "illustrative": true
+      }
     },
     "sources": [],
     "details": {
@@ -100,7 +109,11 @@
     ],
     "media": {
       "icon": "dna",
-      "alt": "Une chaîne de perles qui se replie en une forme complexe"
+      "alt": "Une chaîne de perles qui se replie en une forme complexe",
+      "image": {
+        "file": "1xk8_trimer_ribbon.png",
+        "author": "Jane & David Richardson"
+      }
     },
     "sources": [
       {
@@ -142,7 +155,12 @@
     ],
     "media": {
       "icon": "chip",
-      "alt": "Des toits reliés entre eux par des ondes"
+      "alt": "Des toits reliés entre eux par des ondes",
+      "image": {
+        "file": "Antennes_TV.jpg",
+        "author": "Vomirencostard",
+        "illustrative": true
+      }
     },
     "sources": [],
     "details": {

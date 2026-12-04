@@ -23,7 +23,10 @@
     ],
     "media": {
       "icon": "dna",
-      "alt": "Une double hélice d'ADN coupée par une paire de ciseaux"
+      "alt": "Une double hélice d'ADN coupée par une paire de ciseaux",
+      "image": {
+        "file": "Cas9_5AXW.png"
+      }
     },
     "sources": [
       {
@@ -65,7 +68,11 @@
     ],
     "media": {
       "icon": "flask",
-      "alt": "Un petit appareil cubique d'où sort une gélule"
+      "alt": "Un petit appareil cubique d'où sort une gélule",
+      "image": {
+        "file": "Capsules1.JPG",
+        "illustrative": true
+      }
     },
     "sources": [],
     "details": {
@@ -104,7 +111,11 @@
     ],
     "media": {
       "icon": "flask",
-      "alt": "Un flacon de vaccin entouré de brins d'ARN"
+      "alt": "Un flacon de vaccin entouré de brins d'ARN",
+      "image": {
+        "file": "Solo-mrna-vaccine-4.jpg",
+        "author": "Spencerbdavis"
+      }
     },
     "sources": [
       {
@@ -156,7 +167,13 @@
     ],
     "media": {
       "icon": "heart",
-      "alt": "Un moustique barré au-dessus d'un village en fête"
+      "alt": "Un moustique barré au-dessus d'un village en fête",
+      "image": {
+        "file": "Anopheles_albimanus_mosquito.jpg",
+        "author": "CDC / James Gathany",
+        "license": "Domaine public",
+        "illustrative": true
+      }
     },
     "sources": [],
     "details": {

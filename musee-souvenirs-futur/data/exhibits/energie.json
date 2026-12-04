@@ -22,7 +22,11 @@
     ],
     "media": {
       "icon": "atom",
-      "alt": "Une petite sphère illuminée de toutes parts par des faisceaux laser"
+      "alt": "Une petite sphère illuminée de toutes parts par des faisceaux laser",
+      "image": {
+        "file": "National_Ignition_Facility's_target_chamber.jpg",
+        "author": "Lawrence Livermore National Laboratory"
+      }
     },
     "sources": [
       {
@@ -59,7 +63,12 @@
     ],
     "media": {
       "icon": "leaf",
-      "alt": "Un mur de béton parcouru de nervures vertes comme une feuille"
+      "alt": "Un mur de béton parcouru de nervures vertes comme une feuille",
+      "image": {
+        "file": "Korstmos_(Xanthoria_parietina)_and_other_mosses.jpg",
+        "author": "Kleuske",
+        "illustrative": true
+      }
     },
     "sources": [],
     "details": {
@@ -92,7 +101,11 @@
     ],
     "media": {
       "icon": "leaf",
-      "alt": "Une planète tenue par de nombreuses mains"
+      "alt": "Une planète tenue par de nombreuses mains",
+      "image": {
+        "file": "Séance_pleinière_de_la_COP21_pour_l’adoption_de_l’accord_de_Paris_2015.jpg",
+        "author": "Arnaud Bouissou / COP Paris"
+      }
     },
     "sources": [
       {
@@ -139,7 +152,12 @@
     ],
     "media": {
       "icon": "atom",
-      "alt": "Un éclair qui jaillit d'une petite étoile enfermée dans un anneau"
+      "alt": "Un éclair qui jaillit d'une petite étoile enfermée dans un anneau",
+      "image": {
+        "file": "Intérieur_Tokamak_WEST.jpg",
+        "author": "Christophe Roux / CEA IRFM",
+        "illustrative": true
+      }
     },
     "sources": [],
     "details": {
