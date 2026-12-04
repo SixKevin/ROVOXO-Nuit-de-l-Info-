@@ -1,11 +1,11 @@
 // Jauge personnelle « Votre musée se souvient à X % » : part des pièces que CE visiteur a restaurées
-// (0 % à la première visite). La mémoire collective de tous les visiteurs reste affichée sur l'accueil.
+// (0 % à la première visite). Aucune donnée des autres visiteurs n'est affichée.
 import { useVisitor } from '../hooks/useVisitor.jsx';
 import { useFetch } from '../hooks/useFetch.js';
 import { useI18n } from '../i18n/index.jsx';
 
 export default function MemoryGauge({ compact = false, total: totalProp }) {
-  const { stats, restored } = useVisitor();
+  const { restored } = useVisitor();
   const { t } = useI18n();
   // Nombre de pièces du musée : fourni par la page, sinon calculé depuis la liste des salles.
   const halls = useFetch(totalProp ? null : '/halls');
@@ -22,8 +22,6 @@ export default function MemoryGauge({ compact = false, total: totalProp }) {
       {!compact && (
         <p className="gauge__mine">
           {t('gauge.mine', { n: restored.size, total })}
-          {stats && t('gauge.collective', { n: stats.memory ?? 0 })}
-          {stats && t('gauge.visitors', { n: stats.visitors })}
         </p>
       )}
     </div>

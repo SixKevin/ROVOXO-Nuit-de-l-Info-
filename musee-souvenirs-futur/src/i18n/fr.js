@@ -71,11 +71,11 @@ export default {
   // Accueil
   'home.title': 'Le Musée des Souvenirs du Futur',
   'home.story1': 'Vous avez tapé n\'importe quoi dans le prompt d\'une obscure IA. Vous vous êtes réveillé en 2046.',
-  'home.story2': 'Vous en êtes revenu avec vingt ans de réussites de l\'Humanité plein la tête. Mais ces souvenirs s\'effacent déjà : chaque pièce que vous visitez est restaurée, pour vous et pour tous les autres visiteurs.',
+  'home.story2': 'Vous en êtes revenu avec vingt ans de réussites de l\'Humanité plein la tête. Mais ces souvenirs s\'effacent déjà : chaque pièce que vous visitez est restaurée dans votre mémoire.',
   'home.enter': 'Entrer dans le musée',
   'home.express': 'Suivre la visite express (5 min)',
   'home.memTitle': 'Aidez Écho à se souvenir',
-  'home.memText': 'Les pièces pâlies sont des souvenirs en train de disparaître. Ouvrez-les pour les restaurer : chaque visite compte pour la mémoire collective du musée.',
+  'home.memText': 'Les pièces pâlies sont des souvenirs en train de disparaître. Ouvrez-les pour les restaurer : chaque visite fait remonter votre mémoire du musée.',
   'home.hallsTitle': 'Six salles, quarante ans',
   'home.allHalls': 'Voir toutes les salles',
   'home.expoKicker': 'Exposition éphémère, jusqu\'à minuit',
