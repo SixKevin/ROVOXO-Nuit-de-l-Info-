@@ -1,6 +1,7 @@
 import { usePrefs } from '../hooks/usePrefs.jsx';
 import { usePageTitle } from '../components/Layout.jsx';
 import { useI18n } from '../i18n/index.jsx';
+import { Link } from 'react-router-dom';
 import { ENUM_LEVELS } from '../lib/labels.js';
 
 function Choice({ legend, name, value, options, onChange, help }) {
@@ -45,6 +46,7 @@ export default function Accessibility() {
         <Choice legend={t('a11y.level')} name="level" value={prefs.level} onChange={(v) => setPref('level', v)}
           help={t('a11y.levelHelp')}
           options={ENUM_LEVELS.map((k) => [k, t(`level.${k}`)])} />
+        <p className="choice__help">{t('a11y.coffee')} <Link to="/machine-a-cafe">{t('a11y.coffeeLink')}</Link></p>
         <div><button className="btn btn--ghost" onClick={reset}>{t('a11y.reset')}</button></div>
       </div>
 

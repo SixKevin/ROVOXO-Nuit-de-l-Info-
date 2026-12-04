@@ -1,0 +1,128 @@
+/* Page « Machine à café » (défi Litha) — styles propres au dossier du défi, préfixe .cafe */
+
+.cafe__head h1 { font-size: var(--fs-2xl); }
+.cafe__layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--sp-6); align-items: start; }
+.cafe__steps { display: grid; gap: var(--sp-5); }
+
+/* Partenaire */
+.cafe-partner { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-5); align-items: center; margin-bottom: var(--sp-6); padding: var(--sp-5); border: 1px solid var(--c-line); border-left: 6px solid #006638; border-radius: var(--r-l); background: var(--c-surface); }
+.cafe-partner__logo-link { text-decoration: none; display: block; width: 160px; border-radius: var(--r-m); overflow: hidden; background: #fff; box-shadow: inset 0 0 0 1px var(--c-line); line-height: 0; }
+.cafe-partner__logo { display: block; width: 100%; height: auto; }
+.cafe-partner__title { font-size: var(--fs-l); }
+.cafe-partner__text p { max-width: var(--measure); color: var(--c-ink-2); }
+@media (max-width: 640px) { .cafe-partner { grid-template-columns: 1fr; } .cafe-partner__logo-link { justify-self: start; } }
+
+/* Étapes */
+.cafe-step { margin: 0; padding: var(--sp-5); border: 1px solid var(--c-line); border-radius: var(--r-l); background: var(--c-surface); min-width: 0; }
+.cafe-step__legend { display: flex; align-items: center; gap: var(--sp-3); padding: 0 var(--sp-2); font-family: var(--f-display); font-size: var(--fs-xl); }
+.cafe-step__num { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--c-night); color: var(--c-gold-light); font-family: var(--f-display); font-size: 1.1rem; flex: none; }
+.cafe-note { margin-top: var(--sp-3); font-size: var(--fs-s); color: var(--c-ink-2); }
+
+/* Tuiles illustrées (radio) */
+.cafe-tiles { display: grid; gap: var(--sp-3); margin-top: var(--sp-3); }
+.cafe-tiles--3 { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.cafe-tiles--4 { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+.cafe-tile {
+  position: relative; display: grid; justify-items: center; align-content: start; gap: 4px; text-align: center;
+  padding: var(--sp-4) var(--sp-3); border: 2px solid var(--c-line); border-radius: var(--r-l); background: var(--c-paper);
+  cursor: pointer; transition: border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.cafe-tile:hover { border-color: var(--c-ink-2); transform: translateY(-2px); }
+.cafe-tile.is-checked { border-color: var(--c-night); background: var(--c-surface); box-shadow: 0 0 0 2px var(--c-memory); }
+.cafe-tile:focus-within { outline: 3px solid var(--c-focus); outline-offset: 3px; }
+.cafe-tile__input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.cafe-tile__art { display: grid; place-items: center; height: 104px; margin-bottom: var(--sp-2); }
+.cafe-tile__label { font-weight: 700; font-size: var(--fs-m); }
+.cafe-tile__help { font-size: var(--fs-s); color: var(--c-ink-2); line-height: 1.35; }
+.cafe-tile__check {
+  position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--c-night); color: var(--c-gold-light); font-weight: 700; font-size: 14px; opacity: 0; transform: scale(.6);
+  transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.cafe-tile.is-checked .cafe-tile__check { opacity: 1; transform: none; }
+.cafe-cup { width: 110px; height: auto; }
+.cafe-cardart { width: 78px; height: auto; filter: drop-shadow(0 4px 8px rgba(0,0,0,.12)); }
+.cafe-when-icon { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: var(--c-paper-2); color: var(--c-night); }
+.cafe-tile.is-checked .cafe-when-icon { background: var(--c-night); color: var(--c-gold-light); }
+
+/* Interrupteurs illustrés */
+.cafe-switches { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--sp-3); margin-top: var(--sp-3); }
+.cafe-switch {
+  position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4); border: 2px solid var(--c-line); border-radius: var(--r-l); background: var(--c-paper); cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+.cafe-switch:hover { border-color: var(--c-ink-2); }
+.cafe-switch.is-on { border-color: var(--c-night); background: var(--c-surface); }
+.cafe-switch:focus-within { outline: 3px solid var(--c-focus); outline-offset: 3px; }
+.cafe-switch__icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--r-m); background: var(--c-paper-2); color: var(--c-ink-2); }
+.cafe-switch.is-on .cafe-switch__icon { background: var(--c-night); color: var(--c-gold-light); }
+.cafe-switch__text { display: grid; gap: 2px; min-width: 0; }
+.cafe-switch__label { font-weight: 700; }
+.cafe-switch__help { font-size: var(--fs-s); color: var(--c-ink-2); line-height: 1.35; }
+.cafe-switch__input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.cafe-switch__track { position: relative; width: 50px; height: 28px; border-radius: 999px; background: var(--c-line); transition: background var(--dur-fast) var(--ease); }
+.cafe-switch__thumb { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform var(--dur-fast) var(--ease); }
+.cafe-switch.is-on .cafe-switch__track { background: var(--c-night); }
+.cafe-switch.is-on .cafe-switch__thumb { transform: translateX(22px); }
+.cafe-switch__state { position: absolute; right: var(--sp-4); bottom: 4px; font-size: var(--fs-xs); font-weight: 700; color: var(--c-ink-2); }
+
+/* Aperçu */
+.cafe__preview { position: sticky; top: calc(var(--header-h) + 50px); display: grid; gap: var(--sp-3); }
+.cafe__preview-title { font-family: var(--f-body); font-size: var(--fs-s); font-weight: 700; color: var(--c-ink-2); }
+.cafe-mock {
+  position: relative; display: grid; justify-items: center; gap: 8px; padding: 18px 18px 20px; border-radius: 20px;
+  box-shadow: 0 16px 40px rgba(0,0,0,.18), 0 0 0 1px rgba(0,0,0,.06); overflow: hidden;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; transition: background var(--dur-med) var(--ease);
+}
+.cafe-mock__title { margin: 0; font-size: 13px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; }
+.cafe-machine { width: 100%; height: auto; }
+.cafe-liquid { transition: transform var(--dur-slow) var(--ease); }
+.cafe-steam path { animation: cafe-steam 2.8s ease-in-out infinite; transform-box: fill-box; }
+.cafe-steam path:nth-child(2) { animation-delay: 1.2s; }
+@keyframes cafe-steam { 0%, 100% { opacity: .2; transform: translateY(4px); } 50% { opacity: .85; transform: translateY(-6px); } }
+.cafe-mock__msg { margin: 0; font-size: 19px; font-weight: 600; }
+.cafe-mock__btn { display: block; width: 100%; padding: 12px; border-radius: 12px; text-align: center; font-size: 15px; font-weight: 500; }
+.cafe-mock__veil { position: absolute; inset: 0; display: grid; place-items: center; padding: var(--sp-5); background: rgba(245, 242, 235, .9); color: var(--c-ink); text-align: center; font-weight: 700; }
+.cafe__actions { display: grid; gap: var(--sp-2); }
+.cafe__actions .btn { width: 100%; }
+.cafe-status { min-height: 1.5em; color: var(--c-ok); font-weight: 700; font-size: var(--fs-s); }
+.cafe__preview > .btn--small { justify-self: start; }
+.cafe__dev h2 { font-size: var(--fs-xl); }
+.cafe { padding-bottom: var(--sp-7); }
+
+@media (max-width: 980px) {
+  .cafe__layout { grid-template-columns: 1fr; }
+  .cafe__preview { position: static; order: -1; max-width: 340px; width: 100%; justify-self: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cafe-steam path { animation: none; opacity: .5; }
+  .cafe-tile:hover { transform: none; }
+}
+:root[data-motion='reduce'] .cafe-steam path { animation: none; opacity: .5; }
+
+/* Bandeau d'angle Litha, animé comme un drapeau */
+.cafe-wrap { position: relative; }
+.cafe-wrap > .cafe { padding-top: 168px; }
+.litha-ribbon { position: absolute; top: 0; left: 0; z-index: 5; display: block; line-height: 0; transform-origin: 0 0; }
+/* Accroché sous la barre de navigation (sticky) : il la suit au défilement.
+   z-index -1 : le menu mobile déroulé passe au-dessus du drapeau. */
+.site-header > .litha-ribbon { top: 100%; z-index: -1; }
+/* Rien ne dépasse au-dessus du bord bas de la barre (ondulation, balancement, prolongement de l'ancrage),
+   tout en laissant l'ombre et les vagues déborder sur les autres côtés. */
+.site-header > .litha-ribbon { clip-path: inset(0 -60px -60px -60px); }
+.litha-ribbon svg { display: block; overflow: visible; filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, .22)); }
+.litha-ribbon:not(.is-still) svg { animation: litha-sway 4.6s ease-in-out infinite; transform-origin: 0 0; }
+@keyframes litha-sway {
+  0%, 100% { transform: rotate(0deg) skewX(0deg); }
+  30% { transform: rotate(1.6deg) skewX(-1.2deg); }
+  65% { transform: rotate(-1deg) skewX(.8deg); }
+}
+.litha-ribbon:hover svg, .litha-ribbon:focus-visible svg { filter: drop-shadow(3px 6px 10px rgba(0, 0, 0, .3)) brightness(1.06); }
+.litha-ribbon:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+@media (max-width: 700px) {
+  .litha-ribbon { transform: scale(.62); }
+  .cafe-wrap > .cafe { padding-top: 112px; }
+}
+@media (prefers-reduced-motion: reduce) { .litha-ribbon svg { animation: none !important; } }
+:root[data-motion='reduce'] .litha-ribbon svg { animation: none !important; }

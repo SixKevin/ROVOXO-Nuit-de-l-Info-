@@ -1,0 +1,36 @@
+{
+  "name": "@rovoxo/litha-coffee-loader",
+  "version": "1.0.0",
+  "description": "Loader modal « Litha Coffee Loading » : une machine à café Litha Espresso remplit un verre pendant vos chargements. Web Component sans dépendance, Shadow DOM, accessible.",
+  "keywords": ["loader", "spinner", "progress", "modal", "web-component", "coffee", "espresso", "accessibility", "litha", "nuit-de-l-info"],
+  "license": "MIT",
+  "author": "Équipe ROVOXO — IUT de Calais (Nuit de l'Info 2026)",
+  "type": "module",
+  "main": "./dist/litha-coffee-loader.cjs",
+  "module": "./dist/litha-coffee-loader.js",
+  "browser": "./dist/litha-coffee-loader.umd.js",
+  "unpkg": "./dist/litha-coffee-loader.umd.js",
+  "jsdelivr": "./dist/litha-coffee-loader.umd.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./dist/litha-coffee-loader.js",
+      "require": "./dist/litha-coffee-loader.cjs",
+      "default": "./dist/litha-coffee-loader.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "src", "index.d.ts", "README.md", "LICENSE"],
+  "sideEffects": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/loader.test.js",
+    "demo": "npx --yes serve .",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "jsdom": "^25.0.1"
+  }
+}

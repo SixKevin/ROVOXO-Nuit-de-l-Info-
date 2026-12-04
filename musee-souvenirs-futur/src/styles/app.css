@@ -31,7 +31,7 @@ main { flex: 1; outline: none; padding-bottom: var(--sp-8); }
 .site-nav__a11y-label { display: none; }
 .nav-toggle { display: none; color: #fff; }
 
-@media (max-width: 1100px) {
+@media (max-width: 1240px) {
   .nav-toggle { display: inline-grid; }
   .site-nav { position: absolute; top: var(--header-h); left: 0; right: 0; background: var(--c-night); display: none; padding: var(--sp-3) 1.25rem var(--sp-5); border-bottom: 1px solid rgba(255,255,255,.15); }
   .site-nav.is-open { display: block; }
@@ -445,7 +445,7 @@ select:hover, input:hover { border-color: var(--c-ink-2); }
 .lang-switch button svg { border-radius: 2px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35); }
 .lang-switch button:hover { background: rgba(255, 255, 255, 0.1); }
 .lang-switch button.is-active { background: var(--c-memory); color: var(--c-memory-ink); }
-@media (max-width: 1100px) { .lang-switch { margin-top: var(--sp-2); } .lang-switch button { min-height: 44px; font-size: var(--fs-s); } }
+@media (max-width: 1240px) { .lang-switch { margin-top: var(--sp-2); } .lang-switch button { min-height: 44px; font-size: var(--fs-s); } }
 
 /* Masquer le badge injecté par Netlify */
 iframe#nl-badge-frame,

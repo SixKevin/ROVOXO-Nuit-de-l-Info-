@@ -27,7 +27,7 @@ if (dev) {
   app.use(vite.middlewares);
 } else {
   const dist = path.resolve('dist');
-  app.use(express.static(dist, { index: false, maxAge: '1h' }));
+  app.use(express.static(dist, { maxAge: '1h' })); // sert aussi /litha/ (démo du loader)
   app.get('*', (req, res) => res.sendFile(path.join(dist, 'index.html')));
 }
 
