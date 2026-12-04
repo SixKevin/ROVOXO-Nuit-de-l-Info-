@@ -476,6 +476,18 @@ select:hover, input:hover { border-color: var(--c-ink-2); }
 .voice-choice__rate { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-3); }
 .voice-choice__rate-label { font-weight: 700; margin-right: var(--sp-2); }
 
+/* ───────────── Mentions légales et confidentialité ───────────── */
+.legal h2 { font-size: var(--fs-xl); }
+.legal ul { padding-left: 1.2rem; display: grid; gap: var(--sp-2); }
+.legal__table-wrap { overflow-x: auto; }
+.legal__table { width: 100%; border-collapse: collapse; font-size: var(--fs-s); }
+.legal__table th, .legal__table td { text-align: left; vertical-align: top; padding: var(--sp-2) var(--sp-3); border-bottom: 1px solid var(--c-line); }
+.legal__table th { background: var(--c-paper-2); }
+.legal__table code { white-space: nowrap; }
+.legal__status:empty { display: none; }
+.legal__status { color: var(--c-ink); font-weight: 700; }
+.legal__updated { font-size: var(--fs-s); color: var(--c-ink-2); }
+
 /* Masquer le badge injecté par Netlify */
 iframe#nl-badge-frame,
 iframe[data-nl-ready] {
