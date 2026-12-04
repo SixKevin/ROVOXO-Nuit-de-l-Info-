@@ -63,11 +63,11 @@ export default {
 
   'home.title': 'The Museum of Memories from the Future',
   'home.story1': 'You typed just anything into the prompt of an obscure AI. You woke up in 2046.',
-  'home.story2': 'You came back with twenty years of Humanity\'s successes in your head. But these memories are already fading: every exhibit you visit is restored, for you and for every other visitor.',
+  'home.story2': 'You came back with twenty years of Humanity\'s successes in your head. But these memories are already fading: every exhibit you visit is restored in your memory.',
   'home.enter': 'Enter the museum',
   'home.express': 'Take the express tour (5 min)',
   'home.memTitle': 'Help Écho remember',
-  'home.memText': 'Faded exhibits are memories about to disappear. Open them to restore them: every visit counts towards the museum\'s collective memory.',
+  'home.memText': 'Faded exhibits are memories about to disappear. Open them to restore them: every visit brings back more of your memory of the museum.',
   'home.hallsTitle': 'Six rooms, forty years',
   'home.allHalls': 'See all rooms',
   'home.expoKicker': 'Temporary exhibition, until midnight',
