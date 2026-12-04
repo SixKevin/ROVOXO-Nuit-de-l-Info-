@@ -5,9 +5,9 @@
 
 | | |
 |---|---|
-| 🌐 Site en ligne | **https://rovoxo-nuit-de-l-info.netlify.app/** |
+| 🌐 Site en ligne | **https://rovoxo-musee-souvenirs.netlify.app/** |
 | 💻 Code source | **https://github.com/SixKevin/ROVOXO-Nuit-de-l-Info-** |
-| 🔌 Serveur MCP | **https://rovoxo-nuit-de-l-info.netlify.app/mcp** *(endpoint API Streamable HTTP)* |
+| 🔌 Serveur MCP | **https://rovoxo-musee-souvenirs.netlify.app/mcp** |
 
 ---
 
@@ -35,6 +35,8 @@ Le musée fait rêver sans jamais faire passer une fiction pour un fait.
 - Une **exposition éphémère** qui change chaque jour.
 - Une **recherche** plein texte.
 
+**Une salle secrète** se débloque après plusieurs restaurations.
+
 **Visites et guide**
 - **3 visites guidées** pas à pas : express, hasards heureux, jeune public. Narration d'Écho et lecture à voix haute.
 - **Visite sur mesure** : le visiteur donne ses centres d'intérêt, l'IA compose un parcours avec de vraies pièces du musée.
@@ -44,14 +46,28 @@ Le musée fait rêver sans jamais faire passer une fiction pour un fait.
 - **Effacement et restauration** des souvenirs, avec une jauge de mémoire collective.
 - **« Construire 2046 »** : un appel à l'action concret en fin de visite, avec trois premiers pas par thème.
 
-**Accessibilité**
+**Accessibilité et langues**
 - Taille du texte, contraste renforcé, réduction des animations, désactivation de l'effet d'effacement.
+- **Choix de la voix de lecture** (automatique, féminine, masculine, ou la voix d'Écho) et de la vitesse, avec un exemple à écouter.
 - Police Atkinson Hyperlegible, navigation complète au clavier, lecture audio.
+- Site entièrement **bilingue français / anglais**, y compris les réponses d'Écho.
+
+**Mentions légales et données personnelles**
+- Pages **Mentions légales** et **Confidentialité** (LCEN, RGPD) : éditeur, hébergeur, données stockées, droits, contact CNIL.
+- Pas de compte, pas de publicité, pas de cookie de suivi ni de mesure d'audience. Les réglages restent dans le navigateur, avec un bouton pour tout effacer.
+- Polices auto-hébergées : aucune requête vers Google Fonts.
 
 ### Easter eggs 🥚
 
 - Tapez **« n'importe quoi »** dans la recherche : un saut temporel s'ouvre.
 - Le **Konami code** (↑ ↑ ↓ ↓ ← → ← → B A) fait basculer le site en thème 2046.
+
+### Défis partenaires intégrés au musée
+
+- **Machine à café Litha Espresso** (`/machine-a-cafe`) : notre loader npm `@rovoxo/litha-coffee-loader` prépare un café pendant les chargements. La page permet de choisir la boisson, le thème et les effets.
+- **Le Vestiaire du futur, salle prêtée par Decathlon** (`/vestiaire`) : descriptions intelligentes de produits.
+- **L'Archive des Probabilités** : le casino du musée, où l'on mise des Chrono-Jetons pour restaurer les salles.
+- **Serveur MCP** : une IA peut visiter le musée (voir plus bas).
 
 ## Lancer le projet
 
@@ -73,18 +89,21 @@ npm run dev                 # http://localhost:3000
 
 Sans clé Gemini, le site fonctionne entièrement : Écho et la visite sur mesure utilisent des réponses de repli.
 
-**Déploiement** : Netlify, avec *Base directory* `musee-souvenirs-futur`. La configuration est dans le `netlify.toml` à la racine du dépôt. Variables d'environnement : `GEMINI_API_KEY`, et en option `GEMINI_MODEL`.
+**Déploiement** : Netlify, via la CLI. La configuration est dans le `netlify.toml` à la racine du dépôt. Variables d'environnement : `GEMINI_API_KEY`, et en option `GEMINI_MODEL`.
+
+```bash
+cd musee-souvenirs-futur
+npx netlify-cli login            # une seule fois
+npx netlify-cli deploy --prod    # build + mise en ligne
+```
 
 ## Serveur MCP : une IA visite le musée
 
 Le site expose un serveur **MCP** (Model Context Protocol) : une IA (Claude, Cursor, ChatGPT, un modèle local…) peut utiliser le musée comme un vrai visiteur, en langage naturel.
 
-- **URL en ligne** : `https://rovoxo-nuit-de-l-info.netlify.app/mcp` (en local : `http://localhost:3000/mcp`)
+- **URL** : `https://rovoxo-musee-souvenirs.netlify.app/mcp` (en local : `http://localhost:3000/mcp`)
 - **Transport** : Streamable HTTP sans état (obligatoire sur Netlify, qui n'a pas de connexion longue)
 - **Code** : `server/challenges/mcp/` (`index.js` = serveur, `tools.js` = les outils). Les outils appellent directement `server/core/`, comme l'API REST.
-
-> **Pourquoi l'URL affiche `"Méthode non autorisée"` dans un navigateur ?**
-> Un navigateur envoie une requête `GET` classique, alors qu'un serveur MCP attend des requêtes `POST` JSON-RPC. Cette réponse confirme que le serveur est bien actif : pour l'utiliser, il faut le connecter à un client MCP (comme MCP Inspector ou Claude Desktop).
 
 | Outil | Ce qu'il fait |
 |---|---|
@@ -98,21 +117,19 @@ Le site expose un serveur **MCP** (Model Context Protocol) : une IA (Claude, Cur
 | `restaurer_souvenir` | restaure une pièce (agit sur le site : la jauge monte pour tout le monde) |
 | `demander_au_guide` | pose une question à Écho, le guide IA |
 
-### Tester avec l'interface visuelle (MCP Inspector)
+**Tester**
 
-1. Ouvrez un terminal sur votre ordinateur et lancez l'inspecteur officiel :
-   ```bash
-   npx @modelcontextprotocol/inspector
-   ```
-2. Dans la page web qui s'ouvre (`http://127.0.0.1:6274`), cliquez sur **Add Servers** (en haut à droite).
-3. Choisissez **Streamable HTTP**, collez l'URL `https://rovoxo-nuit-de-l-info.netlify.app/mcp` (ou `http://localhost:3000/mcp` si le serveur tourne en local), puis activez la connexion.
+```bash
+npm run dev
+npx @modelcontextprotocol/inspector     # puis Streamable HTTP → http://localhost:3000/mcp
+```
 
-### Brancher Claude Desktop (`claude_desktop_config.json`)
+**Brancher Claude Desktop** (`claude_desktop_config.json`) :
 
 ```json
 {
   "mcpServers": {
-    "musee": { "command": "npx", "args": ["-y", "mcp-remote", "https://rovoxo-nuit-de-l-info.netlify.app/mcp"] }
+    "musee": { "command": "npx", "args": ["-y", "mcp-remote", "https://rovoxo-musee-souvenirs.netlify.app/mcp"] }
   }
 }
 ```
@@ -125,7 +142,7 @@ Exemples à demander à l'IA : « Quelles inventions de la santé datent d'avant
 |---|---|---|
 | Front | React 18 + Vite + React Router | Rapide à développer, composants modulaires |
 | API | Node.js + Express | Une seule couche métier pour le site, le serveur MCP et les défis |
-| Hébergement | Netlify : front statique + une function serverless pour toute l'API | Gratuit, URL publique, déploiement à chaque push |
+| Hébergement | Netlify : front statique + une function serverless pour toute l'API | Gratuit, URL publique, mise en ligne en une commande (Netlify CLI) |
 | Données | Fichiers JSON typés (`data/`) | Faciles à enrichir, validés par `npm run check:data` |
 | État visiteur | Netlify Blobs (fichier JSON en local) | Persistant, sans base de données à administrer |
 | IA | Gemini, appelé uniquement côté serveur | Clé jamais exposée, modèles de secours si surcharge |
@@ -138,9 +155,9 @@ Exemples à demander à l'IA : « Quelles inventions de la santé datent d'avant
 
 Le serveur MCP et les défis annexes réutilisent directement `server/core/`. Chaque défi vit dans son propre dossier et se branche par une ligne dans un fichier `registry.js` (voir **[INTEGRATION.md](musee-souvenirs-futur/INTEGRATION.md)**).
 
-**Direction artistique : le cyanotype.** Les souvenirs sont des tirages bleu de Prusse qui pâlissent, et une lumière ambrée les « développe ». Le bleu nuit et le jaune rappellent les couleurs de la Nuit de l'Info.
+**Direction artistique : Patrimoine & Beaux-Arts.** Le site reprend les codes d'un grand musée : papier ivoire (`#F5F2EB`), encre (`#22201E`), vert galerie (`#1B3B2B`), bordeaux (`#6E1E2A`) et or patiné (`#B89758`), avec des titres en Libre Caslon. Sur l'accueil, un compteur façon compteur de vitesse place l'aiguille sur 2026, entre ce qui est arrivé et ce qu'on a vu du futur.
 
-**Dépendances** : 8 en production (react, react-dom, react-router-dom, express, serverless-http, @netlify/blobs, plus @modelcontextprotocol/sdk et zod pour le serveur MCP) et 2 pour le développement (vite, @vitejs/plugin-react).
+**Dépendances** : en production, react, react-dom, react-router-dom, express, serverless-http, @netlify/blobs, @modelcontextprotocol/sdk et zod (serveur MCP), les polices @fontsource (auto-hébergées) et notre propre paquet @rovoxo/litha-coffee-loader ; pour le développement, vite et @vitejs/plugin-react.
 
 ## Accessibilité
 
@@ -149,7 +166,7 @@ Le serveur MCP et les défis annexes réutilisent directement `server/core/`. Ch
 - Contrastes AA, et un mode contraste renforcé.
 - `prefers-reduced-motion` respecté, avec en plus un réglage propre au site.
 - Le texte « effacé » est lu en entier par les lecteurs d'écran ; l'effet est purement visuel et peut être désactivé.
-- Lecture audio des fiches et des visites (synthèse vocale du navigateur).
+- Lecture audio des fiches et des visites (synthèse vocale du navigateur), avec choix de la voix et de la vitesse.
 - Écho peut répondre en « Facile à lire et à comprendre » (FALC).
 - Aucun compte demandé : le visiteur est anonyme.
 
@@ -168,6 +185,7 @@ Le serveur MCP et les défis annexes réutilisent directement `server/core/`. Ch
 - **Netlify Blobs en mode Lambda** : la cohérence « strong » n'est pas disponible → passage en cohérence par défaut.
 - **Concilier l'effet « souvenirs qui s'effacent » et l'accessibilité** → texte complet pour les lecteurs d'écran, effet désactivable, contraste renforcé sans effet.
 - **Serveur MCP sur Netlify** : en local tout marchait, mais derrière `serverless-http` le transport MCP ne voyait pas les en-têtes de la requête (erreurs 415 et 400) → on remplit `req.rawHeaders` à la main avant de passer la requête au transport.
+- **Crédits Netlify épuisés à 4 h du matin** : les déploiements de production du compte d'équipe se sont mis en pause → nouveau projet Netlify, mis en ligne avec la CLI depuis un poste. L'adresse du site a changé.
 - **Travailler à 4 en parallèle sans conflits** → un contrat d'API écrit en premier (INTEGRATION.md), un dossier par défi, des registres d'extension.
 
 ## Équipe et rôles
