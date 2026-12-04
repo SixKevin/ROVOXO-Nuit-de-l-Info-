@@ -9,6 +9,7 @@ import { Loading, ErrorState } from '../components/States.jsx';
 import ExhibitCard from '../components/ExhibitCard.jsx';
 import FadedText from '../components/FadedText.jsx';
 import Icon from '../components/Icon.jsx';
+import PlateImage, { ImageCredit } from '../components/PlateImage.jsx';
 import Slot from '../components/Slot.jsx';
 import ErrorBoundary from '../components/ErrorBoundary.jsx';
 import { emit } from '../api/client.js';
@@ -92,7 +93,7 @@ function DefaultView({ exhibit, faded, developing }) {
             <span aria-current="page">{exhibit.title}</span>
           </nav>
           <div className="exhibit__plate" role="img" aria-label={exhibit.media?.alt}>
-            <Icon name={exhibit.media?.icon} size={96} strokeWidth={1.1} />
+            <PlateImage media={exhibit.media} iconSize={96} strokeWidth={1.1} width={800} />
             <span className="exhibit__year" aria-hidden="true">{exhibit.year}</span>
           </div>
           <div className="exhibit__intro stack">
@@ -168,6 +169,7 @@ function DefaultView({ exhibit, faded, developing }) {
           ) : (
             <p className="sources__fiction">{t('exhibit.noSource')}</p>
           )}
+          <ImageCredit media={exhibit.media} />
         </aside>
       </div>
     </article>

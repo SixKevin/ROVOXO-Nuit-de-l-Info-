@@ -1,6 +1,7 @@
 // Carte d'une pièce : tirage cyanotype, effacé tant que le souvenir n'est pas restauré.
 import { Link } from 'react-router-dom';
 import Icon from './Icon.jsx';
+import PlateImage from './PlateImage.jsx';
 import FadedText from './FadedText.jsx';
 import { useVisitor } from '../hooks/useVisitor.jsx';
 import { useI18n } from '../i18n/index.jsx';
@@ -13,7 +14,7 @@ export default function ExhibitCard({ exhibit, headingLevel = 3 }) {
   return (
     <article className={`ecard ecard--${exhibit.era} ${isRestored ? 'is-restored' : 'is-faded'}`} style={{ '--accent': `var(--hall-${exhibit.hall})` }}>
       <div className="ecard__plate" aria-hidden="true">
-        <Icon name={exhibit.media?.icon} size={44} strokeWidth={1.4} />
+        <PlateImage media={exhibit.media} iconSize={44} width={480} />
         <span className="ecard__year">{exhibit.year}</span>
       </div>
       <div className="ecard__body">

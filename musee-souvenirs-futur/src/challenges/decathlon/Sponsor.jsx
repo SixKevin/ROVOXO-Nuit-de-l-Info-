@@ -4,9 +4,9 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useDk } from './i18n.js';
 
-// Logo officiel : déposez-le dans assets/ sous le nom decathlon-logo.svg (ou .png).
+// Logo officiel : déposez-le dans assets/ (nom contenant « decathlon » ou « logo », en svg/png/webp/jpg).
 // S'il n'y est pas, le nom s'affiche en texte : aucune erreur de build.
-const found = import.meta.glob('./assets/decathlon-logo.{svg,png,webp}', { eager: true, query: '?url', import: 'default' });
+const found = import.meta.glob('./assets/*{decathlon,Decathlon,DECATHLON,logo,Logo}*.{svg,png,webp,jpg,jpeg}', { eager: true, query: '?url', import: 'default' });
 export const LOGO = Object.values(found)[0] || null;
 
 // Passage en douceur : pendant ~1 s, les couleurs glissent d'une charte à l'autre

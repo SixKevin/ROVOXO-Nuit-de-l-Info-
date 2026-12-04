@@ -3,12 +3,13 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../../components/Icon.jsx';
-import { useSpeech } from '../../lib/speech.js';
+import { useSpeech } from './speech.js';
 import DkIcon from './DkIcon.jsx';
 import LevelDialog from './LevelDialog.jsx';
 import Comfort from './Comfort.jsx';
 import { readAloudText, visibleSpecs } from './engine.js';
 import orbitVitrine from './assets/orbit-vitrine.jpg';
+import { imageUrl, ImageCredit } from '../../components/PlateImage.jsx';
 
 const HERO_IMAGES = { 'orbit-vitrine': orbitVitrine };
 
@@ -16,7 +17,7 @@ export default function MuseumRoom({ ctx, prefs, setPrefs, message, detail }) {
   const { product, profile, t } = ctx;
   const [dialog, setDialog] = useState(!prefs.chosen);
   const speech = useSpeech();
-  const hero = HERO_IMAGES[product.media.hero];
+  const hero = HERO_IMAGES[product.media.hero] || (product.media.image ? imageUrl(product.media.image.file, 1280) : null);
   const expert = profile === 'expert';
 
   // Fiche technique résumée : 4 lignes, en langage clair pour le débutant.
@@ -61,6 +62,9 @@ export default function MuseumRoom({ ctx, prefs, setPrefs, message, detail }) {
         </div>
       </header>
 
+      {product.media.image && !product.media.hero && (
+        <div className="container"><ImageCredit media={product.media} /></div>
+      )}
       {product.era === 'futur' && product.note && (
         <div className="container"><p className="notice notice--future dk-room__note"><Icon name="spark" size={20} /> {product.note}</p></div>
       )}

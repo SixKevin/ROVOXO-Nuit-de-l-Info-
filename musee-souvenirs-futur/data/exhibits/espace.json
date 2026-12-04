@@ -24,7 +24,11 @@
     ],
     "media": {
       "icon": "comet",
-      "alt": "Un petit robot à trois pattes posé sur une comète sombre"
+      "alt": "Un petit robot à trois pattes posé sur une comète sombre",
+      "image": {
+        "file": "Philae_on_Comet_67P-Churyumov-Gerasimenko.jpg",
+        "author": "DLR"
+      }
     },
     "sources": [
       {
@@ -73,7 +77,12 @@
     ],
     "media": {
       "icon": "moon",
-      "alt": "Des dômes posés au bord d'un cratère lunaire, la Terre à l'horizon"
+      "alt": "Des dômes posés au bord d'un cratère lunaire, la Terre à l'horizon",
+      "image": {
+        "file": "Shackleton_Crater.jpg",
+        "author": "NASA / KARI / ASU (LROC, ShadowCam)",
+        "illustrative": true
+      }
     },
     "sources": [],
     "details": {
@@ -115,7 +124,12 @@
     ],
     "media": {
       "icon": "rocket",
-      "alt": "Un petit hélicoptère à double rotor au-dessus du sol rouge de Mars"
+      "alt": "Un petit hélicoptère à double rotor au-dessus du sol rouge de Mars",
+      "image": {
+        "file": "PIA23882-MarsHelicopterIngenuity-20200429.jpg",
+        "author": "NASA / JPL-Caltech",
+        "license": "Domaine public"
+      }
     },
     "sources": [
       {
@@ -158,7 +172,12 @@
     ],
     "media": {
       "icon": "compass",
-      "alt": "Une carte des fonds marins tracée par de petits drones"
+      "alt": "Une carte des fonds marins tracée par de petits drones",
+      "image": {
+        "file": "North_Atlantic_seafloor.jpg",
+        "author": "Tom Patterson (shadedrelief.com)",
+        "illustrative": true
+      }
     },
     "sources": [],
     "details": {

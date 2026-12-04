@@ -485,14 +485,14 @@
 .dk-sponsor { background: var(--c-paper-2); border-bottom: 1px solid var(--c-line); }
 .dk-sponsor__inner { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-5); padding-block: var(--sp-2); font-size: var(--fs-s); }
 .dk-sponsor__by { display: flex; align-items: center; gap: var(--sp-3); color: var(--c-ink-2); }
-.dk-sponsor__logo { height: 26px; width: auto; }
+.dk-sponsor__logo { height: 28px; width: auto; max-width: 160px; object-fit: contain; }
 .dk-sponsor__name { color: var(--c-blue); font-size: var(--fs-l); font-weight: 800; }
 .dk-sponsor__text { flex: 1 1 260px; color: var(--c-ink-2); }
 .dk-sponsor__exit { font-weight: 700; }
 
 /* Logo Decathlon dans le menu du musée, sur une pastille blanche (lisible sur le vert comme sur le bleu) */
 .dk-navlogo { display: inline-flex; align-items: center; padding: 0.2rem 0.6rem; background: #ffffff; border-radius: 999px; line-height: 1; }
-.dk-navlogo__img { height: 18px; width: auto; display: block; }
+.dk-navlogo__img { height: 22px; width: auto; max-width: 120px; object-fit: contain; display: block; }
 .dk-navlogo__text { color: #3643ba; font-weight: 800; letter-spacing: 0.02em; font-family: var(--f-body); }
 .site-nav a:has(.dk-navlogo) { padding-block: 0.3rem; }
 .site-nav a.active .dk-navlogo { box-shadow: 0 0 0 2px var(--c-memory); }
@@ -512,3 +512,10 @@
     fill var(--dur-slow) var(--ease),
     stroke var(--dur-slow) var(--ease) !important;
 }
+
+/* Photos (Wikimedia Commons) dans les plaques du Vestiaire */
+.dk-plate { overflow: hidden; }
+.dk-plate .plate-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.dk-plate:has(.plate-img) .dk-plate__year { z-index: 1; text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
+.dk-head__credit { margin-top: var(--sp-3); color: inherit; opacity: .8; }
+.dk--essentiel .dk-head__credit { color: var(--c-ink-2); opacity: 1; }
