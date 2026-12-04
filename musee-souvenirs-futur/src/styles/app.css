@@ -457,3 +457,20 @@ iframe[data-nl-ready] {
   height: 0 !important;
   pointer-events: none !important;
 }
+
+/* ───────────── Photos des pièces (Wikimedia Commons) ─────────────
+   La photo remplit la plaque ; le cadre doré et la bande de couleur restent par-dessus.
+   L'effet « souvenir effacé » (sépia) s'applique aussi à la photo, comme un vieux tirage. */
+.ecard__plate, .exhibit__plate { overflow: hidden; }
+.plate-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.ecard__plate .plate-img + .ecard__year, .exhibit__plate .plate-img + .exhibit__year { z-index: 1; text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
+.ecard__plate:has(.plate-img), .exhibit__plate:has(.plate-img) { box-shadow: none; }
+.ecard__plate:has(.plate-img)::before, .exhibit__plate:has(.plate-img)::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit;
+  box-shadow: inset 0 0 0 6px var(--plate-bg), inset 0 0 0 7px var(--c-memory);
+  background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, .45));
+}
+.ecard__plate::after, .exhibit__plate::after { z-index: 2; }
+.ecard__plate:has(.plate-img) { height: 170px; }
+.plate-credit { font-size: var(--fs-xs); color: var(--c-ink-2); line-height: 1.5; }
+.plate-credit a { color: inherit; }

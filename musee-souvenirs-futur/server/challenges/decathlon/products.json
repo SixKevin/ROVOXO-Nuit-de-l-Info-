@@ -18,7 +18,11 @@
     },
     "media": {
       "icon": "sock",
-      "alt": "Paire de chaussettes de randonnée grises à talon renforcé bleu"
+      "alt": "Paire de chaussettes de randonnée grises à talon renforcé bleu",
+      "image": {
+        "file": "Grey_Wool_Stockings.jpg",
+        "author": "Stilfehler"
+      }
     },
     "pitch": {
       "debutant": "Une paire qui tient chaud aux pieds, sèche vite et résiste aux longues marches. Prenez votre pointure habituelle, choisissez un lot, c'est tout.",
@@ -422,7 +426,12 @@
     },
     "media": {
       "icon": "bike",
-      "alt": "Vélo gravel noir à cintre évasé, pneus larges à crampons fins"
+      "alt": "Vélo gravel noir à cintre évasé, pneus larges à crampons fins",
+      "image": {
+        "file": "Look_765_Gravel_Bicycle.jpg",
+        "author": "Glory Cycles",
+        "illustrative": true
+      }
     },
     "note": "Fiche de démonstration : caractéristiques plausibles inspirées de la gamme, pas une fiche officielle.",
     "pitch": {

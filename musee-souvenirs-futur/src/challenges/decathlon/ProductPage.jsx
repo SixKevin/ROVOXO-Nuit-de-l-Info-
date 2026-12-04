@@ -11,12 +11,13 @@ import { usePrefs } from '../../hooks/usePrefs.jsx';
 import { usePageTitle } from '../../components/Layout.jsx';
 import { Loading, ErrorState } from '../../components/States.jsx';
 import Icon from '../../components/Icon.jsx';
-import { useSpeech } from '../../lib/speech.js';
+import { useSpeech } from './speech.js';
 import { useDk } from './i18n.js';
 import { useDkPrefs } from './prefs.js';
 import MuseumRoom from './MuseumRoom.jsx';
 import Comfort from './Comfort.jsx';
 import DkIcon from './DkIcon.jsx';
+import PlateImage, { ImageCredit } from '../../components/PlateImage.jsx';
 import { CALM_HIDDEN, formatPrice, layoutFor, readAloudText } from './engine.js';
 import {
   Accessories, AskEcho, Benefits, Durability, Ecosystem, Geometry, Leader, Reviews,
@@ -154,7 +155,7 @@ function Head({ ctx }) {
           <Link to="/vestiaire">{t('back')}</Link> <span aria-hidden="true">/</span> <span aria-current="page">{product.name}</span>
         </nav>
         <div className="dk-plate" role="img" aria-label={product.media.alt}>
-          <DkIcon name={product.media.icon} size={product.kind === 'technique' ? 120 : 84} strokeWidth={1.1} />
+          <PlateImage media={product.media} width={640} fallback={<DkIcon name={product.media.icon} size={product.kind === 'technique' ? 120 : 84} strokeWidth={1.1} />} />
           <span className="dk-plate__year" aria-hidden="true">{product.year}</span>
         </div>
         <div className="dk-head__text stack" style={{ '--stack': 'var(--sp-3)' }}>
@@ -176,6 +177,7 @@ function Head({ ctx }) {
           </div>
         </div>
       </div>
+      {product.media.image && <div className="container"><ImageCredit media={product.media} className="plate-credit dk-head__credit" /></div>}
       {product.note && (
         <div className="container">
           <p className={`dk-head__note ${product.era === 'futur' ? 'notice notice--future' : ''}`}>

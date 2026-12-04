@@ -22,7 +22,12 @@
     ],
     "media": {
       "icon": "wrench",
-      "alt": "Une clé à molette posée sur une tasse de café"
+      "alt": "Une clé à molette posée sur une tasse de café",
+      "image": {
+        "file": "Repair_Café.JPG",
+        "author": "HellasX",
+        "license": "CC BY-SA 3.0"
+      }
     },
     "sources": [
       {
@@ -59,7 +64,12 @@
     ],
     "media": {
       "icon": "box",
-      "alt": "Des étagères pleines d'objets partagés, étiquetés"
+      "alt": "Des étagères pleines d'objets partagés, étiquetés",
+      "image": {
+        "file": "Oakland_Tool_Lending_Library_2.jpg",
+        "author": "Mx.",
+        "illustrative": true
+      }
     },
     "sources": [],
     "details": {
@@ -92,7 +102,12 @@
     ],
     "media": {
       "icon": "map",
-      "alt": "Une carte de ville qui se dessine rue par rue"
+      "alt": "Une carte de ville qui se dessine rue par rue",
+      "image": {
+        "file": "Port-Au-Prince_and_Carrefour_map.png",
+        "author": "Contributeurs OpenStreetMap",
+        "license": "CC BY-SA 2.0"
+      }
     },
     "sources": [
       {
@@ -139,7 +154,13 @@
     ],
     "media": {
       "icon": "hands",
-      "alt": "Une main âgée et une jeune main qui tiennent ensemble une aiguille"
+      "alt": "Une main âgée et une jeune main qui tiennent ensemble une aiguille",
+      "image": {
+        "file": "Elderly_woman_teaching_her_granddaughter_the_art_of_beadwork._-_NARA_-_285652.jpg",
+        "author": "National Archives (NARA)",
+        "license": "Domaine public",
+        "illustrative": true
+      }
     },
     "sources": [],
     "details": {

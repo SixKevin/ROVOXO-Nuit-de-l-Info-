@@ -24,7 +24,11 @@
     ],
     "media": {
       "icon": "bottle",
-      "alt": "Une bouteille en plastique qui se défait en petits morceaux"
+      "alt": "Une bouteille en plastique qui se défait en petits morceaux",
+      "image": {
+        "file": "Bales_of_PET_bottles_stacked.jpg",
+        "author": "Grendelkhan"
+      }
     },
     "sources": [
       {
@@ -66,7 +70,13 @@
     ],
     "media": {
       "icon": "umbrella",
-      "alt": "Un parapluie ouvert avec de petites hélices sur ses baleines"
+      "alt": "Un parapluie ouvert avec de petites hélices sur ses baleines",
+      "image": {
+        "file": "Umbrella_with_raindrops.jpg",
+        "author": "Fir0002",
+        "license": "CC BY-SA 3.0",
+        "illustrative": true
+      }
     },
     "sources": [],
     "details": {
@@ -105,7 +115,11 @@
     ],
     "media": {
       "icon": "spark",
-      "alt": "Un rouleau de ruban adhésif d'où sort une feuille en nid d'abeille"
+      "alt": "Un rouleau de ruban adhésif d'où sort une feuille en nid d'abeille",
+      "image": {
+        "file": "GrapheneLattice.png",
+        "author": "Ququ"
+      }
     },
     "sources": [
       {
@@ -147,7 +161,11 @@
     ],
     "media": {
       "icon": "box",
-      "alt": "Une baguette dorée entourée d'un calendrier de trois semaines"
+      "alt": "Une baguette dorée entourée d'un calendrier de trois semaines",
+      "image": {
+        "file": "Baguettes_d'épi.jpg",
+        "illustrative": true
+      }
     },
     "sources": [],
     "details": {

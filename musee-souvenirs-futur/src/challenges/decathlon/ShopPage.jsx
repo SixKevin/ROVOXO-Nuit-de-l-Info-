@@ -6,6 +6,7 @@ import { usePageTitle } from '../../components/Layout.jsx';
 import { Loading, ErrorState } from '../../components/States.jsx';
 import { useDk } from './i18n.js';
 import DkIcon from './DkIcon.jsx';
+import PlateImage from '../../components/PlateImage.jsx';
 import { formatPrice } from './engine.js';
 import LevelDialog from './LevelDialog.jsx';
 import { useDkPrefs } from './prefs.js';
@@ -38,7 +39,7 @@ export default function ShopPage() {
             <li key={p.id}>
               <article className={`ecard ecard--${p.era} dk-ecard dk-ecard--${p.theme}`}>
                 <div className="ecard__plate" aria-hidden="true">
-                  <DkIcon name={p.media.icon} size={52} strokeWidth={1.3} />
+                  <PlateImage media={p.media} width={480} fallback={<DkIcon name={p.media.icon} size={52} strokeWidth={1.3} />} />
                   <span className="ecard__year">{p.year}</span>
                 </div>
                 <div className="ecard__body">
